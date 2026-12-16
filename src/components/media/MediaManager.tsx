@@ -34,7 +34,10 @@ import {
   Scissors,
   Zap,
   Truck,
-  HardDrive
+  HardDrive,
+  ArrowRight,
+  ChevronUp,
+  ChevronDown
 } from 'lucide-react';
 import type { MediaClip, ClipCategory } from '../../types/project';
 import { GoogleDriveModal, GoogleDriveIcon } from '../GoogleDriveModal';
@@ -127,7 +130,7 @@ export function MediaManager({
       sorted.forEach(clip => onAddToTimeline(clip));
     }
 
-    toast.showSuccess(`🎬 Ułożono chronologicznie ${sorted.length} filmów na osi czasu. Przechodzę do eksportu...`);
+    toast.showSuccess(`Ułożono chronologicznie ${sorted.length} filmów na osi czasu. Przechodzę do eksportu...`);
     if (onNavigateToExport) {
       onNavigateToExport();
     }
@@ -156,6 +159,20 @@ export function MediaManager({
   const [previewingClip, setPreviewingClip] = useState<MediaClip | null>(null);
   const toast = useStudioToast();
 
+  React.useEffect(() => {
+    if (!previewingClip) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setPreviewingClip(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [previewingClip]);
+
+  const previewClipUrl = useMemo(() => {
+    if (!previewingClip) return undefined;
+    return previewingClip.objectUrl || (previewingClip.file ? urlRegistry.create(previewingClip.file) : undefined);
+  }, [previewingClip]);
+
   // Background proxy engine subscription & status synchronization
   React.useEffect(() => {
     const unsub = proxyEngine.subscribe((tasks) => {
@@ -181,7 +198,7 @@ export function MediaManager({
       proxyStatus: 'PROXY_QUEUED',
       proxyProfile: profile
     });
-    toast.showSuccess(`⚡ Dodano "${clip.name}" do kolejki generowania proxy (${profile}).`);
+    toast.showSuccess(`Dodano "${clip.name}" do kolejki generowania proxy (${profile}).`);
   };
 
   // Sync with externalFilterTab if provided
@@ -234,7 +251,7 @@ export function MediaManager({
       updatedCount++;
     });
 
-    setVerifyMessage(`⚡ Sukces! Przypisano ${updatedCount} ujęć do etapów projektu wg osi czasu.`);
+    setVerifyMessage(`Przypisano ${updatedCount} ujęć do etapów projektu wg osi czasu.`);
     setTimeout(() => setVerifyMessage(null), 7000);
   };
 
@@ -486,7 +503,7 @@ export function MediaManager({
       added++;
     });
 
-    setVerifyMessage(`★ Sukces! Dodano ${added} Złotych Momentów do osi czasu z przycięciem Smart Cut.`);
+    setVerifyMessage(`Dodano ${added} Złotych Momentów do osi czasu z przycięciem Smart Cut.`);
     setTimeout(() => setVerifyMessage(null), 6000);
   };
 
@@ -847,14 +864,14 @@ export function MediaManager({
     <div className="max-w-6xl mx-auto w-full flex flex-col gap-5">
       
       {/* CapCut Pro Media Header Component */}
-      <div className="w-full rounded-2xl p-4 sm:p-5 border border-[#27272a] bg-[#18181b] shadow-2xl relative overflow-hidden backdrop-blur-2xl flex flex-col sm:flex-row items-center justify-between gap-4 shrink-0">
+      <div className="w-full rounded-2xl p-4 sm:p-5 border border-white/[0.08] bg-[#18181c] shadow-2xl relative overflow-hidden backdrop-blur-2xl flex flex-col sm:flex-row items-center justify-between gap-4 shrink-0">
         <div className="flex items-center gap-4">
           {/* Pro Icon Frame */}
           <div className="relative group shrink-0">
-            <div className="w-14 h-14 rounded-2xl bg-[#00e5cc]/15 border border-[#00e5cc]/40 flex items-center justify-center text-[#00e5cc] shadow-inner">
+            <div className="w-14 h-14 rounded-2xl bg-[#00e5cc]/15 border border-[#00e5cc]/35 flex items-center justify-center text-[#00e5cc]">
               <Film className="w-7 h-7 text-[#00e5cc]" />
             </div>
-            <div className="absolute -bottom-1 -right-1 px-1.5 py-0.5 rounded-full bg-[#27272a] text-[#00e5cc] text-[9px] font-mono font-bold flex items-center gap-1 border border-[#00e5cc]/40">
+            <div className="absolute -bottom-1 -right-1 px-1.5 py-0.5 rounded-md bg-[#212127] text-[#00e5cc] text-[9px] font-mono font-bold flex items-center gap-1 border border-[#00e5cc]/35">
               <CheckCircle2 className="w-2.5 h-2.5 text-emerald-400" />
               <span>4K</span>
             </div>
@@ -910,14 +927,12 @@ export function MediaManager({
           onDragOver={handleDragOver}
           onDragLeave={handleDragLeave}
           onDrop={handleDrop}
-          className={`md:col-span-2 relative bg-[#18181b] rounded-2xl p-6 flex flex-col items-center justify-center transition-all group overflow-hidden border ${
+          className={`md:col-span-2 relative bg-[#18181c] rounded-2xl p-6 flex flex-col items-center justify-center transition-all group overflow-hidden border ${
             isDragging 
               ? 'border-[#00e5cc] bg-[#00e5cc]/10 shadow-xl shadow-[#00e5cc]/10' 
-              : 'border-[#27272a] hover:border-[#00e5cc]/40'
+              : 'border-white/[0.08] hover:border-[#00e5cc]/40'
           }`}
         >
-          <div className="absolute top-0 right-0 w-48 h-48 bg-[#00e5cc]/5 rounded-full blur-3xl pointer-events-none group-hover:bg-[#00e5cc]/10 transition-all" />
-          
           <div className="text-center space-y-3 relative z-10">
             <div className="relative inline-block mx-auto">
               <div className="w-12 h-12 rounded-2xl bg-[#1f1f23] border border-[#27272a] flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform text-[#00e5cc]">
@@ -1022,10 +1037,10 @@ export function MediaManager({
           <button
             type="button"
             onClick={onNavigateToExport}
-            className="px-4 py-2 bg-[#1f1f23] hover:bg-[#00e5cc] hover:text-[#09090b] text-[#00e5cc] border border-[#00e5cc]/40 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-2 shrink-0 min-h-[38px] whitespace-nowrap"
+            className="px-4 py-2 bg-[#212127] hover:bg-[#00e5cc] hover:text-[#09090b] text-[#00e5cc] border border-[#00e5cc]/40 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-2 shrink-0 min-h-[38px] whitespace-nowrap"
           >
             <span>Przejdź do Zapisanych Filmów</span>
-            <span>→</span>
+            <ArrowRight className="w-3.5 h-3.5" />
           </button>
         </div>
       )}
@@ -1129,7 +1144,8 @@ export function MediaManager({
               className={`px-3 py-1.5 rounded-lg whitespace-nowrap transition-all font-semibold flex items-center gap-1.5 cursor-pointer ${filterTab === 'best' ? 'bg-emerald-500 text-[#09090b] font-bold shadow-md' : 'text-emerald-400 hover:bg-emerald-950/30'}`}
               title="Pokaż ujęcia ocenione jako Najlepsze"
             >
-              ★ Najlepsze
+              <Star className="w-3.5 h-3.5 fill-current" />
+              <span>Najlepsze</span>
             </button>
             <button
               onClick={() => handleFilterTabChange('duplicates')}
@@ -1139,24 +1155,25 @@ export function MediaManager({
               <Copy className="w-4 h-4" />
               <span>Duplikaty</span>
             </button>
-            <div className="w-px h-5 bg-[#27272a] mx-0.5" />
+            <div className="w-px h-5 bg-white/[0.08] mx-0.5" />
             <button
               onClick={() => handleFilterTabChange('unused')}
-              className={`px-3 py-1.5 rounded-lg whitespace-nowrap transition-all font-semibold cursor-pointer ${filterTab === 'unused' ? 'bg-[#27272a] text-white' : 'text-zinc-400 hover:text-white'}`}
+              className={`px-3 py-1.5 rounded-lg whitespace-nowrap transition-all font-semibold cursor-pointer ${filterTab === 'unused' ? 'bg-[#212127] text-white' : 'text-zinc-400 hover:text-white'}`}
             >
               Nieużyte
             </button>
             <button
               onClick={() => handleFilterTabChange('used')}
-              className={`px-3 py-1.5 rounded-lg whitespace-nowrap transition-all font-semibold cursor-pointer ${filterTab === 'used' ? 'bg-[#27272a] text-white' : 'text-zinc-400 hover:text-white'}`}
+              className={`px-3 py-1.5 rounded-lg whitespace-nowrap transition-all font-semibold cursor-pointer ${filterTab === 'used' ? 'bg-[#212127] text-white' : 'text-zinc-400 hover:text-white'}`}
             >
               Na osi
             </button>
             <button
               onClick={() => handleFilterTabChange('favorites')}
-              className={`px-3 py-1.5 rounded-lg whitespace-nowrap transition-all font-semibold cursor-pointer ${filterTab === 'favorites' ? 'bg-[#00e5cc] text-[#09090b] font-bold' : 'text-zinc-400 hover:text-white'}`}
+              className={`px-3 py-1.5 rounded-lg whitespace-nowrap transition-all font-semibold flex items-center gap-1.5 cursor-pointer ${filterTab === 'favorites' ? 'bg-[#00e5cc] text-[#09090b] font-bold' : 'text-zinc-400 hover:text-white'}`}
             >
-              ★ Ulubione
+              <Star className="w-3.5 h-3.5 fill-current" />
+              <span>Ulubione</span>
             </button>
           </div>
         </div>
@@ -1314,7 +1331,7 @@ export function MediaManager({
                 title="Dodaje wszystkie najlepsze ujęcia bezpośrednio na oś czasu"
               >
                 <Sparkles className="w-3.5 h-3.5 text-emerald-400" />
-                <span>★ Dodaj Złote Momenty</span>
+                <span>Dodaj Złote Momenty</span>
               </button>
             )}
 
@@ -1514,9 +1531,10 @@ export function MediaManager({
             )}
             <button 
               onClick={() => { setVerifyMessage(null); setMissingClipIds([]); }}
-              className="text-xs text-zinc-400 hover:text-white ml-2 cursor-pointer"
+              className="text-zinc-400 hover:text-white ml-2 cursor-pointer p-1 rounded-lg hover:bg-white/5"
+              aria-label="Zamknij komunikat"
             >
-              ✕
+              <X className="w-4 h-4" />
             </button>
           </div>
         </div>
@@ -2188,18 +2206,18 @@ export function MediaManager({
                                   <button
                                     onClick={() => onMoveClipOrder(clipIndex, Math.max(0, clipIndex - 1))}
                                     disabled={clipIndex === 0}
-                                    className="px-1.5 py-1 bg-[#1f1f23] hover:bg-[#27272a] disabled:opacity-30 text-zinc-300 rounded-lg text-[10px] font-mono cursor-pointer"
+                                    className="p-1 bg-[#212127] hover:bg-[#2a2a32] disabled:opacity-30 text-zinc-300 rounded-lg cursor-pointer"
                                     title="Przesuń ujęcie wcześniej"
                                   >
-                                    ▲
+                                    <ChevronUp className="w-3.5 h-3.5" />
                                   </button>
                                   <button
                                     onClick={() => onMoveClipOrder(clipIndex, Math.min(clips.length - 1, clipIndex + 1))}
                                     disabled={clipIndex >= clips.length - 1}
-                                    className="px-1.5 py-1 bg-[#1f1f23] hover:bg-[#27272a] disabled:opacity-30 text-zinc-300 rounded-lg text-[10px] font-mono cursor-pointer"
+                                    className="p-1 bg-[#212127] hover:bg-[#2a2a32] disabled:opacity-30 text-zinc-300 rounded-lg cursor-pointer"
                                     title="Przesuń ujęcie później"
                                   >
-                                    ▼
+                                    <ChevronDown className="w-3.5 h-3.5" />
                                   </button>
                                 </>
                               )}
@@ -2275,9 +2293,9 @@ export function MediaManager({
             </div>
 
             <div className="relative aspect-video bg-black flex items-center justify-center">
-              {(previewingClip.objectUrl || previewingClip.file) ? (
+              {previewClipUrl ? (
                 <video
-                  src={previewingClip.objectUrl || (previewingClip.file ? URL.createObjectURL(previewingClip.file) : undefined)}
+                  src={previewClipUrl}
                   controls
                   autoPlay
                   playsInline
