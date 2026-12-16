@@ -1,34 +1,23 @@
-import React, { useRef, useState, useMemo } from 'react';
+import React, { useRef, useMemo } from 'react';
 import { 
   Plus, 
   Play, 
-  Trash2, 
   Clock, 
   Volume2, 
   VolumeX,
-  ChevronDown,
-  ChevronUp,
-  RefreshCw,
   Film,
   Layers,
   ArrowRight,
   Download,
   Scissors,
-  CheckCircle2,
-  HardDrive,
-  Cpu,
-  Sparkles,
-  Smartphone
+  HardDrive
 } from 'lucide-react';
 import type { ProjectState } from '../../types/project';
-import { PWAInstallButton } from '../common/PWAInstallButton';
 
 interface ProjectOverviewViewProps {
   project: ProjectState;
   onNavigateTab: (tab: string) => void;
   onAddFiles: (files: FileList | File[]) => Promise<void>;
-  onResetProject: () => void;
-  onClearCache: () => void;
   isProcessing?: boolean;
 }
 
@@ -36,12 +25,9 @@ export const ProjectOverviewView: React.FC<ProjectOverviewViewProps> = ({
   project,
   onNavigateTab,
   onAddFiles,
-  onResetProject,
-  onClearCache,
   isProcessing = false
 }) => {
   const fileInputRef = useRef<HTMLInputElement>(null);
-  const [showAdvanced, setShowAdvanced] = useState(false);
 
   const clips = project.mediaLibrary || [];
   const timelineItems = project.timelineItems || [];
@@ -82,7 +68,7 @@ export const ProjectOverviewView: React.FC<ProjectOverviewViewProps> = ({
   };
 
   return (
-    <div className="max-w-7xl mx-auto w-full flex flex-col gap-6 animate-fadeIn">
+    <div className="max-w-6xl mx-auto w-full flex flex-col gap-6 animate-fadeIn">
       <input
         type="file"
         ref={fileInputRef}
@@ -294,9 +280,9 @@ export const ProjectOverviewView: React.FC<ProjectOverviewViewProps> = ({
           </div>
 
           {/* Sticky Quick Action Bar */}
-          <div className="sticky bottom-16 sm:bottom-4 z-20 bg-[#18181b]/95 rounded-2xl p-4 border border-[#27272a] shadow-2xl flex flex-col sm:flex-row items-center justify-between gap-4 backdrop-blur-xl">
+          <div className="sticky bottom-3 z-20 bg-[#18181b]/95 rounded-2xl p-4 border border-[#27272a] shadow-2xl flex flex-col sm:flex-row items-center justify-between gap-4 backdrop-blur-xl">
             <div className="flex items-center gap-3">
-              <div className="w-2.5 h-2.5 rounded-full bg-[#00e5cc] animate-pulse shadow-[0_0_8px_rgba(0,229,204,0.8)]" />
+              <div className="w-2.5 h-2.5 rounded-full bg-[#00e5cc] shadow-[0_0_8px_rgba(0,229,204,0.8)] shrink-0" />
               <div>
                 <span className="text-[10px] uppercase font-mono font-semibold tracking-wider text-[#00e5cc] block">
                   Projekt Gotowy do Edycji i Renderowania
@@ -323,45 +309,6 @@ export const ProjectOverviewView: React.FC<ProjectOverviewViewProps> = ({
                 <span>Przejdź do Eksportu</span>
               </button>
             </div>
-          </div>
-
-          {/* Collapsible System & Cache Drawer */}
-          <div className="border border-[#27272a] rounded-xl bg-[#141417] overflow-hidden">
-            <button
-              onClick={() => setShowAdvanced(!showAdvanced)}
-              className="w-full px-4 py-3 flex items-center justify-between text-xs text-zinc-400 hover:text-zinc-200 transition-colors cursor-pointer"
-            >
-              <span className="font-medium font-mono text-[11px]">
-                Zarządzanie Pamięcią & Silnik Eksportu
-              </span>
-              {showAdvanced ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
-            </button>
-
-            {showAdvanced && (
-              <div className="p-4 border-t border-[#27272a] flex flex-wrap items-center justify-between gap-3 text-xs">
-                <div className="text-zinc-400 font-mono text-[11px]">
-                  Pamięć IndexedDB + Strumienie WebCodecs GPU 4K
-                </div>
-
-                <div className="flex items-center gap-2.5">
-                  <button
-                    onClick={onClearCache}
-                    className="flex items-center gap-1.5 px-3 py-1.5 bg-[#1f1f23] hover:bg-[#27272a] text-zinc-300 border border-[#27272a] rounded-lg transition-colors cursor-pointer"
-                  >
-                    <RefreshCw className="w-3.5 h-3.5 text-[#00e5cc]" />
-                    <span>Wyczyść pamięć podręczną</span>
-                  </button>
-
-                  <button
-                    onClick={onResetProject}
-                    className="flex items-center gap-1.5 px-3 py-1.5 bg-rose-950/20 hover:bg-rose-900/40 text-rose-300 border border-rose-900/40 rounded-lg transition-colors cursor-pointer"
-                  >
-                    <Trash2 className="w-3.5 h-3.5" />
-                    <span>Resetuj projekt</span>
-                  </button>
-                </div>
-              </div>
-            )}
           </div>
         </>
       )}

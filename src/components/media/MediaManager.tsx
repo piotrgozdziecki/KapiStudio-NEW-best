@@ -58,7 +58,6 @@ interface MediaManagerProps {
   onVerifyDurations?: () => Promise<{ checked: number; updated: number; details: { name: string; oldDuration: number; newDuration: number }[] }>;
   onClearFavorites?: () => void;
   onClearAllMedia?: () => void;
-  onResetProject?: () => void;
   onEditClip?: (clip: MediaClip) => void;
   onMoveClipOrder?: (fromIndex: number, toIndex: number) => void;
   onOpenChronologicalModal?: (selectedClips?: MediaClip[]) => void;
@@ -80,7 +79,6 @@ export function MediaManager({
   onVerifyDurations,
   onClearFavorites,
   onClearAllMedia,
-  onResetProject,
   onEditClip,
   onMoveClipOrder,
   onOpenChronologicalModal,
@@ -345,16 +343,14 @@ export function MediaManager({
     setIsConfirmClearAllOpen(true);
   };
 
-  const executeClearAllMedia = () => {
+  const executeClearAllMedia = async () => {
     setIsConfirmClearAllOpen(false);
-    if (onResetProject) {
-      onResetProject();
-    } else if (onClearAllMedia) {
-      onClearAllMedia();
+    if (onClearAllMedia) {
+      await onClearAllMedia();
     } else {
       safeClips.forEach(c => onRemoveClip(c.id));
     }
-    toast.showSuccess('Pomyślnie wyczyszczono wszystkie materiały z projektu.');
+    toast.showSuccess('Pomyślnie wyczyszczono wszystkie materiały z biblioteki.');
   };
 
   // Multi-selection Handlers with Shift-range selection
@@ -848,7 +844,7 @@ export function MediaManager({
   }, [filteredClips, isGroupedBySimilarity]);
 
   return (
-    <div className="flex flex-col space-y-4 pb-6 w-full max-w-full">
+    <div className="max-w-6xl mx-auto w-full flex flex-col gap-5">
       
       {/* CapCut Pro Media Header Component */}
       <div className="w-full rounded-2xl p-4 sm:p-5 border border-[#27272a] bg-[#18181b] shadow-2xl relative overflow-hidden backdrop-blur-2xl flex flex-col sm:flex-row items-center justify-between gap-4 shrink-0">
@@ -2279,13 +2275,17 @@ export function MediaManager({
             </div>
 
             <div className="relative aspect-video bg-black flex items-center justify-center">
-              <video
-                src={previewingClip.objectUrl || (previewingClip.file ? URL.createObjectURL(previewingClip.file) : '')}
-                controls
-                autoPlay
-                playsInline
-                className="w-full h-full object-contain"
-              />
+              {(previewingClip.objectUrl || previewingClip.file) ? (
+                <video
+                  src={previewingClip.objectUrl || (previewingClip.file ? URL.createObjectURL(previewingClip.file) : undefined)}
+                  controls
+                  autoPlay
+                  playsInline
+                  className="w-full h-full object-contain"
+                />
+              ) : (
+                <span className="text-xs text-zinc-500 font-mono">Brak źródła podglądu dla tego klipu.</span>
+              )}
             </div>
 
             <div className="p-4 bg-[#141417] flex items-center justify-between border-t border-[#27272a]">

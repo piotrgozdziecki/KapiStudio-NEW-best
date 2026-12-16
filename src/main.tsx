@@ -46,12 +46,13 @@ if (typeof window !== 'undefined') {
     if (
       msg === 'Script error.' || 
       !event.filename || 
+      msg.includes('WebSocket closed without opened') ||
+      (msg.includes('[vite]') && msg.toLowerCase().includes('websocket')) ||
       msg.includes('circular structure') || 
       msg.includes('Aborted due to close') ||
       msg.includes('close()') ||
       (event.target && (event.target as any).tagName === 'VIDEO')
     ) {
-      console.warn('[System Safe-Guard] Zignorowano zewnętrzny wyjątek / błąd elementu multimedialnego:', msg || 'Media/Script Error');
       event.preventDefault?.();
     }
   });
@@ -67,13 +68,14 @@ if (typeof window !== 'undefined') {
 
     if (
       isAbort ||
+      msg.includes('WebSocket closed without opened') ||
+      (msg.includes('[vite]') && msg.toLowerCase().includes('websocket')) ||
       msg.includes('Script error') || 
       msg.includes('the client is offline') || 
       msg.includes('unavailable') || 
       msg.includes('Failed to fetch') ||
       msg.includes('circular structure')
     ) {
-      console.warn('[System Safe-Guard] Przechwycono nieszkodliwy asynchroniczny błąd / przerwanie:', msg || 'AbortError');
       event.preventDefault?.();
     }
   });

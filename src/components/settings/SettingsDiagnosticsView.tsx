@@ -85,7 +85,7 @@ export const SettingsDiagnosticsView: React.FC<SettingsDiagnosticsViewProps> = (
   };
 
   return (
-    <div className="max-w-5xl mx-auto w-full px-4 sm:px-6 py-6 sm:py-8 flex flex-col gap-6 sm:gap-8">
+    <div className="max-w-6xl mx-auto w-full flex flex-col gap-6">
       {/* Header */}
       <div className="border-b border-zinc-800 pb-4">
         <div className="flex items-center gap-2 text-[#00e5cc] text-xs font-semibold tracking-wider uppercase mb-1">
@@ -108,7 +108,7 @@ export const SettingsDiagnosticsView: React.FC<SettingsDiagnosticsViewProps> = (
             Wskaźniki Wydajności w Czasie Rzeczywistym
           </h2>
           <span className="text-[11px] text-zinc-400 font-mono flex items-center gap-1.5">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+            <span className="w-2 h-2 rounded-full bg-emerald-400" />
             Aktualizacja: 3 Hz
           </span>
         </div>

@@ -1205,12 +1205,14 @@ export function AiChronologicalMergeModal({
             </div>
             
             <div className="relative aspect-video bg-black flex items-center justify-center">
-              <video
-                src={previewClip.url}
-                controls
-                autoPlay
-                className="w-full h-full object-contain"
-              />
+              {previewClip.url ? (
+                <video
+                  src={previewClip.url}
+                  controls
+                  autoPlay
+                  className="w-full h-full object-contain"
+                />
+              ) : null}
               
               {/* Caption Overlay */}
               <div className="absolute bottom-6 inset-x-6 text-center pointer-events-none">

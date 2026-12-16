@@ -20,17 +20,11 @@ export function useProject(initialState?: ProjectState) {
     return initialState ? migrateProjectToLatest(initialState) : createInitialProject();
   });
 
-  const [hasUnsavedChanges, setHasUnsavedChanges] = useState(false);
-  const [lastSavedAt, setLastSavedAt] = useState<string | null>(null);
   const [recoveryAvailable, setRecoveryAvailable] = useState<ProjectState | null>(null);
 
   // Undo/Redo stacks (lightweight snapshots without large binary blobs)
   const historyRef = useRef<ProjectState[]>([project]);
   const pointerRef = useRef<number>(0);
-  const isInternalUpdateRef = useRef<boolean>(false);
-
-  // Autosave timer
-  const autosaveTimerRef = useRef<any>(null);
 
   // Restore IndexedDB media blobs for clips missing valid objectUrl/file
   const restoreMediaBlobs = useCallback(async (proj: ProjectState): Promise<ProjectState> => {
@@ -144,22 +138,8 @@ export function useProject(initialState?: ProjectState) {
       historyRef.current = newHistory;
       pointerRef.current = newHistory.length - 1;
 
-      // Debounced autosave (1500ms)
-      if (autosaveTimerRef.current) clearTimeout(autosaveTimerRef.current);
-      autosaveTimerRef.current = setTimeout(async () => {
-        try {
-          await localIndexedDB.saveProjectDraft(sanitized);
-          setHasUnsavedChanges(false);
-          setLastSavedAt(new Date().toLocaleTimeString());
-        } catch (err) {
-          console.warn('Autosave failed:', err);
-        }
-      }, 1500);
-
       return stateWithFiles;
     });
-
-    setHasUnsavedChanges(true);
   }, []);
 
   // Initial recovery check on mount
@@ -175,13 +155,11 @@ export function useProject(initialState?: ProjectState) {
         setProject(fullyRestored);
         historyRef.current = [fullyRestored];
         pointerRef.current = 0;
-        setHasUnsavedChanges(false);
       }
     }).catch(() => {});
 
     return () => {
       isMounted = false;
-      if (autosaveTimerRef.current) clearTimeout(autosaveTimerRef.current);
     };
   }, [restoreMediaBlobs]);
 
@@ -191,7 +169,6 @@ export function useProject(initialState?: ProjectState) {
     historyRef.current = [recoveryAvailable];
     pointerRef.current = 0;
     setRecoveryAvailable(null);
-    setHasUnsavedChanges(false);
   }, [recoveryAvailable]);
 
   const dismissRecovery = useCallback(async () => {
@@ -213,7 +190,6 @@ export function useProject(initialState?: ProjectState) {
       pointerRef.current -= 1;
       const targetState = historyRef.current[pointerRef.current];
       setProject(targetState);
-      setHasUnsavedChanges(true);
     }
   }, []);
 
@@ -222,7 +198,6 @@ export function useProject(initialState?: ProjectState) {
       pointerRef.current += 1;
       const targetState = historyRef.current[pointerRef.current];
       setProject(targetState);
-      setHasUnsavedChanges(true);
     }
   }, []);
 
@@ -460,7 +435,6 @@ export function useProject(initialState?: ProjectState) {
     historyRef.current = [fresh];
     pointerRef.current = 0;
     setRecoveryAvailable(null);
-    setHasUnsavedChanges(false);
 
     try {
       if (clipIds.length > 0) {
@@ -793,15 +767,12 @@ export function useProject(initialState?: ProjectState) {
     setProject(migrated);
     historyRef.current = [migrated];
     pointerRef.current = 0;
-    setHasUnsavedChanges(false);
   }, []);
 
   return {
     project,
     setProject,
     loadProject,
-    hasUnsavedChanges,
-    lastSavedAt,
     recoveryAvailable,
     restoreRecoveredProject,
     dismissRecovery,

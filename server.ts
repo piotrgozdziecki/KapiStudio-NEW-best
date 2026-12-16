@@ -733,6 +733,81 @@ Zwróć wynik jako JSON z polami:
 app.post('/api/generate-story', handleGenerateStory);
 app.post('/api/generate-storyboard', handleGenerateStory);
 
+// AI Chat & Narrative Director endpoint used by MasterDirectorHubModal
+app.post('/api/generate-project-narrative', async (req, res) => {
+  try {
+    const {
+      projectTitle = 'Nowy Film',
+      prompt = '',
+      clipsCount = 0,
+      timelineItemsCount = 0,
+      clipsOverview = []
+    } = req.body || {};
+
+    const fallbackResponse = {
+      concept: `Układ narracyjny dla projektu "${projectTitle}" (${clipsCount} klipów w bibliotece, ${timelineItemsCount} na osi czasu). Rozpocznij od ujęć wprowadzających, buduj dynamikę w części głównej i zamknij film płynnym wyciszeniem.`,
+      narrative: prompt
+        ? `Uwzględniono wskazówkę: "${prompt}". Sugeruję zastosować miękkie przejścia Dissolve (0.6s) między scenami, wyrównać poziomy głośności mowy i włączyć delikatną gradację kolorystyczną.`
+        : 'Zastosuj strukturę 3 aktów: Prolog (ujęcia otwierające) -> Główna Akcja (dynamiczne cięcia) -> Finał z kartą końcową.',
+      musicSuggestion: 'Cinematic Ambient Piano / Warm Acoustic (78–92 BPM)'
+    };
+
+    if (!process.env.GEMINI_API_KEY) {
+      return res.json(fallbackResponse);
+    }
+
+    const aiPrompt = `Jesteś doświadczonym reżyserem montażu wideo w studiu Kapi-Studio. Odpowiedz po polsku, konkretnie i profesjonalnie.
+Projekt: "${projectTitle}"
+Liczba klipów w bibliotece: ${clipsCount}, na osi czasu: ${timelineItemsCount}
+Przegląd klipów: ${JSON.stringify(clipsOverview.slice(0, 12))}
+Pytanie / wytyczna użytkownika: "${prompt || 'Zaproponuj koncepcję montażu i muzykę'}"
+
+Zwróć obiekt JSON z polami:
+- "concept": zwięzła koncepcja montażowa (2-3 zdania)
+- "narrative": konkretne wskazówki dotyczące kolejności scen, tempa cięć i przejść (2-3 zdania)
+- "musicSuggestion": rekomendowany styl muzyczny i tempo BPM`;
+
+    try {
+      const response = await executeWithModelFallback(
+        (modelName) =>
+          ai.models.generateContent({
+            model: modelName,
+            contents: aiPrompt,
+            config: {
+              responseMimeType: 'application/json',
+              responseSchema: {
+                type: Type.OBJECT,
+                properties: {
+                  concept: { type: Type.STRING },
+                  narrative: { type: Type.STRING },
+                  musicSuggestion: { type: Type.STRING }
+                },
+                required: ['concept', 'narrative', 'musicSuggestion']
+              }
+            }
+          }),
+        ['gemini-3.1-flash-lite', 'gemini-3.8-flash']
+      );
+
+      const parsed = JSON.parse(response.text || '{}');
+      return res.json({
+        concept: parsed.concept || fallbackResponse.concept,
+        narrative: parsed.narrative || fallbackResponse.narrative,
+        musicSuggestion: parsed.musicSuggestion || fallbackResponse.musicSuggestion
+      });
+    } catch {
+      return res.json(fallbackResponse);
+    }
+  } catch (err: any) {
+    console.error('[AI Project Narrative] Error:', err);
+    return res.json({
+      concept: 'Zbuduj spójną narrację: otwarcie krajobrazem/detalem, rozwinięcie akcji i spokojny finał.',
+      narrative: 'Użyj funkcji Smart Montage w zakładce Reżyseria, aby automatycznie dopasować przejścia i tempo.',
+      musicSuggestion: 'Cinematic Piano & Warm Strings (80 BPM)'
+    });
+  }
+});
+
 // Stream a file from Google Drive directly to client (e.g. <video> or <img>)
 app.get('/api/drive/stream/:id', async (req, res) => {
   const fileId = req.params.id;
@@ -1728,7 +1803,7 @@ async function startServer() {
     ? distPath
     : (fs.existsSync(path.join(buildPath, 'index.html')) ? buildPath : null);
 
-  const isProduction = process.env.NODE_ENV === 'production' || !!staticPath;
+  const isProduction = process.env.NODE_ENV === 'production' || (!process.env.NODE_ENV && !!staticPath);
 
   if (isProduction && staticPath) {
     console.log(`[Production] Serving static files from: ${staticPath}`);

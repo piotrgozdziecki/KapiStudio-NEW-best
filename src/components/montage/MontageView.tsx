@@ -1289,11 +1289,11 @@ export function MontageView({
   }, []);
 
   return (
-    <div className="h-full w-full flex flex-col overflow-hidden bg-[#121214] text-zinc-100 select-none p-1.5 gap-1.5">
+    <div className="h-full w-full flex flex-col overflow-y-auto md:overflow-hidden bg-[#121214] text-zinc-100 select-none p-1.5 gap-1.5">
       {/* TOP ROW: CapCut 3-Panel Layout (Resource Browser + Player + Inspector) */}
-      <div className="flex-1 min-h-0 flex flex-col md:flex-row gap-1.5 overflow-hidden">
+      <div className="flex-1 min-h-0 flex flex-col md:flex-row gap-1.5 md:overflow-hidden">
         {/* Quadrant 1: Left Resource Browser */}
-        <div className="w-full md:w-[340px] lg:w-[390px] shrink-0 h-48 md:h-full overflow-hidden">
+        <div className="w-full md:w-[320px] lg:w-[370px] shrink-0 h-44 md:h-full overflow-hidden">
           <CapCutResourceBrowser
             project={project}
             activePreset={beautyGrade.preset}
@@ -1330,7 +1330,7 @@ export function MontageView({
         {/* Quadrant 2: Center Player Monitor */}
         <div 
           ref={playerContainerRef}
-          className={`flex-1 min-w-0 bg-[#18181b] border border-[#27272a] rounded-lg flex flex-col overflow-hidden relative ${
+          className={`flex-1 min-w-0 min-h-[240px] md:min-h-0 bg-[#18181b] border border-[#27272a] rounded-lg flex flex-col overflow-hidden relative ${
             isFullscreen ? 'fixed inset-0 z-50 rounded-none border-none justify-center p-2 bg-black' : ''
           }`}
         >
@@ -1465,18 +1465,18 @@ export function MontageView({
                 <div className="absolute inset-0 w-full h-full overflow-hidden pointer-events-none select-none">
                   {activeClip?.type === 'image' ? (
                     <img
-                      src={activeMediaSourceUrl || activeClip.thumbnailUrl}
+                      src={(activeMediaSourceUrl || activeClip.thumbnailUrl) || undefined}
                       alt=""
                       className="w-full h-full object-cover filter blur-3xl opacity-45 scale-125"
                     />
-                  ) : (
+                  ) : activeMediaSourceUrl ? (
                     <video
                       src={activeMediaSourceUrl}
                       muted
                       playsInline
                       className="w-full h-full object-cover filter blur-3xl opacity-45 scale-125"
                     />
-                  )}
+                  ) : null}
                 </div>
               )}
 
@@ -1508,16 +1508,18 @@ export function MontageView({
               />
 
               {/* Photo Element with Color Grading & Per-Clip Transforms */}
-              <img
-                src={activeMediaSourceUrl || activeClip?.thumbnailUrl || ''}
-                alt={activeClip?.name || 'Zdjęcie'}
-                style={{ filter: combinedMediaFilter, transform: activeMediaTransform }}
-                className={`relative z-10 w-full h-full pointer-events-none transition-all duration-150 ${
-                  activeClip?.type === 'image' ? 'block opacity-100' : 'hidden opacity-0'
-                } ${
-                  effectiveFitMode === 'fill' ? 'object-cover' : effectiveFitMode === 'original' ? 'object-none' : 'object-contain'
-                }`}
-              />
+              {(activeMediaSourceUrl || activeClip?.thumbnailUrl) && (
+                <img
+                  src={(activeMediaSourceUrl || activeClip?.thumbnailUrl) || undefined}
+                  alt={activeClip?.name || 'Zdjęcie'}
+                  style={{ filter: combinedMediaFilter, transform: activeMediaTransform }}
+                  className={`relative z-10 w-full h-full pointer-events-none transition-all duration-150 ${
+                    activeClip?.type === 'image' ? 'block opacity-100' : 'hidden opacity-0'
+                  } ${
+                    effectiveFitMode === 'fill' ? 'object-cover' : effectiveFitMode === 'original' ? 'object-none' : 'object-contain'
+                  }`}
+                />
+              )}
 
               {/* Empty Timeline Helper */}
               {!activeClip && (
@@ -1894,7 +1896,7 @@ export function MontageView({
           </div>
 
           {/* Quadrant 3: Right Inspector / Details Panel */}
-          <div className="w-full md:w-[320px] lg:w-[360px] xl:w-[380px] shrink-0 h-64 md:h-full overflow-hidden">
+          <div className="w-full md:w-[300px] lg:w-[340px] xl:w-[370px] shrink-0 h-56 md:h-full overflow-hidden">
             <CapCutInspectorPanel
               selectedItem={selectedItem || null}
               selectedClip={selectedClip || null}

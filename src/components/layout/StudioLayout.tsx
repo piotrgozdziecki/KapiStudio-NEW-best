@@ -290,7 +290,7 @@ export function StudioLayout({
   ];
 
   return (
-    <div className="min-h-screen md:h-screen md:overflow-hidden flex bg-[#121214] text-[#f4f4f5] relative selection:bg-[#00e5cc] selection:text-[#09090b] overflow-x-hidden">
+    <div className="h-[100dvh] overflow-hidden flex bg-[#121214] text-[#f4f4f5] relative selection:bg-[#00e5cc] selection:text-[#09090b]">
       {/* Subtle CapCut Pro Dark ambient cyan glow */}
       <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
         <div className="absolute top-0 left-1/3 w-[800px] h-[320px] bg-gradient-to-b from-[#00e5cc]/8 via-cyan-500/4 to-transparent blur-[140px]" />
@@ -662,10 +662,7 @@ export function StudioLayout({
               <div className="min-w-0 flex-1">
                 <div className="flex items-center justify-between gap-1">
                   <span className="text-xs font-bold text-zinc-100 truncate">Pro Video Engine</span>
-                  <span className="flex h-2 w-2 relative shrink-0">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                    <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-                  </span>
+                  <span className="inline-flex rounded-full h-2 w-2 bg-emerald-500 shrink-0" />
                 </div>
                 <span className="text-[10px] text-zinc-400 block truncate font-mono mt-0.5">WebGL2 • GPU 4K Ready</span>
               </div>

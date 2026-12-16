@@ -59,6 +59,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     const loginPromise = (async () => {
       try {
         const provider = new GoogleAuthProvider();
+        if (withDriveScopes) {
+          provider.addScope('https://www.googleapis.com/auth/drive.readonly');
+          provider.addScope('https://www.googleapis.com/auth/drive.file');
+        }
         provider.setCustomParameters({
           prompt: 'select_account'
         });

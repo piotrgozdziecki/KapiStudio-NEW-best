@@ -156,7 +156,13 @@ export function useAutoSave({
     if (!isLoaded) return;
 
     const throttleId = setTimeout(() => {
-      const currentHash = getProjectSignature(project);
+      const sanitized = sanitizeProjectForStorage(project);
+      let currentHash: string;
+      try {
+        currentHash = safeStringify(sanitized);
+      } catch {
+        currentHash = String(Date.now());
+      }
 
       // If initial mount or no previous hash recorded, record baseline
       if (!lastSavedHashRef.current) {
@@ -170,14 +176,14 @@ export function useAutoSave({
         setAutoSaveStatus('pending');
 
         // Immediate local draft save in background so crash/refresh never loses anything
-        localIndexedDB.saveProjectDraft({ ...sanitizeProjectForStorage(project), id: 'main-project' }).catch(() => {});
+        localIndexedDB.saveProjectDraft({ ...sanitized, id: 'main-project' }).catch(() => {});
 
         restartInactivityTimer();
       }
     }, 800); // Debounce for signature calculation
 
     return () => clearTimeout(throttleId);
-  }, [project, isLoaded, getProjectSignature, restartInactivityTimer]);
+  }, [project, isLoaded, restartInactivityTimer]);
 
   // Reset inactivity timer on user interaction if there are pending unsaved changes
   useEffect(() => {

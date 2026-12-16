@@ -1,28 +1,10 @@
-import React, { useState, useEffect, useCallback } from 'react';
-import { AlertTriangle } from 'lucide-react';
+import React, { useState, useEffect, useCallback, Suspense, lazy } from 'react';
 import { StudioLayout } from './layout/StudioLayout';
-import { ProjectOverviewView } from './project/ProjectOverviewView';
-import { MediaManager } from './media/MediaManager';
-import { MontageView } from './montage/MontageView';
-import { ExportView } from './export/ExportView';
-import { SettingsDiagnosticsView } from './settings/SettingsDiagnosticsView';
-import { AiAssistantModal } from './ai/AiAssistantModal';
-import { VoiceRecorderModal, type VoiceoverSaveOptions } from './VoiceRecorderModal';
-import { AiDirectorModal } from './director/AiDirectorModal';
-import { 
-  AiChronologicalMergeModal, 
-  DirectorMergeOptions 
-} from './director/AiChronologicalMergeModal';
-import { ProjectNarrativeModal } from './director/ProjectNarrativeModal';
-import { ProjectHealthPanel } from './director/ProjectHealthPanel';
-import { QuickActionsBar } from './director/QuickActionsBar';
-import { TemplateGalleryModal } from './templates/TemplateGalleryModal';
-import { QuickMergeModal } from './modals/QuickMergeModal';
-import { TitleCardModal } from './modals/TitleCardModal';
-import { BeatSyncModal } from './modals/BeatSyncModal';
-import { AutoCaptionsModal } from './modals/AutoCaptionsModal';
-import { SmartCutModal } from './modals/SmartCutModal';
+import type { VoiceoverSaveOptions } from './VoiceRecorderModal';
+import type { DirectorMergeOptions } from './director/AiChronologicalMergeModal';
+import type { DirectorHubTab } from './director/MasterDirectorHubModal';
 import { CommandPalette, type CommandItem } from './common/CommandPalette';
+import { DebugOverlay } from './common/DebugOverlay';
 import { 
   Play, 
   Scissors, 
@@ -35,41 +17,56 @@ import {
   Type, 
   RotateCcw, 
   RotateCw, 
-  HardDrive, 
   Cloud,
   FolderPlus,
   Sliders,
-  Maximize2
+  Loader2
 } from 'lucide-react';
 import type { ProjectTemplate } from '../types/template';
 import { useProject } from '../hooks/useProject';
 import { useAutoSave } from '../hooks/useAutoSave';
 import { useAuth } from '../lib/firebase/AuthContext';
-import { saveProject, loadProject, deleteProjectFromCloud } from '../lib/firebase/api';
+import { loadProject, deleteProjectFromCloud } from '../lib/firebase/api';
 import { onFirestoreConnectionChange, isFirestoreConnected } from '../lib/firebase/config';
 import { useStudioToast } from './common/ToastContext';
 import { probeVideoMetadata } from '../core/media/metadataProber';
 import { urlRegistry } from '../core/media/urlRegistry';
 import { localIndexedDB } from '../core/storage/indexedDBProvider';
-import { videoExportService } from '../core/export/videoExportService';
-import { MasterDirectorHubModal, DirectorHubTab } from './director/MasterDirectorHubModal';
-import type { ProjectState, MediaClip, TimelineItem, AudioTrackItem, TextLayer, VideoChapter, ClipCategory, TitleCard, TransitionType } from '../types/project';
+import type { ProjectState, MediaClip, TimelineItem, AudioTrackItem, TextLayer, VideoChapter, ClipCategory } from '../types/project';
+
+// Lazy-loaded heavy studio tabs & modals for fast clean startup
+const ProjectOverviewView = lazy(() => import('./project/ProjectOverviewView').then(m => ({ default: m.ProjectOverviewView })));
+const MediaManager = lazy(() => import('./media/MediaManager').then(m => ({ default: m.MediaManager })));
+const MontageView = lazy(() => import('./montage/MontageView').then(m => ({ default: m.MontageView })));
+const ExportView = lazy(() => import('./export/ExportView').then(m => ({ default: m.ExportView })));
+const SettingsDiagnosticsView = lazy(() => import('./settings/SettingsDiagnosticsView').then(m => ({ default: m.SettingsDiagnosticsView })));
+const ProjectHealthPanel = lazy(() => import('./director/ProjectHealthPanel').then(m => ({ default: m.ProjectHealthPanel })));
+const MasterDirectorHubModal = lazy(() => import('./director/MasterDirectorHubModal').then(m => ({ default: m.MasterDirectorHubModal })));
+const AiChronologicalMergeModal = lazy(() => import('./director/AiChronologicalMergeModal').then(m => ({ default: m.AiChronologicalMergeModal })));
+const VoiceRecorderModal = lazy(() => import('./VoiceRecorderModal').then(m => ({ default: m.VoiceRecorderModal })));
+const TemplateGalleryModal = lazy(() => import('./templates/TemplateGalleryModal').then(m => ({ default: m.TemplateGalleryModal })));
+const BeatSyncModal = lazy(() => import('./modals/BeatSyncModal').then(m => ({ default: m.BeatSyncModal })));
+const AutoCaptionsModal = lazy(() => import('./modals/AutoCaptionsModal').then(m => ({ default: m.AutoCaptionsModal })));
+const SmartCutModal = lazy(() => import('./modals/SmartCutModal').then(m => ({ default: m.SmartCutModal })));
+
+function StudioViewLoader() {
+  return (
+    <div className="flex-1 w-full h-full min-h-[240px] flex flex-col items-center justify-center gap-3 text-zinc-400">
+      <Loader2 className="w-6 h-6 text-[#00e5cc] animate-spin" />
+      <span className="text-xs font-mono tracking-wider uppercase text-zinc-500">Wczytywanie modułu...</span>
+    </div>
+  );
+}
 
 export function StudioApp() {
   const [activeTab, setActiveTab] = useState<string>('montage');
   const [isMasterHubOpen, setIsMasterHubOpen] = useState(false);
   const [masterHubTab, setMasterHubTab] = useState<DirectorHubTab>('director');
-  const [isAiModalOpen, setIsAiModalOpen] = useState(false);
-  const [isDirectorModalOpen, setIsDirectorModalOpen] = useState(false);
   const [isChronologicalModalOpen, setIsChronologicalModalOpen] = useState(false);
   const [chronologicalClips, setChronologicalClips] = useState<MediaClip[]>([]);
-  const [isProjectNarrativeModalOpen, setIsProjectNarrativeModalOpen] = useState(false);
   const [isHealthPanelOpen, setIsHealthPanelOpen] = useState(false);
   const [isVoiceRecorderOpen, setIsVoiceRecorderOpen] = useState(false);
   const [isTemplateGalleryOpen, setIsTemplateGalleryOpen] = useState(false);
-  const [isQuickMergeOpen, setIsQuickMergeOpen] = useState(false);
-  const [titleCardModalType, setTitleCardModalType] = useState<'intro' | 'outro'>('intro');
-  const [isTitleCardModalOpen, setIsTitleCardModalOpen] = useState(false);
   const [isBeatSyncModalOpen, setIsBeatSyncModalOpen] = useState(false);
   const [isAutoCaptionsModalOpen, setIsAutoCaptionsModalOpen] = useState(false);
   const [isSmartCutModalOpen, setIsSmartCutModalOpen] = useState(false);
@@ -109,7 +106,6 @@ export function StudioApp() {
     redo,
     canUndo,
     canRedo,
-    hasUnsavedChanges,
     recoveryAvailable,
     restoreRecoveredProject,
     dismissRecovery,
@@ -120,13 +116,12 @@ export function StudioApp() {
     resetToCleanProject
   } = useProject();
   
-  const { user, loading: authLoading, login } = useAuth();
+  const { user, loading: authLoading } = useAuth();
   const [isSaving, setIsSaving] = useState(false);
   const [isDbConnected, setIsDbConnected] = useState(true);
-  const [gpuWarningHint, setGpuWarningHint] = useState<string | null>(null);
   const toast = useStudioToast();
 
-  // Debounced auto-save function triggering every 30 seconds of inactivity to the Firebase Firestore backend
+  // Unified auto-save coordinator (IndexedDB instant draft + 30s inactivity cloud sync to Firebase Firestore)
   const {
     isAutoSaving,
     autoSaveStatus,
@@ -140,36 +135,12 @@ export function StudioApp() {
     isLoaded: hasLoaded,
     inactivityDelayMs: 30_000,
     onSaveSuccess: (time) => {
-      console.log(`[StudioApp] Auto-saved to Firebase Firestore at ${time}`);
+      console.log(`[StudioApp] Auto-saved at ${time}`);
     },
     onSaveError: (err) => {
       console.warn('[StudioApp] Auto-save error notice:', err);
     }
   });
-
-  // Probe GPU hardware acceleration support on startup
-  useEffect(() => {
-    async function checkGpuSupport() {
-      try {
-        const caps = await videoExportService.getDiagnostics();
-        const hasGpu = Boolean(
-          caps.webCodecsSupported &&
-          caps.videoEncoderSupported &&
-          (caps.hevcHardware || caps.av1Hardware || caps.vp9Hardware || caps.h264Supported)
-        );
-        if (!hasGpu) {
-          setGpuWarningHint(
-            'Brak aktywnej akceleracji sprzętowej GPU w przeglądarce (WebCodecs / MediaRecorder). Włącz opcję "Używaj akceleracji sprzętowej, gdy jest dostępna" w ustawieniach przeglądarki (np. chrome://settings/system dla Chrome/Edge lub Ustawienia -> System w Safari), aby przyspieszyć renderowanie 10x i zapobiec błędom eksportu.'
-          );
-        } else {
-          setGpuWarningHint(null);
-        }
-      } catch (err) {
-        console.warn('[StudioApp] GPU capability check:', err);
-      }
-    }
-    checkGpuSupport();
-  }, []);
 
   // Sync DB connection status
   useEffect(() => {
@@ -484,74 +455,6 @@ export function StudioApp() {
     toast.showSuccess(`Pomyślnie dodano ${newItems.length} filmów do montażu.`);
     setActiveTab('montage');
   }, [project.timelineItems, addTimelineItems, toast]);
-
-  const handleApplyQuickMerge = useCallback((
-    items: { clip: MediaClip; trimStart: number; trimEnd: number; transition: TransitionType }[],
-    introCard?: TitleCard,
-    outroCard?: TitleCard
-  ) => {
-    let currentTimelineTime = 0;
-    const newTimelineItems: TimelineItem[] = items.map((item, index) => {
-      const dur = Math.max(0.5, item.trimEnd - item.trimStart);
-      const start = currentTimelineTime;
-      currentTimelineTime += dur;
-
-      return {
-        id: `ti_merge_${Date.now()}_${index}`,
-        clipId: item.clip.id,
-        trackId: 'v1',
-        sourceStart: item.trimStart,
-        sourceEnd: item.trimEnd,
-        timelineStart: Number(start.toFixed(2)),
-        duration: Number(dur.toFixed(2)),
-        speed: 1,
-        volume: 1,
-        fadeIn: index === 0 ? 0.6 : 0,
-        fadeOut: index === items.length - 1 ? 0.8 : 0,
-        muted: false,
-        scale: 1,
-        rotation: 0,
-        fitMode: 'fit',
-        transitionIn: index === 0 ? 'fade' : item.transition,
-        transitionDuration: 0.5,
-        titleCard: index === 0 && introCard?.enabled ? introCard : undefined,
-        outroCard: index === items.length - 1 && outroCard?.enabled ? outroCard : undefined
-      };
-    });
-
-    const updatedState: ProjectState = {
-      ...project,
-      timelineItems: newTimelineItems,
-      settings: {
-        ...project.settings,
-        introCard: introCard || project.settings.introCard,
-        outroCard: outroCard || project.settings.outroCard
-      },
-      updatedAt: new Date().toISOString()
-    };
-
-    pushState(updatedState);
-    setActiveTab('montage');
-    toast.showSuccess(`Pomyślnie scalono ${items.length} ujęć z czołówką i planszą końcową.`);
-  }, [project, pushState, toast]);
-
-  const handleSaveGlobalTitleCard = useCallback((card: TitleCard) => {
-    if (card.cardType === 'outro') {
-      pushState({
-        ...project,
-        settings: { ...project.settings, outroCard: card },
-        updatedAt: new Date().toISOString()
-      });
-      toast.showSuccess('Zaktualizowano kartę końcową (Outro / Napisy).');
-    } else {
-      pushState({
-        ...project,
-        settings: { ...project.settings, introCard: card },
-        updatedAt: new Date().toISOString()
-      });
-      toast.showSuccess('Zaktualizowano kartę początkową (Intro / Czołówka).');
-    }
-  }, [project, pushState, toast]);
 
   const handleBatchRemoveMediaClips = useCallback((ids: string[]) => {
     if (!ids || ids.length === 0) return;
@@ -977,28 +880,6 @@ export function StudioApp() {
     }
   }, [project, handleApplyChronologicalMerge, toast]);
 
-  const handleMagicProduce = useCallback(async () => {
-    if (project.mediaLibrary.length === 0) {
-      toast.showWarning('Dodaj filmy do projektu, aby reżyser mógł je scalić i wyeksportować.');
-      return;
-    }
-
-    if (gpuWarningHint) {
-      toast.showWarning(`⚠️ ${gpuWarningHint}`);
-    }
-
-    toast.showInfo('🚀 Uruchamiam Magiczną Produkcję (1-Kliknięcie): Reżyseria Smart Montage...');
-    
-    // 1. Run the one-click director cut (now upgraded to AI Smart Montage)
-    await handleOneClickDirectorCut();
-    
-    // 2. Switch to export tab
-    setActiveTab('export');
-    
-    // 3. Inform the user and potentially auto-navigate
-    toast.showSuccess('✨ Inteligentny montaż zakończony. Twój film jest gotowy do finalnego wygenerowania!');
-  }, [project, handleOneClickDirectorCut, toast, gpuWarningHint]);
-
   const handleApplyCaptionsToLibrary = useCallback((updates: { id: string; name: string; category: ClipCategory; comment: string; tags: string[] }[]) => {
     const updateMap = new Map<string, { name: string; category: ClipCategory; comment: string; tags: string[] }>();
     updates.forEach(u => updateMap.set(u.id, u));
@@ -1093,7 +974,7 @@ export function StudioApp() {
         onProjectNameChange={handleProjectNameChange}
         isSaving={isSaving || isAutoSaving}
         onSave={handleSave}
-        hasUnsavedChanges={hasUnsavedChanges || autoSaveHasUnsaved}
+        hasUnsavedChanges={autoSaveHasUnsaved}
         autoSaveStatus={autoSaveStatus}
         lastSavedAt={autoSaveLastSavedAt}
         secondsUntilAutoSave={secondsUntilAutoSave}
@@ -1122,93 +1003,21 @@ export function StudioApp() {
         onOpenSmartCut={() => setIsSmartCutModalOpen(true)}
         isDbConnected={isDbConnected}
       >
-        <div className="flex-1 w-full min-h-0 overflow-y-auto overflow-x-hidden relative custom-scrollbar flex flex-col gap-3 p-2 sm:p-4 md:p-6 max-w-full pb-24 md:pb-6">
-          
-          {/* GPU Hardware Acceleration Warning Banner */}
-          {gpuWarningHint && (
-            <div className="shrink-0 w-full p-3.5 sm:p-4 rounded-2xl bg-amber-950/40 border border-amber-500/50 text-amber-200 text-xs flex items-start sm:items-center justify-between gap-3 shadow-lg animate-fadeIn">
-              <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center shrink-0 text-amber-400">
-                  <AlertTriangle className="w-4 h-4 animate-pulse" />
-                </div>
-                <div>
-                  <span className="font-bold text-amber-300 block text-xs sm:text-sm">Wykryto Brak Akceleracji GPU (WebCodecs / MediaRecorder)</span>
-                  <p className="text-amber-100/90 text-xs mt-0.5 leading-relaxed">{gpuWarningHint}</p>
-                </div>
+        {activeTab === 'montage' ? (
+          <div className="flex-1 min-h-0 w-full h-full flex flex-col overflow-hidden">
+            {isHealthPanelOpen && (
+              <div className="shrink-0 p-2 bg-[#141417] border-b border-[#27272a] max-h-64 overflow-y-auto custom-scrollbar">
+                <Suspense fallback={null}>
+                  <ProjectHealthPanel
+                    project={project}
+                    onApplyFixedProject={pushState}
+                    onOpenFullReport={() => setActiveTab('export')}
+                  />
+                </Suspense>
               </div>
-              <button 
-                onClick={() => setActiveTab('export')}
-                className="shrink-0 px-3 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap"
-              >
-                Konfiguruj Eksport
-              </button>
-            </div>
-          )}
-
-          {/* Project Health Floating Drawer */}
-          {isHealthPanelOpen && (
-            <div className="shrink-0">
-              <ProjectHealthPanel 
-                project={project}
-                onApplyFixedProject={pushState}
-                onOpenFullReport={() => setActiveTab('export')}
-              />
-            </div>
-          )}
-
-          {/* TAB 1: PROJEKT (Start Screen & Overview) */}
-          {activeTab === 'project' && (
-            <div className="min-h-full h-full px-1 md:px-0">
-              <ProjectOverviewView
-                project={project}
-                onNavigateTab={setActiveTab}
-                onAddFiles={handleAddFiles}
-                onResetProject={handleResetProject}
-                onClearCache={handleClearCache}
-                isProcessing={isProcessingFiles}
-              />
-            </div>
-          )}
-
-          {/* TAB 2: MEDIA (Media Library & Clip Cards) */}
-          {activeTab === 'media' && (
-            <div className="min-h-full h-full px-1 md:px-0">
-              <MediaManager 
-                clips={project.mediaLibrary}
-                onAddClips={(newClips) => {
-                  addMediaClips(newClips);
-                }}
-                onUpdateClip={updateMediaClip}
-                onRemoveClip={(id) => {
-                  removeMediaClip(id);
-                }}
-                onAddToTimeline={handleAddToTimeline}
-                onBatchAddToTimeline={handleBatchAddToTimeline}
-                onBatchRemoveClips={handleBatchRemoveMediaClips}
-                onEditClip={(clip) => {
-                  handleAddToTimeline(clip);
-                  setActiveTab('montage');
-                }}
-                onMoveClipOrder={handleMoveTimelineItemOrder}
-                onRelinkSource={relinkMediaSource}
-                onVerifyDurations={verifyAndRepairAllClipDurations}
-                onClearFavorites={clearFavorites}
-                onClearAllMedia={handleResetProject}
-                onResetProject={handleResetProject}
-                onOpenChronologicalModal={(selected) => {
-                  setChronologicalClips(selected && selected.length > 0 ? selected : project.mediaLibrary);
-                  setIsChronologicalModalOpen(true);
-                }}
-                onQuickApplyDirectorCut={handleOneClickDirectorCut}
-                onNavigateToExport={() => setActiveTab('export')}
-              />
-            </div>
-          )}
-
-          {/* TAB 3: MONTAŻ (Pro Montage & Sequence Editor) */}
-          {activeTab === 'montage' && (
-            <div className="h-full rounded-2xl overflow-hidden shadow-2xl border border-[#27272a]">
-              <MontageView 
+            )}
+            <Suspense fallback={<StudioViewLoader />}>
+              <MontageView
                 project={project}
                 onUpdateTimelineItem={updateTimelineItem}
                 onDeleteTimelineItem={removeTimelineItem}
@@ -1227,180 +1036,172 @@ export function StudioApp() {
                 onOpenBeatSync={() => setIsBeatSyncModalOpen(true)}
                 onOpenAutoCaptions={() => setIsAutoCaptionsModalOpen(true)}
               />
-            </div>
-          )}
+            </Suspense>
+          </div>
+        ) : (
+          <div className="flex-1 min-h-0 w-full overflow-y-auto overflow-x-hidden relative custom-scrollbar flex flex-col gap-5 p-3 sm:p-5 md:p-6 max-w-full">
+            {isHealthPanelOpen && (
+              <div className="shrink-0 max-w-7xl mx-auto w-full">
+                <Suspense fallback={null}>
+                  <ProjectHealthPanel
+                    project={project}
+                    onApplyFixedProject={pushState}
+                    onOpenFullReport={() => setActiveTab('export')}
+                  />
+                </Suspense>
+              </div>
+            )}
 
-          {/* TAB 4: EKSPORT (Final ISO MP4 Export) */}
-          {activeTab === 'export' && (
-            <div className="h-full rounded-2xl overflow-hidden shadow-2xl border border-[#27272a]">
-              <ExportView 
-                project={project} 
-                onUpdateProject={pushState}
-                onNavigateTab={setActiveTab}
-                onResetProject={handleResetProject}
-              />
-            </div>
-          )}
+            <Suspense fallback={<StudioViewLoader />}>
+              {activeTab === 'project' && (
+                <ProjectOverviewView
+                  project={project}
+                  onNavigateTab={setActiveTab}
+                  onAddFiles={handleAddFiles}
+                  isProcessing={isProcessingFiles}
+                />
+              )}
 
-          {/* TAB 5: USTAWIENIA & DIAGNOSTYKA */}
-          {activeTab === 'settings' && (
-            <div className="h-full rounded-2xl overflow-hidden shadow-2xl border border-[#27272a]">
-              <SettingsDiagnosticsView 
-                project={project}
-                onUpdateProject={pushState}
-                onClearCache={handleClearCache}
-                onResetProject={handleResetProject}
-              />
-            </div>
-          )}
+              {activeTab === 'media' && (
+                <MediaManager
+                  clips={project.mediaLibrary}
+                  onAddClips={(newClips) => {
+                    addMediaClips(newClips);
+                  }}
+                  onUpdateClip={updateMediaClip}
+                  onRemoveClip={(id) => {
+                    removeMediaClip(id);
+                  }}
+                  onAddToTimeline={handleAddToTimeline}
+                  onBatchAddToTimeline={handleBatchAddToTimeline}
+                  onBatchRemoveClips={handleBatchRemoveMediaClips}
+                  onEditClip={(clip) => {
+                    handleAddToTimeline(clip);
+                    setActiveTab('montage');
+                  }}
+                  onMoveClipOrder={handleMoveTimelineItemOrder}
+                  onRelinkSource={relinkMediaSource}
+                  onVerifyDurations={verifyAndRepairAllClipDurations}
+                  onClearFavorites={clearFavorites}
+                  onClearAllMedia={clearAllMedia}
+                  onOpenChronologicalModal={(selected) => {
+                    setChronologicalClips(selected && selected.length > 0 ? selected : project.mediaLibrary);
+                    setIsChronologicalModalOpen(true);
+                  }}
+                  onQuickApplyDirectorCut={handleOneClickDirectorCut}
+                  onNavigateToExport={() => setActiveTab('export')}
+                />
+              )}
 
-        </div>
+              {activeTab === 'export' && (
+                <ExportView
+                  project={project}
+                  onUpdateProject={pushState}
+                  onNavigateTab={setActiveTab}
+                  onResetProject={handleResetProject}
+                />
+              )}
+
+              {activeTab === 'settings' && (
+                <SettingsDiagnosticsView
+                  project={project}
+                  onUpdateProject={pushState}
+                  onClearCache={handleClearCache}
+                  onResetProject={handleResetProject}
+                />
+              )}
+            </Suspense>
+          </div>
+        )}
       </StudioLayout>
-      
-      {/* Unified Master AI Director Hub Modal */}
-      {isMasterHubOpen && (
-        <MasterDirectorHubModal
-          isOpen={isMasterHubOpen}
-          initialTab={masterHubTab}
-          onClose={() => setIsMasterHubOpen(false)}
-          project={project}
-          onApplyProject={(updated) => {
-            pushState(updated);
-            setActiveTab('montage');
-          }}
-          onNavigateToExport={() => setActiveTab('export')}
-          onOpenVoiceRecorder={() => setIsVoiceRecorderOpen(true)}
-        />
-      )}
 
-      {/* AI Assistant Modal */}
-      <AiAssistantModal 
-        project={project}
-        isOpen={isAiModalOpen}
-        onClose={() => setIsAiModalOpen(false)}
-        onApplyUpdatedProject={(updated) => {
-          pushState(updated);
-          setActiveTab('montage');
-        }}
-      />
+      <Suspense fallback={null}>
+        {isMasterHubOpen && (
+          <MasterDirectorHubModal
+            isOpen={isMasterHubOpen}
+            initialTab={masterHubTab}
+            onClose={() => setIsMasterHubOpen(false)}
+            project={project}
+            onApplyProject={(updated) => {
+              pushState(updated);
+              setActiveTab('montage');
+            }}
+            onNavigateToExport={() => setActiveTab('export')}
+            onOpenVoiceRecorder={() => setIsVoiceRecorderOpen(true)}
+          />
+        )}
 
-      {/* AI Director Modal */}
-      <AiDirectorModal
-        isOpen={isDirectorModalOpen}
-        onClose={() => setIsDirectorModalOpen(false)}
-        project={project}
-        onApplyProject={(updated) => {
-          pushState(updated);
-          setActiveTab('montage');
-        }}
-        onUpdateClipAnalysis={(clipId, analysis) => {
-          updateMediaClip(clipId, { analysis });
-        }}
-      />
+        {isChronologicalModalOpen && (
+          <AiChronologicalMergeModal
+            isOpen={isChronologicalModalOpen}
+            onClose={() => setIsChronologicalModalOpen(false)}
+            clips={chronologicalClips.length > 0 ? chronologicalClips : project.mediaLibrary}
+            onApplyToTimeline={handleApplyChronologicalMerge}
+            onApplyCaptionsToLibrary={handleApplyCaptionsToLibrary}
+            onOpenQuickMerge={() => setActiveTab('export')}
+          />
+        )}
 
-      {/* AI Smart Chronological Sequencing & Auto-Captioning Modal */}
-      <AiChronologicalMergeModal
-        isOpen={isChronologicalModalOpen}
-        onClose={() => setIsChronologicalModalOpen(false)}
-        clips={chronologicalClips.length > 0 ? chronologicalClips : project.mediaLibrary}
-        onApplyToTimeline={handleApplyChronologicalMerge}
-        onApplyCaptionsToLibrary={handleApplyCaptionsToLibrary}
-        onOpenQuickMerge={() => setActiveTab('export')}
-      />
+        {isVoiceRecorderOpen && (
+          <VoiceRecorderModal
+            isOpen={isVoiceRecorderOpen}
+            onClose={() => setIsVoiceRecorderOpen(false)}
+            onSaveVoiceover={handleVoiceoverSave}
+            defaultText="Głos lektora i narracja do filmu..."
+          />
+        )}
 
-      {/* Project Narrative Builder Modal */}
-      <ProjectNarrativeModal
-        isOpen={isProjectNarrativeModalOpen}
-        onClose={() => setIsProjectNarrativeModalOpen(false)}
-        project={project}
-        onApplyProject={(updated) => {
-          pushState(updated);
-          setActiveTab('montage');
-        }}
-      />
+        {isTemplateGalleryOpen && (
+          <TemplateGalleryModal
+            isOpen={isTemplateGalleryOpen}
+            onClose={() => setIsTemplateGalleryOpen(false)}
+            project={project}
+            onApplyTemplate={handleApplyTemplate}
+          />
+        )}
 
-      {/* Voiceover Recorder Modal */}
-      <VoiceRecorderModal 
-        isOpen={isVoiceRecorderOpen}
-        onClose={() => setIsVoiceRecorderOpen(false)}
-        onSaveVoiceover={handleVoiceoverSave}
-        defaultText="Głos lektora i narracja do filmu..."
-      />
+        {isBeatSyncModalOpen && (
+          <BeatSyncModal
+            isOpen={isBeatSyncModalOpen}
+            onClose={() => setIsBeatSyncModalOpen(false)}
+            project={project}
+            onApplyUpdatedProject={(updated) => {
+              pushState(updated);
+              setActiveTab('montage');
+            }}
+          />
+        )}
 
-      {/* Template Gallery Modal (Firebase Cloud Storage & Preset Structures) */}
-      <TemplateGalleryModal
-        isOpen={isTemplateGalleryOpen}
-        onClose={() => setIsTemplateGalleryOpen(false)}
-        project={project}
-        onApplyTemplate={handleApplyTemplate}
-      />
+        {isAutoCaptionsModalOpen && (
+          <AutoCaptionsModal
+            isOpen={isAutoCaptionsModalOpen}
+            onClose={() => setIsAutoCaptionsModalOpen(false)}
+            project={project}
+            onApplyTextLayers={(newTextLayers) => {
+              pushState({
+                ...project,
+                textLayers: newTextLayers,
+                updatedAt: new Date().toISOString()
+              });
+              setActiveTab('montage');
+            }}
+          />
+        )}
 
-      {/* Szybkie Scalanie Filmów (Quick Merge) */}
-      {isQuickMergeOpen && (
-        <QuickMergeModal
-          isOpen={isQuickMergeOpen}
-          onClose={() => setIsQuickMergeOpen(false)}
-          mediaLibrary={project.mediaLibrary}
-          projectSettings={project.settings}
-          onApplyMerge={handleApplyQuickMerge}
-          onNavigateToExport={() => setActiveTab('export')}
-        />
-      )}
+        {isSmartCutModalOpen && (
+          <SmartCutModal
+            isOpen={isSmartCutModalOpen}
+            onClose={() => setIsSmartCutModalOpen(false)}
+            project={project}
+            onUpdateTimelineItems={(newItems) => {
+              updateTimelineItems(newItems);
+              setActiveTab('montage');
+            }}
+          />
+        )}
+      </Suspense>
 
-      {/* Karty Intro & Outro (Title Cards) */}
-      {isTitleCardModalOpen && (
-        <TitleCardModal
-          isOpen={isTitleCardModalOpen}
-          onClose={() => setIsTitleCardModalOpen(false)}
-          cardType={titleCardModalType}
-          initialCard={titleCardModalType === 'outro' ? project.settings.outroCard : project.settings.introCard}
-          projectTitle={project.name}
-          onSave={handleSaveGlobalTitleCard}
-        />
-      )}
-
-      {/* Beat-Sync & Rhythmic Montage Modal */}
-      {isBeatSyncModalOpen && (
-        <BeatSyncModal
-          isOpen={isBeatSyncModalOpen}
-          onClose={() => setIsBeatSyncModalOpen(false)}
-          project={project}
-          onApplyUpdatedProject={(updated) => {
-            pushState(updated);
-            setActiveTab('montage');
-          }}
-        />
-      )}
-
-      {/* Auto-Captions & Subtitle Studio Modal */}
-      {isAutoCaptionsModalOpen && (
-        <AutoCaptionsModal
-          isOpen={isAutoCaptionsModalOpen}
-          onClose={() => setIsAutoCaptionsModalOpen(false)}
-          project={project}
-          onApplyTextLayers={(newTextLayers) => {
-            pushState({
-              ...project,
-              textLayers: newTextLayers,
-              updatedAt: new Date().toISOString()
-            });
-            setActiveTab('montage');
-          }}
-        />
-      )}
-
-      {/* Smart Cut & Silence Detection Modal */}
-      {isSmartCutModalOpen && (
-        <SmartCutModal
-          isOpen={isSmartCutModalOpen}
-          onClose={() => setIsSmartCutModalOpen(false)}
-          project={project}
-          onUpdateTimelineItems={(newItems) => {
-            updateTimelineItems(newItems);
-            setActiveTab('montage');
-          }}
-        />
-      )}
+      <DebugOverlay />
 
       {/* Global Raycast/Linear Command Palette (Cmd+K) */}
       <CommandPalette
@@ -1454,7 +1255,7 @@ export function StudioApp() {
             title: 'Reżyser Master & Asystent Montażu',
             subtitle: 'Inteligentny audyt, storyboard i automatyczne sekwencjonowanie',
             icon: Wand2,
-            action: () => setIsDirectorModalOpen(true)
+            action: () => handleOpenMasterHub('director')
           },
           {
             id: 'cmd-export',

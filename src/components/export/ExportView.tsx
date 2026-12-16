@@ -1096,7 +1096,7 @@ export function ExportView({ project, onUpdateProject, onNavigateTab, onResetPro
   };
 
   return (
-    <div className="max-w-5xl mx-auto w-full px-4 sm:px-6 py-6 sm:py-8 flex flex-col gap-6 sm:gap-8">
+    <div className="max-w-6xl mx-auto w-full flex flex-col gap-6">
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#27272a] pb-4">
         <div>
@@ -2059,17 +2059,19 @@ export function ExportView({ project, onUpdateProject, onNavigateTab, onResetPro
 
           {/* Large video player preview */}
           <div className="relative aspect-video max-w-3xl mx-auto bg-black rounded-xl overflow-hidden border border-[#2E2E36] shadow-2xl group">
-            <video
-              ref={videoPlayerRef}
-              src={output.url}
-              controls
-              playsInline
-              preload="auto"
-              onPlay={() => setIsPlayingResult(true)}
-              onPause={() => setIsPlayingResult(false)}
-              onEnded={() => setIsPlayingResult(false)}
-              className="w-full h-full object-contain cursor-pointer"
-            />
+            {output.url && (
+              <video
+                ref={videoPlayerRef}
+                src={output.url}
+                controls
+                playsInline
+                preload="auto"
+                onPlay={() => setIsPlayingResult(true)}
+                onPause={() => setIsPlayingResult(false)}
+                onEnded={() => setIsPlayingResult(false)}
+                className="w-full h-full object-contain cursor-pointer"
+              />
+            )}
             {!isPlayingResult && (
               <div 
                 className="absolute inset-0 flex items-center justify-center pointer-events-none pb-12"
