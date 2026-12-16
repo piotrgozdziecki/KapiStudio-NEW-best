@@ -176,7 +176,11 @@ export function QuickActionsBar({
       });
     } catch (e: any) {
       if (e?.message !== 'Generowanie proxy zostało przerwane') {
-        alert('Błąd optymalizacji: ' + e?.message);
+        setFeedbackResult({
+          title: 'Błąd optymalizacji',
+          message: e?.message || 'Nie udało się wygenerować lekkich plików proxy.',
+          type: 'info'
+        });
       }
     } finally {
       setIsRunning(false);
@@ -220,18 +224,18 @@ export function QuickActionsBar({
   return (
     <>
       {/* Action buttons bar */}
-      <div className="flex items-center gap-3 p-2 bg-zinc-950/90 border border-zinc-800/80 rounded-2xl shadow-xl text-xs backdrop-blur-xl overflow-x-auto custom-scrollbar touch-pan-x w-full max-w-full">
+      <div className="flex items-center gap-2.5 p-2 bg-[#18181b]/95 border border-[#27272a] rounded-2xl shadow-xl text-xs backdrop-blur-xl overflow-x-auto custom-scrollbar touch-pan-x w-full max-w-full">
         {/* 0. MASTER PRODUCE BUTTON */}
         <button
           onClick={onMagicProduce || onOpenChronologicalModal}
           disabled={isRunning}
-          className="group relative flex items-center gap-3 px-5 py-2.5 rounded-xl btn-primary text-white cursor-pointer transition-all font-bold disabled:opacity-50 shadow-lg shadow-indigo-600/30 shrink-0 overflow-hidden font-sans"
+          className="group relative flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-[#00e5cc] hover:bg-[#14f3db] text-[#09090b] cursor-pointer transition-all font-bold disabled:opacity-50 shadow-lg shadow-[#00e5cc]/20 shrink-0 overflow-hidden whitespace-nowrap"
           title="PRODUKCJA MISTRZOWSKA: Automatyczny montaż, kolejność i przejścia w 1 kliknięciu"
         >
-          <Sparkles className="w-5 h-5 text-white animate-pulse" />
+          <Sparkles className="w-4 h-4 text-[#09090b]" />
           <span className="tracking-tight uppercase">PRODUKCJA MISTRZOWSKA (1-Klik)</span>
-          <div className="flex items-center justify-center w-6 h-6 rounded-full bg-white/20 text-xs">
-            <Zap className="w-4 h-4 fill-white" />
+          <div className="flex items-center justify-center w-5 h-5 rounded-full bg-[#09090b]/15 text-xs">
+            <Zap className="w-3.5 h-3.5 fill-current" />
           </div>
         </button>
 
@@ -240,10 +244,10 @@ export function QuickActionsBar({
           <button
             onClick={onOpenQuickMerge}
             disabled={isRunning}
-            className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700/80 text-zinc-200 hover:text-white cursor-pointer transition-all font-semibold font-sans shrink-0"
+            className="flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-[#141417] hover:bg-[#27272a] border border-[#27272a] text-zinc-200 hover:text-white cursor-pointer transition-all font-semibold shrink-0 whitespace-nowrap"
             title="Szybkie scalanie wybranych klipów z czołówką i napisami końcowymi"
           >
-            <Zap className="w-5 h-5 text-indigo-400" />
+            <Zap className="w-4 h-4 text-[#00e5cc]" />
             <span>Szybkie Scalanie</span>
           </button>
         )}
@@ -253,10 +257,10 @@ export function QuickActionsBar({
           <button
             onClick={onOpenBeatSyncModal}
             disabled={isRunning}
-            className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-950/60 hover:bg-indigo-900/70 border border-indigo-500/40 text-indigo-200 hover:text-white cursor-pointer transition-all font-bold font-sans shrink-0 shadow-sm"
+            className="flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-[#00e5cc]/10 hover:bg-[#00e5cc]/20 border border-[#00e5cc]/40 text-[#00e5cc] cursor-pointer transition-all font-bold shrink-0 shadow-sm whitespace-nowrap"
             title="Wykryj bity w muzyce i automatycznie dopasuj cięcia ujęć do tempa BPM"
           >
-            <Activity className="w-5 h-5 text-indigo-400 animate-pulse" />
+            <Activity className="w-4 h-4 text-[#00e5cc]" />
             <span>Beat-Sync (Rytm Muzyki)</span>
           </button>
         )}
@@ -266,10 +270,10 @@ export function QuickActionsBar({
           <button
             onClick={onOpenAutoCaptionsModal}
             disabled={isRunning}
-            className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-purple-950/60 hover:bg-purple-900/70 border border-purple-500/40 text-purple-200 hover:text-white cursor-pointer transition-all font-semibold font-sans shrink-0"
-            title="Automatyczne generowanie napisów, transkrypcja mowy na żywo i napisy viral karaoke"
+            className="flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-[#141417] hover:bg-[#27272a] border border-[#00e5cc]/30 text-zinc-200 hover:text-white cursor-pointer transition-all font-semibold shrink-0 whitespace-nowrap"
+            title="Automatyczne generowanie napisów, transkrypcja mowy na żywo i napisy dynamiczne"
           >
-            <Type className="w-5 h-5 text-purple-400" />
+            <Type className="w-4 h-4 text-[#00e5cc]" />
             <span>Napisy & Auto-Captions</span>
           </button>
         )}
@@ -279,10 +283,10 @@ export function QuickActionsBar({
           <button
             onClick={onOpenTitleCardModal}
             disabled={isRunning}
-            className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700/80 text-zinc-300 hover:text-white cursor-pointer transition-all font-semibold font-sans shrink-0"
+            className="flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-[#141417] hover:bg-[#27272a] border border-[#27272a] text-zinc-300 hover:text-white cursor-pointer transition-all font-semibold shrink-0 whitespace-nowrap"
             title="Dodaj lub edytuj kartę czołówki (Intro) lub napisów końcowych (Outro)"
           >
-            <Sparkles className="w-5 h-5 text-indigo-400" />
+            <Sparkles className="w-4 h-4 text-[#00e5cc]" />
             <span>Karty Intro / Outro</span>
           </button>
         )}
@@ -291,10 +295,10 @@ export function QuickActionsBar({
         <button
           onClick={handleAnalyzeProject}
           disabled={isRunning}
-          className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700/80 text-zinc-300 hover:text-white cursor-pointer transition-all font-semibold font-sans disabled:opacity-50 shrink-0"
+          className="flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-[#141417] hover:bg-[#27272a] border border-[#27272a] text-zinc-300 hover:text-white cursor-pointer transition-all font-semibold disabled:opacity-50 shrink-0 whitespace-nowrap"
           title="Audyt techniczny: ostrość, stabilność i oświetlenie ujęć"
         >
-          <RotateCw className={`w-5 h-5 ${isRunning && activeActionName.includes('Analiza') ? 'animate-spin text-indigo-400' : ''}`} />
+          <RotateCw className={`w-4 h-4 ${isRunning && activeActionName.includes('Analiza') ? 'animate-spin text-[#00e5cc]' : 'text-zinc-400'}`} />
           <span>Analiza Jakości</span>
         </button>
 
@@ -303,10 +307,10 @@ export function QuickActionsBar({
           <button
             onClick={onOpenProjectNarrativeModal}
             disabled={isRunning}
-            className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700/80 text-zinc-300 hover:text-white cursor-pointer transition-all font-semibold font-sans shrink-0"
+            className="flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-[#141417] hover:bg-[#27272a] border border-[#27272a] text-zinc-300 hover:text-white cursor-pointer transition-all font-semibold shrink-0 whitespace-nowrap"
             title="Generuj scenariusz, akty filmu i plansze rozdziałów"
           >
-            <SlidersHorizontal className="w-5 h-5 text-indigo-400" />
+            <SlidersHorizontal className="w-4 h-4 text-[#00e5cc]" />
             <span>Scenariusz & Akty</span>
           </button>
         )}
@@ -315,22 +319,22 @@ export function QuickActionsBar({
         <button
           onClick={handleOptimizeProject}
           disabled={isRunning}
-          className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700/80 text-zinc-300 hover:text-cyan-300 cursor-pointer transition-all font-semibold font-sans disabled:opacity-50 shrink-0"
+          className="flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-[#141417] hover:bg-[#27272a] border border-[#27272a] text-zinc-300 hover:text-[#00e5cc] cursor-pointer transition-all font-semibold disabled:opacity-50 shrink-0 whitespace-nowrap"
           title="Generuj lekkie proxy 540p dla płynnego montażu bez zacięć"
         >
-          <Zap className="w-5 h-5 text-cyan-400" />
+          <Zap className="w-4 h-4 text-[#00e5cc]" />
           <span>Optymalizacja Proxy</span>
         </button>
 
-        {/* 3. Template Gallery (Firebase Cloud) */}
+        {/* 3. Template Gallery */}
         {onOpenTemplateGallery && (
           <button
             onClick={onOpenTemplateGallery}
             disabled={isRunning}
-            className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700/80 text-indigo-300 hover:text-white cursor-pointer transition-all font-semibold font-sans shadow-sm shrink-0"
-            title="Otwórz Galerię Szablonów (Zapisuj i wczytuj struktury z Firebase)"
+            className="flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-[#141417] hover:bg-[#27272a] border border-[#27272a] text-[#00e5cc] hover:text-white cursor-pointer transition-all font-semibold shadow-sm shrink-0 whitespace-nowrap"
+            title="Otwórz Galerię Szablonów"
           >
-            <SlidersHorizontal className="w-5 h-5 text-indigo-400" />
+            <SlidersHorizontal className="w-4 h-4 text-[#00e5cc]" />
             <span>Szablony Montażowe</span>
           </button>
         )}
@@ -342,30 +346,30 @@ export function QuickActionsBar({
         <button
           onClick={handlePrepareForExport}
           disabled={isRunning}
-          className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white cursor-pointer transition-all font-bold font-sans disabled:opacity-50 shadow-md shadow-emerald-600/30 shrink-0"
+          className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[#09090b] cursor-pointer transition-all font-bold disabled:opacity-50 shadow-md shadow-emerald-500/20 shrink-0 whitespace-nowrap"
           title="Przejdź do renderowania i zapisu filmu"
         >
-          <CheckCircle2 className="w-5 h-5 text-white" />
+          <CheckCircle2 className="w-4 h-4" />
           <span>Finalny Eksport</span>
         </button>
       </div>
 
       {/* Real-time non-blocking progress dialog */}
       {isRunning && (
-        <div className="fixed bottom-6 right-6 z-50 w-96 p-4 rounded-2xl bg-zinc-900/95 border border-zinc-800 shadow-2xl backdrop-blur-xl animate-slideUp">
+        <div className="fixed bottom-6 right-6 z-50 w-96 p-4 rounded-2xl bg-[#18181b]/95 border border-[#27272a] shadow-2xl backdrop-blur-xl animate-slideUp">
           <div className="flex items-center justify-between mb-2">
             <span className="text-xs font-bold text-white flex items-center gap-2">
-              <Loader2 className="w-4 h-4 animate-spin text-indigo-400" />
+              <Loader2 className="w-4 h-4 animate-spin text-[#00e5cc]" />
               {activeActionName}
             </span>
-            <span className="text-xs font-mono font-bold text-indigo-400">{progressPercent}%</span>
+            <span className="text-xs font-mono font-bold text-[#00e5cc] tabular-nums">{progressPercent}%</span>
           </div>
 
           <p className="text-[11px] text-zinc-400 mb-3 truncate">{statusMessage}</p>
 
-          <div className="w-full h-1.5 bg-zinc-800 rounded-full overflow-hidden mb-3">
+          <div className="w-full h-1.5 bg-[#141417] rounded-full overflow-hidden mb-3 border border-[#27272a]">
             <div 
-              className="h-full bg-indigo-600 transition-all duration-300"
+              className="h-full bg-[#00e5cc] transition-all duration-300"
               style={{ width: `${progressPercent}%` }}
             />
           </div>
@@ -373,7 +377,7 @@ export function QuickActionsBar({
           <div className="flex justify-end">
             <button
               onClick={handleCancel}
-              className="px-3 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-300 hover:text-white text-[11px] font-medium cursor-pointer border border-zinc-700"
+              className="px-3 py-1 rounded-lg bg-[#141417] hover:bg-[#27272a] text-zinc-300 hover:text-white text-[11px] font-medium cursor-pointer border border-[#27272a]"
             >
               Anuluj operację
             </button>
@@ -383,13 +387,13 @@ export function QuickActionsBar({
 
       {/* Feedback modal / notification */}
       {feedbackResult && (
-        <div className="fixed bottom-6 right-6 z-50 w-96 p-4 rounded-2xl bg-zinc-900/95 border border-zinc-800 shadow-2xl animate-slideUp text-xs backdrop-blur-xl">
+        <div className="fixed bottom-6 right-6 z-50 w-96 p-4 rounded-2xl bg-[#18181b]/95 border border-[#27272a] shadow-2xl animate-slideUp text-xs backdrop-blur-xl">
           <div className="flex items-start justify-between gap-2">
             <div className="flex items-center gap-2 font-bold text-white">
               {feedbackResult.type === 'success' ? (
                 <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
               ) : (
-                <ShieldCheck className="w-4 h-4 text-indigo-400 shrink-0" />
+                <ShieldCheck className="w-4 h-4 text-[#00e5cc] shrink-0" />
               )}
               <span>{feedbackResult.title}</span>
             </div>

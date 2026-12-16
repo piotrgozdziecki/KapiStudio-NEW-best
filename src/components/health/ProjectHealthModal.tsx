@@ -107,27 +107,27 @@ export function ProjectHealthModal({
         className="hidden"
       />
 
-      <div className="relative w-full max-w-4xl max-h-[90vh] flex flex-col bg-zinc-950 border border-zinc-800 rounded-3xl shadow-2xl overflow-hidden">
+      <div className="relative w-full max-w-4xl max-h-[90vh] flex flex-col bg-[#18181b] border border-[#27272a] rounded-2xl shadow-2xl overflow-hidden text-zinc-100">
         
         {/* Header */}
-        <div className="shrink-0 px-6 py-5 border-b border-zinc-800/80 bg-zinc-900/40 flex items-center justify-between">
+        <div className="shrink-0 px-6 py-5 border-b border-[#27272a] bg-[#141417] flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-indigo-600/20 border border-indigo-500/30 flex items-center justify-center text-indigo-400">
+            <div className="w-10 h-10 rounded-xl bg-[#00e5cc]/15 border border-[#00e5cc]/30 flex items-center justify-center text-[#00e5cc]">
               <Activity className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="text-base font-bold text-white font-heading">
+              <h2 className="text-base font-bold text-white tracking-tight">
                 Kondycja Projektu & Zarządzanie Zasobami
               </h2>
               <p className="text-xs text-zinc-400">
-                Audyt integralności plików, pamięci podręcznej i stanu proxy (ETAP 2)
+                Audyt integralności plików, pamięci podręcznej i stanu proxy
               </p>
             </div>
           </div>
 
           <button
             onClick={onClose}
-            className="p-2 text-zinc-400 hover:text-white rounded-xl hover:bg-zinc-800 transition-colors cursor-pointer"
+            className="p-2 text-zinc-400 hover:text-white rounded-lg hover:bg-zinc-800 transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -138,52 +138,52 @@ export function ProjectHealthModal({
           
           {/* Quick Health Summary Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
-            <div className="p-4 rounded-2xl bg-zinc-900/60 border border-zinc-800 space-y-1">
+            <div className="p-4 rounded-xl bg-[#141417] border border-[#27272a] space-y-1">
               <span className="text-[11px] text-zinc-400 font-mono">PLIKI ŹRÓDŁOWE</span>
               <div className="flex items-center justify-between">
-                <span className="text-xl font-bold text-white font-mono">{clips.length}</span>
+                <span className="text-xl font-bold text-white font-mono tabular-nums">{clips.length}</span>
                 {missingClips.length === 0 ? (
                   <CheckCircle2 className="w-4 h-4 text-emerald-400" />
                 ) : (
                   <AlertTriangle className="w-4 h-4 text-rose-400" />
                 )}
               </div>
-              <span className="text-[10px] text-zinc-500">
+              <span className="text-[10px] text-zinc-400 tabular-nums">
                 {missingClips.length === 0 ? 'Wszystkie pliki aktywne' : `${missingClips.length} offline`}
               </span>
             </div>
 
-            <div className="p-4 rounded-2xl bg-zinc-900/60 border border-zinc-800 space-y-1">
+            <div className="p-4 rounded-xl bg-[#141417] border border-[#27272a] space-y-1">
               <span className="text-[11px] text-zinc-400 font-mono">STATUS PROXY</span>
               <div className="flex items-center justify-between">
-                <span className="text-xl font-bold text-white font-mono">
+                <span className="text-xl font-bold text-white font-mono tabular-nums">
                   {clips.length - clipsWithoutProxy.length}/{clips.length}
                 </span>
-                <Film className="w-4 h-4 text-cyan-400" />
+                <Film className="w-4 h-4 text-[#00e5cc]" />
               </div>
-              <span className="text-[10px] text-zinc-500">
+              <span className="text-[10px] text-zinc-400 tabular-nums">
                 {clipsWithoutProxy.length === 0 ? 'Wszystkie proxy gotowe' : `${clipsWithoutProxy.length} do wygenerowania`}
               </span>
             </div>
 
-            <div className="p-4 rounded-2xl bg-zinc-900/60 border border-zinc-800 space-y-1">
+            <div className="p-4 rounded-xl bg-[#141417] border border-[#27272a] space-y-1">
               <span className="text-[11px] text-zinc-400 font-mono">PAMIĘĆ RAM / CACHE</span>
               <div className="flex items-center justify-between">
-                <span className="text-xl font-bold text-white font-mono">{cacheStats.usedMemoryMb} MB</span>
-                <HardDrive className="w-4 h-4 text-indigo-400" />
+                <span className="text-xl font-bold text-white font-mono tabular-nums">{cacheStats.usedMemoryMb} MB</span>
+                <HardDrive className="w-4 h-4 text-[#00e5cc]" />
               </div>
-              <span className="text-[10px] text-zinc-500">
+              <span className="text-[10px] text-zinc-400 tabular-nums">
                 Limit: {cacheStats.maxMemoryMb} MB (LRU)
               </span>
             </div>
 
-            <div className="p-4 rounded-2xl bg-zinc-900/60 border border-zinc-800 space-y-1">
+            <div className="p-4 rounded-xl bg-[#141417] border border-[#27272a] space-y-1">
               <span className="text-[11px] text-zinc-400 font-mono">OBCIĄŻENIE URZĄDZENIA</span>
               <div className="flex items-center justify-between">
-                <span className="text-xl font-bold text-white font-mono">{metrics.currentFps} FPS</span>
+                <span className="text-xl font-bold text-white font-mono tabular-nums">{metrics.currentFps} FPS</span>
                 <Cpu className={`w-4 h-4 ${metrics.isThrottling ? 'text-amber-400' : 'text-emerald-400'}`} />
               </div>
-              <span className="text-[10px] text-zinc-500">
+              <span className="text-[10px] text-zinc-400 tabular-nums">
                 Presja: {metrics.memoryPressureScore}% ({metrics.deviceType})
               </span>
             </div>
@@ -192,24 +192,24 @@ export function ProjectHealthModal({
           {/* Missing Media Section */}
           <div className="space-y-3">
             <h3 className="font-bold text-zinc-200 font-mono uppercase text-xs flex items-center gap-2">
-              <Link2 className="w-3.5 h-3.5 text-indigo-400" />
+              <Link2 className="w-3.5 h-3.5 text-[#00e5cc]" />
               Podłączanie Brakujących Mediów (Relink Offline)
             </h3>
 
             {missingClips.length === 0 ? (
-              <div className="p-4 rounded-2xl bg-emerald-950/20 border border-emerald-800/30 text-emerald-300 flex items-center gap-2.5">
+              <div className="p-4 rounded-xl bg-emerald-950/20 border border-emerald-800/30 text-emerald-300 flex items-center gap-2.5">
                 <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-400" />
                 <span>Wszystkie pliki wideo, audio i zdjęcia w bibliotece są w 100% połączone i gotowe do pracy.</span>
               </div>
             ) : (
               <div className="space-y-2">
                 {missingClips.map(clip => (
-                  <div key={clip.id} className="p-3.5 rounded-2xl bg-zinc-900/60 border border-rose-800/40 flex items-center justify-between gap-3">
+                  <div key={clip.id} className="p-3.5 rounded-xl bg-[#141417] border border-rose-800/40 flex items-center justify-between gap-3">
                     <div className="flex items-center gap-3 truncate">
                       <FileVideo className="w-4 h-4 text-rose-400 shrink-0" />
                       <div className="truncate">
                         <p className="font-semibold text-white truncate">{clip.name}</p>
-                        <p className="text-[10px] text-zinc-400 font-mono">
+                        <p className="text-[10px] text-zinc-400 font-mono tabular-nums">
                           ID: {clip.id.slice(0, 8)} • {(clip.duration || 0).toFixed(1)}s • Rozmiar: {(clip.size / 1024 / 1024).toFixed(1)} MB
                         </p>
                       </div>
@@ -217,7 +217,7 @@ export function ProjectHealthModal({
 
                     <button
                       onClick={() => handleStartRelink(clip.id)}
-                      className="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold flex items-center gap-1.5 transition cursor-pointer shrink-0"
+                      className="px-3 py-1.5 rounded-lg bg-[#00e5cc] hover:bg-[#14f3db] text-[#09090b] font-bold flex items-center gap-1.5 transition cursor-pointer shrink-0"
                     >
                       <Link2 className="w-3.5 h-3.5" />
                       <span>Podłącz plik</span>
@@ -229,17 +229,17 @@ export function ProjectHealthModal({
           </div>
 
           {/* Proxy Management Section */}
-          <div className="space-y-3 pt-2 border-t border-zinc-800/80">
-            <div className="flex items-center justify-between">
+          <div className="space-y-3 pt-2 border-t border-[#27272a]">
+            <div className="flex items-center justify-between gap-3 flex-wrap">
               <h3 className="font-bold text-zinc-200 font-mono uppercase text-xs flex items-center gap-2">
-                <Film className="w-3.5 h-3.5 text-cyan-400" />
+                <Film className="w-3.5 h-3.5 text-[#00e5cc]" />
                 Optymalizacja Proxy dla Ciężkich Materiałów 4K
               </h3>
 
               {clipsWithoutProxy.length > 0 && (
                 <button
                   onClick={handleBatchGenerateProxies}
-                  className="px-3 py-1.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-semibold flex items-center gap-1.5 transition cursor-pointer"
+                  className="px-3 py-1.5 rounded-lg bg-[#00e5cc] hover:bg-[#14f3db] text-[#09090b] font-bold flex items-center gap-1.5 transition cursor-pointer tabular-nums"
                 >
                   <Sparkles className="w-3.5 h-3.5" />
                   <span>Wygeneruj proxy dla ({clipsWithoutProxy.length}) ujęć</span>
@@ -248,42 +248,42 @@ export function ProjectHealthModal({
             </div>
 
             <p className="text-zinc-400 leading-relaxed text-[11px]">
-              Pliki Proxy (540p/720p) przyspieszają płynność montażu 10-krotnie bez obciążania procesora.
+              Pliki Proxy (540p/720p) przyspieszają płynność montażu bez obciążania procesora.
               Eksport końcowy filmu zawsze wykorzystuje pełnowymiarowy materiał oryginalny.
             </p>
           </div>
 
           {/* Cache & Memory Management */}
-          <div className="space-y-3 pt-2 border-t border-zinc-800/80">
-            <div className="flex items-center justify-between">
+          <div className="space-y-3 pt-2 border-t border-[#27272a]">
+            <div className="flex items-center justify-between gap-3">
               <h3 className="font-bold text-zinc-200 font-mono uppercase text-xs flex items-center gap-2">
-                <HardDrive className="w-3.5 h-3.5 text-indigo-400" />
+                <HardDrive className="w-3.5 h-3.5 text-[#00e5cc]" />
                 Pamięć Podręczna & Konserwacja
               </h3>
 
               <button
                 onClick={handleClearCache}
-                className="px-3 py-1.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-zinc-700 font-semibold flex items-center gap-1.5 transition cursor-pointer"
+                className="px-3 py-1.5 rounded-lg bg-[#141417] hover:bg-zinc-800 text-zinc-200 border border-[#27272a] font-semibold flex items-center gap-1.5 transition cursor-pointer"
               >
                 <Trash2 className="w-3.5 h-3.5 text-rose-400" />
                 <span>Wyczyść cache LRU</span>
               </button>
             </div>
-            <p className="text-zinc-400 text-[11px]">
+            <p className="text-zinc-400 text-[11px] tabular-nums">
               Zajętość pamięci podręcznej miniatur i waveformów: {cacheStats.usedMemoryMb} MB / {cacheStats.maxMemoryMb} MB ({cacheStats.entriesCount} wpisów).
             </p>
           </div>
         </div>
 
         {/* Footer */}
-        <div className="shrink-0 px-6 py-4 border-t border-zinc-800/80 bg-zinc-900/40 flex items-center justify-between">
-          <span className="text-[11px] font-mono text-zinc-400">
+        <div className="shrink-0 px-6 py-4 border-t border-[#27272a] bg-[#141417] flex items-center justify-between">
+          <span className="text-[11px] font-mono text-zinc-400 tabular-nums">
             Stan projektu: {totalIssues === 0 ? '100% spójny' : `${totalIssues} uwag`}
           </span>
 
           <button
             onClick={onClose}
-            className="px-5 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white border border-zinc-700 font-semibold transition cursor-pointer"
+            className="px-5 py-2 rounded-lg bg-[#18181b] hover:bg-zinc-800 text-white border border-[#27272a] font-semibold transition cursor-pointer"
           >
             Zamknij
           </button>

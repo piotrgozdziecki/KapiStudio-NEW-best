@@ -174,7 +174,7 @@ export function TimelineView({
   // Add marker at playhead
   const handleAddMarkerAtPlayhead = () => {
     if (!onAddMarker) return;
-    const colors = ['#D4AF37', '#38BDF8', '#F43F5E', '#A855F7', '#10B981'];
+    const colors = ['#00e5cc', '#38BDF8', '#F43F5E', '#A855F7', '#10B981'];
     const color = colors[markers.length % colors.length];
     onAddMarker({
       id: `marker_${Date.now()}`,
@@ -280,50 +280,50 @@ export function TimelineView({
   }, [selectedItemId, selectedItem, currentTime, onDeleteItem, onDeleteMultipleItems, multiSelectedIds, onSplitItem, onDuplicateItem]);
 
   return (
-    <div className="flex flex-col h-full bg-[#0E0E12] border-t border-[#222228] select-none text-xs">
+    <div className="flex flex-col h-full bg-[#121214] border-t border-[#27272a] select-none text-xs">
       {/* Top Controls Toolbar */}
-      <div className="h-12 border-b border-[#222228] bg-[#141418] px-3 sm:px-4 flex items-center justify-between gap-3 sm:gap-4 shrink-0">
+      <div className="h-12 border-b border-[#27272a] bg-[#18181b] px-3 sm:px-4 flex items-center justify-between gap-3 sm:gap-4 shrink-0">
         {/* Left: Action Buttons */}
-        <div className="flex items-center gap-3 overflow-x-auto custom-scrollbar py-1">
+        <div className="flex items-center gap-2 overflow-x-auto custom-scrollbar py-1">
           <button
             onClick={handleSplitAtPlayhead}
             disabled={!selectedItem}
-            className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#1C1C22] hover:bg-[#282830] text-white disabled:opacity-30 disabled:pointer-events-none transition-colors cursor-pointer border border-[#2E2E38] text-xs font-semibold font-sans"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#141417] hover:bg-[#27272a] text-white disabled:opacity-30 disabled:pointer-events-none transition-colors cursor-pointer border border-[#27272a] text-xs font-semibold whitespace-nowrap"
             title="Podziel zaznaczony klip w miejscu kursora (Klawisz: S)"
           >
-            <Scissors className="w-5 h-5 text-[#D4AF37]" />
+            <Scissors className="w-4 h-4 text-[#00e5cc]" />
             <span className="hidden sm:inline">Rozetnij</span>
           </button>
 
           <button
             onClick={() => selectedItem && onDuplicateItem && onDuplicateItem(selectedItem.id)}
             disabled={!selectedItem}
-            className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-200 disabled:opacity-30 disabled:pointer-events-none transition-colors cursor-pointer border border-zinc-800 text-xs font-semibold font-sans"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#141417] hover:bg-[#27272a] text-zinc-200 disabled:opacity-30 disabled:pointer-events-none transition-colors cursor-pointer border border-[#27272a] text-xs font-semibold whitespace-nowrap"
             title="Duplikuj klip (Klawisz: D)"
           >
-            <Copy className="w-5 h-5 text-indigo-400" />
+            <Copy className="w-4 h-4 text-[#00e5cc]" />
             <span className="hidden sm:inline">Duplikuj</span>
           </button>
 
           <button
             onClick={() => selectedItem && onDeleteItem && onDeleteItem(selectedItem.id)}
             disabled={!selectedItem}
-            className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-zinc-900 hover:bg-rose-950/40 text-zinc-200 hover:text-rose-400 disabled:opacity-30 disabled:pointer-events-none transition-colors cursor-pointer border border-zinc-800 text-xs font-semibold font-sans"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#141417] hover:bg-rose-950/40 text-zinc-200 hover:text-rose-400 disabled:opacity-30 disabled:pointer-events-none transition-colors cursor-pointer border border-[#27272a] text-xs font-semibold whitespace-nowrap"
             title="Usuń zaznaczony klip (Klawisz: Delete)"
           >
-            <Trash2 className="w-5 h-5 text-rose-400" />
+            <Trash2 className="w-4 h-4 text-rose-400" />
             <span className="hidden sm:inline">Usuń</span>
           </button>
 
-          <div className="h-5 w-px bg-zinc-800 mx-0.5" />
+          <div className="h-5 w-px bg-[#27272a] mx-0.5 shrink-0" />
 
           {onAddTextLayer && (
             <button
               onClick={onAddTextLayer}
-              className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-200 transition-colors cursor-pointer border border-zinc-800 text-xs font-semibold font-sans"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#141417] hover:bg-[#27272a] text-zinc-200 transition-colors cursor-pointer border border-[#27272a] text-xs font-semibold whitespace-nowrap"
               title="Dodaj warstwę napisów"
             >
-              <Type className="w-5 h-5 text-sky-400" />
+              <Type className="w-4 h-4 text-sky-400" />
               <span className="hidden sm:inline">+ Napis</span>
             </button>
           )}
@@ -331,65 +331,65 @@ export function TimelineView({
           {onAddAudioTrack && (
             <button
               onClick={onAddAudioTrack}
-              className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-200 transition-colors cursor-pointer border border-zinc-800 text-xs font-semibold font-sans"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#141417] hover:bg-[#27272a] text-zinc-200 transition-colors cursor-pointer border border-[#27272a] text-xs font-semibold whitespace-nowrap"
               title="Dodaj ścieżkę dźwiękową"
             >
-              <Music className="w-5 h-5 text-emerald-400" />
+              <Music className="w-4 h-4 text-emerald-400" />
               <span className="hidden sm:inline">+ Muzyka</span>
             </button>
           )}
         </div>
 
         {/* Center: Live Timecode & Frame counter */}
-        <div className="flex items-center gap-3 px-3 py-1.5 bg-zinc-950 border border-zinc-800 rounded-xl font-mono text-xs">
-          <span className="text-indigo-400 font-semibold tracking-wider">{formatTimecode(currentTime)}</span>
+        <div className="flex items-center gap-2.5 px-3 py-1.5 bg-[#141417] border border-[#27272a] rounded-xl font-mono text-xs tabular-nums shrink-0">
+          <span className="text-[#00e5cc] font-semibold tracking-wider">{formatTimecode(currentTime)}</span>
           <span className="text-zinc-600">/</span>
           <span className="text-zinc-400">{formatTimecode(duration)}</span>
         </div>
 
         {/* Right: Zoom & Utility controls */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 shrink-0">
           <button
             onClick={() => setShowWaveforms(!showWaveforms)}
-            className={`p-2 rounded-xl border text-xs transition-colors cursor-pointer font-sans font-medium ${
-              showWaveforms ? 'bg-indigo-950/40 border-indigo-500/50 text-indigo-300' : 'bg-zinc-900 border-zinc-800 text-zinc-500'
+            className={`p-2 rounded-xl border text-xs transition-colors cursor-pointer font-medium ${
+              showWaveforms ? 'bg-[#00e5cc]/15 border-[#00e5cc]/40 text-[#00e5cc]' : 'bg-[#141417] border-[#27272a] text-zinc-500 hover:text-zinc-300'
             }`}
             title="Pokaż/Ukryj falę audio"
           >
-            <Activity className="w-5 h-5" />
+            <Activity className="w-4 h-4" />
           </button>
 
           <button
             onClick={handleCenterPlayhead}
-            className="p-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-400 hover:text-white transition-colors cursor-pointer"
+            className="p-2 rounded-xl bg-[#141417] hover:bg-[#27272a] border border-[#27272a] text-zinc-400 hover:text-white transition-colors cursor-pointer"
             title="Wyśrodkuj widok na kursorze"
           >
-            <Maximize2 className="w-5 h-5" />
+            <Maximize2 className="w-4 h-4" />
           </button>
 
           <button
             onClick={handleFitTimeline}
-            className="px-3 py-1.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-400 hover:text-white transition-colors cursor-pointer font-sans text-xs font-semibold"
+            className="px-3 py-1.5 rounded-xl bg-[#141417] hover:bg-[#27272a] border border-[#27272a] text-zinc-400 hover:text-white transition-colors cursor-pointer text-xs font-semibold whitespace-nowrap"
             title="Dopasuj oś czasu do ekranu (Fit)"
           >
             FIT
           </button>
 
-          <div className="flex items-center bg-zinc-900 border border-zinc-800 rounded-xl p-1 gap-1">
+          <div className="flex items-center bg-[#141417] border border-[#27272a] rounded-xl p-1 gap-1">
             <button
               onClick={() => setPixelsPerSecond(Math.max(20, pixelsPerSecond - 15))}
-              className="p-1 hover:bg-zinc-800 rounded-lg text-zinc-400 hover:text-white cursor-pointer"
+              className="p-1 hover:bg-[#27272a] rounded-lg text-zinc-400 hover:text-white cursor-pointer"
               title="Oddal (Zoom Out)"
             >
-              <ZoomOut className="w-5 h-5" />
+              <ZoomOut className="w-4 h-4" />
             </button>
-            <span className="text-xs font-mono text-zinc-400 px-1 font-semibold">{Math.round((pixelsPerSecond / 50) * 100)}%</span>
+            <span className="text-xs font-mono text-zinc-300 px-1 font-semibold tabular-nums">{Math.round((pixelsPerSecond / 50) * 100)}%</span>
             <button
               onClick={() => setPixelsPerSecond(Math.min(200, pixelsPerSecond + 15))}
-              className="p-1 hover:bg-zinc-800 rounded-lg text-zinc-400 hover:text-white cursor-pointer"
+              className="p-1 hover:bg-[#27272a] rounded-lg text-zinc-400 hover:text-white cursor-pointer"
               title="Przybliż (Zoom In)"
             >
-              <ZoomIn className="w-5 h-5" />
+              <ZoomIn className="w-4 h-4" />
             </button>
           </div>
         </div>
@@ -398,7 +398,7 @@ export function TimelineView({
       {/* Main Timeline Workspace */}
       <div 
         ref={containerRef}
-        className="flex-1 overflow-x-auto overflow-y-auto relative custom-scrollbar bg-zinc-950"
+        className="flex-1 overflow-x-auto overflow-y-auto relative custom-scrollbar bg-[#121214]"
         onClick={(e) => {
           if (e.target === containerRef.current) {
             onItemSelect(null);
@@ -409,7 +409,7 @@ export function TimelineView({
           
           {/* Time Ruler */}
           <div 
-            className="h-7 border-b border-zinc-800 bg-zinc-900/90 sticky top-0 z-20 flex cursor-pointer backdrop-blur-sm"
+            className="h-7 border-b border-[#27272a] bg-[#18181b]/95 sticky top-0 z-20 flex cursor-pointer backdrop-blur-sm"
             onClick={(e) => {
               const rect = e.currentTarget.getBoundingClientRect();
               const clickX = e.clientX - rect.left;
@@ -420,7 +420,7 @@ export function TimelineView({
             {rulerMarks.map(sec => (
               <div 
                 key={sec} 
-                className="absolute top-0 h-full border-l border-zinc-800 flex items-end pb-1 pl-1 text-[9px] font-mono text-zinc-500"
+                className="absolute top-0 h-full border-l border-[#27272a] flex items-end pb-1 pl-1 text-[9px] font-mono text-zinc-500 tabular-nums"
                 style={{ left: `${sec * pixelsPerSecond}px` }}
               >
                 <span>{sec % 60 === 0 ? `${sec / 60}m` : `${sec}s`}</span>
@@ -437,14 +437,14 @@ export function TimelineView({
               left: 0
             }}
           >
-            <div className="w-3.5 h-3.5 bg-indigo-500 rotate-45 -mt-1.5 shadow-lg shadow-indigo-500/80" />
-            <div className="w-0.5 h-full bg-indigo-500 shadow-[0_0_8px_rgba(99,102,241,0.8)]" />
+            <div className="w-3.5 h-3.5 bg-[#00e5cc] rotate-45 -mt-1.5 shadow-lg shadow-[#00e5cc]/70" />
+            <div className="w-0.5 h-full bg-[#00e5cc] shadow-[0_0_8px_rgba(0,229,204,0.8)]" />
           </div>
 
           {/* TRACK 1: VIDEO TRACK */}
-          <div className="relative py-2 border-b border-zinc-800/80 bg-zinc-900/40 min-h-[76px] flex items-center">
-            <div className="absolute left-2 top-2 z-10 flex items-center gap-1.5 text-[10px] font-mono text-zinc-400 bg-black/70 px-2 py-0.5 rounded-lg border border-zinc-800 pointer-events-none">
-              <Video className="w-3 h-3 text-indigo-400" />
+          <div className="relative py-2 border-b border-[#27272a] bg-[#141417]/80 min-h-[76px] flex items-center">
+            <div className="absolute left-2 top-2 z-10 flex items-center gap-1.5 text-[10px] font-mono text-zinc-300 bg-[#18181b]/90 px-2 py-0.5 rounded-lg border border-[#27272a] pointer-events-none">
+              <Video className="w-3 h-3 text-[#00e5cc]" />
               <span>WIDEO</span>
             </div>
 
@@ -463,8 +463,8 @@ export function TimelineView({
                   }}
                   className={`absolute top-2 h-14 rounded-xl border flex items-center overflow-hidden transition-all group cursor-pointer ${
                     isSelected 
-                      ? 'border-indigo-500 ring-2 ring-indigo-500/50 bg-indigo-950/40 z-10 shadow-lg shadow-indigo-500/20' 
-                      : 'border-zinc-800 bg-zinc-900/90 hover:border-zinc-600'
+                      ? 'border-[#00e5cc] ring-2 ring-[#00e5cc]/40 bg-[#00e5cc]/15 z-10 shadow-lg shadow-[#00e5cc]/15' 
+                      : 'border-[#27272a] bg-[#18181b] hover:border-zinc-600'
                   }`}
                   style={{
                     left: `${itemLeft}px`,
@@ -484,10 +484,10 @@ export function TimelineView({
                         clipDuration: media?.duration || 10
                       });
                     }}
-                    className="absolute left-0 top-0 bottom-0 w-3 bg-indigo-500/40 hover:bg-indigo-500 cursor-ew-resize z-20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
+                    className="absolute left-0 top-0 bottom-0 w-3 bg-[#00e5cc]/40 hover:bg-[#00e5cc] cursor-ew-resize z-20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
                     title="Przeciągnij, aby przyciąć początek"
                   >
-                    <div className="w-0.5 h-4 bg-white rounded" />
+                    <div className="w-0.5 h-4 bg-[#09090b] rounded" />
                   </div>
 
                   {/* Thumbnail and Info */}
@@ -497,10 +497,10 @@ export function TimelineView({
                     )}
                     <div className="min-w-0">
                       <p className="text-[11px] font-semibold text-zinc-100 truncate">{media?.name || `Klip ${idx + 1}`}</p>
-                      <div className="flex items-center gap-1.5 text-[9px] font-mono text-zinc-400">
+                      <div className="flex items-center gap-1.5 text-[9px] font-mono text-zinc-400 tabular-nums">
                         <span>{item.duration.toFixed(1)}s</span>
                         {item.speed && item.speed !== 1 && (
-                          <span className="text-indigo-400 font-semibold">{item.speed}x</span>
+                          <span className="text-[#00e5cc] font-semibold">{item.speed}x</span>
                         )}
                         {item.transitionIn && item.transitionIn !== 'cut' && (
                           <span className="text-sky-400">✨ {item.transitionIn}</span>
@@ -522,10 +522,10 @@ export function TimelineView({
                         clipDuration: media?.duration || 10
                       });
                     }}
-                    className="absolute right-0 top-0 bottom-0 w-3 bg-indigo-500/40 hover:bg-indigo-500 cursor-ew-resize z-20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
+                    className="absolute right-0 top-0 bottom-0 w-3 bg-[#00e5cc]/40 hover:bg-[#00e5cc] cursor-ew-resize z-20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
                     title="Przeciągnij, aby przyciąć koniec"
                   >
-                    <div className="w-0.5 h-4 bg-white rounded" />
+                    <div className="w-0.5 h-4 bg-[#09090b] rounded" />
                   </div>
                 </div>
               );
@@ -533,8 +533,8 @@ export function TimelineView({
           </div>
 
           {/* TRACK 2: TEXT & SUBTITLES */}
-          <div className="relative py-1.5 border-b border-zinc-800/80 bg-zinc-950 min-h-[46px] flex items-center">
-            <div className="absolute left-2 top-1.5 z-10 flex items-center gap-1.5 text-[10px] font-mono text-zinc-400 bg-black/70 px-2 py-0.5 rounded-lg border border-zinc-800 pointer-events-none">
+          <div className="relative py-1.5 border-b border-[#27272a] bg-[#121214] min-h-[46px] flex items-center">
+            <div className="absolute left-2 top-1.5 z-10 flex items-center gap-1.5 text-[10px] font-mono text-zinc-300 bg-[#18181b]/90 px-2 py-0.5 rounded-lg border border-[#27272a] pointer-events-none">
               <Type className="w-3 h-3 text-sky-400" />
               <span>NAPISY</span>
             </div>
@@ -545,7 +545,7 @@ export function TimelineView({
               return (
                 <div
                   key={layer.id}
-                  className="absolute top-1.5 h-8 rounded-xl border border-sky-600/40 bg-sky-950/40 hover:border-sky-400 flex items-center px-2.5 cursor-pointer z-10 text-[10px] text-sky-200 font-mono truncate"
+                  className="absolute top-1.5 h-8 rounded-xl border border-sky-500/40 bg-sky-950/40 hover:border-sky-400 flex items-center px-2.5 cursor-pointer z-10 text-[10px] text-sky-200 font-mono truncate"
                   style={{
                     left: `${layerLeft}px`,
                     width: `${layerWidth}px`
@@ -559,8 +559,8 @@ export function TimelineView({
           </div>
 
           {/* TRACK 3: AUDIO & MUSIC */}
-          <div className="relative py-2 border-b border-zinc-800/80 bg-zinc-900/40 min-h-[64px] flex items-center">
-            <div className="absolute left-2 top-2 z-10 flex items-center gap-1.5 text-[10px] font-mono text-zinc-400 bg-black/80 px-2.5 py-0.5 rounded-lg border border-zinc-800 pointer-events-none">
+          <div className="relative py-2 border-b border-[#27272a] bg-[#141417]/80 min-h-[64px] flex items-center">
+            <div className="absolute left-2 top-2 z-10 flex items-center gap-1.5 text-[10px] font-mono text-zinc-300 bg-[#18181b]/90 px-2.5 py-0.5 rounded-lg border border-[#27272a] pointer-events-none">
               <Music className="w-3.5 h-3.5 text-emerald-400" />
               <span className="font-semibold text-zinc-300">ŚCIEŻKI AUDIO</span>
             </div>
@@ -581,10 +581,10 @@ export function TimelineView({
                   }}
                   className={`absolute top-2 h-12 rounded-xl border flex items-center overflow-hidden px-2.5 cursor-pointer z-10 transition-all shadow-md ${
                     isSelected
-                      ? 'border-indigo-500 ring-2 ring-indigo-500/50 shadow-lg shadow-indigo-500/30'
+                      ? 'border-[#00e5cc] ring-2 ring-[#00e5cc]/40 shadow-lg shadow-[#00e5cc]/20'
                       : isVoice
                       ? 'border-amber-500/50 bg-amber-950/40 hover:border-amber-400'
-                      : 'border-emerald-600/50 bg-emerald-950/40 hover:border-emerald-400'
+                      : 'border-emerald-500/50 bg-emerald-950/40 hover:border-emerald-400'
                   }`}
                   style={{
                     left: `${trackLeft}px`,
@@ -617,7 +617,7 @@ export function TimelineView({
                       </span>
                     </div>
 
-                    <div className="flex items-center gap-1 shrink-0 text-[9px] font-mono opacity-80 bg-black/60 px-1.5 py-0.5 rounded-md border border-white/10">
+                    <div className="flex items-center gap-1 shrink-0 text-[9px] font-mono opacity-85 bg-[#121214]/80 px-1.5 py-0.5 rounded-md border border-[#27272a] tabular-nums">
                       <span>{track.duration.toFixed(1)}s</span>
                       <span>· {Math.round(track.volume * 100)}%</span>
                     </div>

@@ -27,16 +27,16 @@ export function ShortcutsModal({ isOpen, onClose }: ShortcutsModalProps) {
 
   return (
     <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/85 backdrop-blur-md p-4 animate-in fade-in">
-      <div className="w-full max-w-lg bg-[#141414] border border-[#2A2824] rounded-2xl shadow-2xl overflow-hidden flex flex-col">
+      <div className="w-full max-w-lg bg-[#18181b] border border-[#27272a] rounded-2xl shadow-2xl overflow-hidden flex flex-col text-zinc-100">
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-[#2A2824] bg-[#0A0A0A]">
-          <div className="flex items-center gap-2.5 text-[#D4AF37]">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-[#27272a] bg-[#141417]">
+          <div className="flex items-center gap-2.5 text-[#00e5cc]">
             <Keyboard className="w-5 h-5" />
-            <h2 className="font-serif-luxury font-bold text-base tracking-wide">Skróty Klawiszowe Studio</h2>
+            <h2 className="font-bold text-base tracking-tight text-white">Skróty Klawiszowe Studio</h2>
           </div>
           <button 
             onClick={onClose} 
-            className="p-1.5 rounded-lg text-[#AAA69D] hover:text-white hover:bg-[#202020] transition-colors cursor-pointer"
+            className="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800 transition-colors cursor-pointer"
             aria-label="Zamknij okno skrótów"
           >
             <X className="w-4 h-4" />
@@ -45,7 +45,7 @@ export function ShortcutsModal({ isOpen, onClose }: ShortcutsModalProps) {
 
         {/* Content */}
         <div className="p-6 max-h-[70vh] overflow-y-auto space-y-3 custom-scrollbar">
-          <p className="text-xs text-[#AAA69D] mb-4">
+          <p className="text-xs text-zinc-400 mb-4">
             Używaj skrótów klawiszowych, aby przyspieszyć montaż filmu i precyzyjnie operować na osi czasu:
           </p>
 
@@ -53,10 +53,10 @@ export function ShortcutsModal({ isOpen, onClose }: ShortcutsModalProps) {
             {shortcuts.map((item, idx) => (
               <div 
                 key={idx} 
-                className="flex items-center justify-between py-2 px-3 rounded-lg bg-[#1A1A1A] border border-[#262626] text-xs hover:border-[#3A3A3A] transition-colors"
+                className="flex items-center justify-between py-2 px-3 rounded-lg bg-[#141417] border border-[#27272a] text-xs hover:border-zinc-600 transition-colors"
               >
-                <span className="text-[#E0DDD5]">{item.desc}</span>
-                <kbd className="px-2.5 py-1 rounded bg-[#0D0D0D] border border-[#333] font-mono text-[11px] text-[#D4AF37] font-semibold tracking-wider shrink-0 ml-3 shadow-inner">
+                <span className="text-zinc-200">{item.desc}</span>
+                <kbd className="px-2.5 py-1 rounded bg-[#18181b] border border-[#27272a] font-mono text-[11px] text-[#00e5cc] font-semibold tracking-wider shrink-0 ml-3 shadow-inner">
                   {item.key}
                 </kbd>
               </div>
@@ -65,10 +65,10 @@ export function ShortcutsModal({ isOpen, onClose }: ShortcutsModalProps) {
         </div>
 
         {/* Footer */}
-        <div className="px-6 py-3 bg-[#0A0A0A] border-t border-[#2A2824] flex justify-end">
+        <div className="px-6 py-3 bg-[#141417] border-t border-[#27272a] flex justify-end">
           <button 
             onClick={onClose}
-            className="px-4 py-1.5 bg-[#D4AF37] text-black rounded-lg text-xs font-bold hover:bg-[#FDE047] transition-colors cursor-pointer"
+            className="px-4 py-1.5 bg-[#00e5cc] text-[#09090b] rounded-lg text-xs font-extrabold hover:bg-[#14f3db] transition-colors cursor-pointer"
           >
             Rozumiem
           </button>

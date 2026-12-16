@@ -29,32 +29,32 @@ export const DebugOverlay: React.FC<DebugOverlayProps> = ({
   if (!isEnabled) return null;
 
   return (
-    <div className="fixed top-20 right-4 z-50 pointer-events-none bg-black/85 backdrop-blur-md border border-[#D4AF37]/50 rounded-xl p-3 text-[11px] font-mono text-white/90 shadow-2xl space-y-1.5 min-w-[210px]">
-      <div className="flex items-center justify-between border-b border-white/10 pb-1 text-[#D4AF37] font-bold">
+    <div className="fixed top-20 right-4 z-50 pointer-events-none bg-[#141417]/95 backdrop-blur-md border border-[#00e5cc]/50 rounded-xl p-3 text-[11px] font-mono tabular-nums text-zinc-100 shadow-2xl space-y-1.5 min-w-[210px]">
+      <div className="flex items-center justify-between border-b border-[#27272a] pb-1 text-[#00e5cc] font-bold">
         <span>MERGE DEBUG HUD</span>
         <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
       </div>
 
       <div className="flex justify-between">
-        <span className="text-[#888]">UI FPS:</span>
+        <span className="text-zinc-400">UI FPS:</span>
         <span className={`font-bold ${metrics.uiFps >= 50 ? 'text-emerald-400' : (metrics.uiFps >= 25 ? 'text-amber-400' : 'text-rose-400')}`}>
           {metrics.uiFps} FPS ({metrics.averageFrameTimeMs}ms)
         </span>
       </div>
 
       <div className="flex justify-between">
-        <span className="text-[#888]">KLATKA:</span>
+        <span className="text-zinc-400">KLATKA:</span>
         <span className="text-white font-bold">#{currentFrame}</span>
       </div>
 
       <div className="flex justify-between">
-        <span className="text-[#888]">CZAS:</span>
+        <span className="text-zinc-400">CZAS:</span>
         <span className="text-white font-bold">{currentTime.toFixed(3)}s</span>
       </div>
 
       <div className="flex justify-between">
-        <span className="text-[#888]">KODEK:</span>
-        <span className="text-[#D4AF37] font-bold">{activeCodec}</span>
+        <span className="text-zinc-400">KODEK:</span>
+        <span className="text-[#00e5cc] font-bold">{activeCodec}</span>
       </div>
 
       {hw && (

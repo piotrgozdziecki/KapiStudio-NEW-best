@@ -88,7 +88,7 @@ export function ProjectHealthPanel({
       case 'UNTESTED':
       default:
         return (
-          <span className="flex items-center gap-1 text-[11px] font-medium text-[#888] bg-[#222] border border-[#333] px-2 py-0.5 rounded-full">
+          <span className="flex items-center gap-1 text-[11px] font-medium text-zinc-400 bg-[#141417] border border-[#27272a] px-2 py-0.5 rounded-md">
             <HelpCircle className="w-3 h-3" /> NIEPRZETESTOWANO
           </span>
         );
@@ -104,11 +104,11 @@ export function ProjectHealthPanel({
   ];
 
   return (
-    <div className="bg-[#141412] border border-[#2A2824] rounded-xl p-3 shadow-md transition-all">
+    <div className="bg-[#18181b] border border-[#27272a] rounded-xl p-3 shadow-md transition-all">
       {/* Header bar */}
       <div className="flex items-center justify-between gap-3">
         <div className="flex items-center gap-2">
-          <div className="p-1.5 rounded-lg bg-[#D4AF37]/10 text-[#D4AF37] border border-[#D4AF37]/30">
+          <div className="p-1.5 rounded-lg bg-[#00e5cc]/10 text-[#00e5cc] border border-[#00e5cc]/30">
             <Activity className="w-4 h-4" />
           </div>
           <div>
@@ -117,12 +117,12 @@ export function ProjectHealthPanel({
               {report.tested ? (
                 getStatusBadge(report.overallStatus)
               ) : (
-                <span className="text-[10px] text-[#888] bg-[#1E1E1C] px-2 py-0.5 rounded border border-[#2A2824]">
+                <span className="text-[10px] text-zinc-400 bg-[#141417] px-2 py-0.5 rounded border border-[#27272a]">
                   Wymaga testu runtime
                 </span>
               )}
             </div>
-            <p className="text-[11px] text-[#8E8B82]">
+            <p className="text-[11px] text-zinc-400 tabular-nums">
               {report.tested 
                 ? `Ostatni test: ${report.testedAt} • ${report.canExport ? 'Gotowy do eksportu' : 'Wymaga naprawy przed eksportem'}`
                 : 'Kliknij "Sprawdź", aby wykonać rzeczywisty test plików, koderów i osi'}
@@ -134,7 +134,7 @@ export function ProjectHealthPanel({
           <button
             onClick={handleRunTest}
             disabled={isChecking}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#1E1C18] border border-[#D4AF37]/40 text-[#D4AF37] hover:bg-[#D4AF37]/20 text-xs font-semibold cursor-pointer transition-all disabled:opacity-50"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#00e5cc]/15 border border-[#00e5cc]/40 text-[#00e5cc] hover:bg-[#00e5cc]/25 text-xs font-semibold cursor-pointer transition-all disabled:opacity-50 whitespace-nowrap"
           >
             <RotateCw className={`w-3.5 h-3.5 ${isChecking ? 'animate-spin' : ''}`} />
             <span>{isChecking ? 'Testowanie...' : 'Sprawdź (Runtime)'}</span>
@@ -142,7 +142,7 @@ export function ProjectHealthPanel({
 
           <button
             onClick={() => setIsExpanded(!isExpanded)}
-            className="p-1.5 rounded-lg bg-[#1A1A18] text-[#AAA69D] hover:text-white border border-[#2A2824] cursor-pointer"
+            className="p-1.5 rounded-lg bg-[#141417] text-zinc-400 hover:text-white border border-[#27272a] cursor-pointer"
             title={isExpanded ? 'Zwiń szczegóły' : 'Rozwiń szczegóły'}
           >
             {isExpanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
@@ -151,19 +151,19 @@ export function ProjectHealthPanel({
       </div>
 
       {/* 5 module pills bar */}
-      <div className="grid grid-cols-5 gap-2 mt-3 pt-2.5 border-t border-[#22201C]">
+      <div className="grid grid-cols-5 gap-2 mt-3 pt-2.5 border-t border-[#27272a]">
         {modulesList.map(({ key, icon: Icon, label, data }) => (
           <div 
             key={key}
-            className="flex flex-col items-center justify-center p-2 rounded-lg bg-[#191917] border border-[#262420] text-center"
+            className="flex flex-col items-center justify-center p-2 rounded-lg bg-[#141417] border border-[#27272a] text-center"
           >
-            <div className="flex items-center gap-1 text-[11px] font-medium text-[#AAA69D] mb-1">
-              <Icon className="w-3 h-3 text-[#D4AF37]" />
+            <div className="flex items-center gap-1 text-[11px] font-medium text-zinc-300 mb-1">
+              <Icon className="w-3 h-3 text-[#00e5cc]" />
               <span>{label}</span>
             </div>
             {getStatusBadge(data.status)}
             {data.metrics && (
-              <span className="text-[9px] text-[#777] mt-1 truncate max-w-full px-1">
+              <span className="text-[9px] text-zinc-500 mt-1 truncate max-w-full px-1 tabular-nums">
                 {data.metrics}
               </span>
             )}
@@ -181,7 +181,7 @@ export function ProjectHealthPanel({
 
       {/* Expanded details */}
       {isExpanded && (
-        <div className="mt-3 pt-3 border-t border-[#22201C] space-y-2.5 text-xs">
+        <div className="mt-3 pt-3 border-t border-[#27272a] space-y-2.5 text-xs">
           <div className="flex items-center justify-between">
             <span className="font-semibold text-white">Szczegółowa diagnostyka modułowa:</span>
             {report.modules.timeline.canAutoFix && (
@@ -196,15 +196,15 @@ export function ProjectHealthPanel({
 
           <div className="space-y-1.5 max-h-48 overflow-y-auto custom-scrollbar pr-1">
             {modulesList.map(({ key, label, data }) => (
-              <div key={key} className="p-2 rounded bg-[#181816] border border-[#24221E] space-y-1">
+              <div key={key} className="p-2 rounded bg-[#141417] border border-[#27272a] space-y-1">
                 <div className="flex items-center justify-between">
-                  <span className="font-medium text-[#D4AF37]">{label}</span>
-                  <span className="text-[10px] text-[#777]">{data.metrics}</span>
+                  <span className="font-medium text-[#00e5cc]">{label}</span>
+                  <span className="text-[10px] text-zinc-500 tabular-nums">{data.metrics}</span>
                 </div>
                 {data.issues.length > 0 ? (
-                  <ul className="list-disc list-inside text-[11px] text-[#BBB] space-y-0.5">
+                  <ul className="list-disc list-inside text-[11px] text-zinc-300 space-y-0.5">
                     {data.issues.map((iss, i) => (
-                      <li key={i} className={data.status === 'ERROR' ? 'text-red-300' : 'text-amber-200/90'}>
+                      <li key={i} className={data.status === 'ERROR' ? 'text-rose-300' : 'text-amber-200/90'}>
                         {iss}
                       </li>
                     ))}

@@ -573,20 +573,20 @@ export function MasterDirectorHubModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/85 backdrop-blur-md animate-fadeIn">
-      <div className="bg-zinc-950 border border-zinc-800 w-full max-w-5xl h-[92vh] max-h-[850px] rounded-3xl shadow-2xl flex flex-col overflow-hidden text-zinc-100">
+      <div className="bg-[#18181b] border border-[#27272a] w-full max-w-5xl h-[92vh] max-h-[850px] rounded-2xl shadow-2xl flex flex-col overflow-hidden text-zinc-100">
         
         {/* TOP MODAL HEADER */}
-        <div className="shrink-0 px-6 py-4 border-b border-zinc-800 bg-zinc-900/70 backdrop-blur-md flex items-center justify-between">
+        <div className="shrink-0 px-6 py-4 border-b border-[#27272a] bg-[#141417] flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center shadow-inner">
-              <Sparkles className="w-5 h-5 text-amber-400" />
+            <div className="w-10 h-10 rounded-xl bg-[#00e5cc]/15 border border-[#00e5cc]/30 flex items-center justify-center">
+              <Sparkles className="w-5 h-5 text-[#00e5cc]" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h2 className="text-base sm:text-lg font-bold text-white tracking-wide font-heading">
+                <h2 className="text-base sm:text-lg font-bold text-white tracking-tight">
                   CENTRUM REŻYSERA & MONTAŻU
                 </h2>
-                <span className="text-[10px] font-bold text-amber-300 bg-amber-500/15 border border-amber-500/30 px-2 py-0.5 rounded-full uppercase tracking-wider font-mono">
+                <span className="text-[10px] font-bold text-[#00e5cc] bg-[#00e5cc]/15 border border-[#00e5cc]/30 px-2 py-0.5 rounded-full uppercase tracking-wider font-mono">
                   Kapi-Studio Pro
                 </span>
               </div>
@@ -598,7 +598,7 @@ export function MasterDirectorHubModal({
 
           <button
             onClick={onClose}
-            className="p-2 rounded-xl text-zinc-400 hover:text-white hover:bg-zinc-800 transition-colors cursor-pointer"
+            className="p-2 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800 transition-colors cursor-pointer"
             title="Zamknij"
           >
             <X className="w-5 h-5" />
@@ -606,13 +606,13 @@ export function MasterDirectorHubModal({
         </div>
 
         {/* NAVIGATION TABS (5 UNIFIED SEGMENTS) */}
-        <div className="shrink-0 px-4 pt-3 border-b border-zinc-800 bg-zinc-950 flex items-center gap-2 overflow-x-auto custom-scrollbar">
+        <div className="shrink-0 px-4 pt-3 border-b border-[#27272a] bg-[#141417] flex items-center gap-2 overflow-x-auto no-scrollbar">
           {[
-            { id: 'director', label: '1. Reżyseria & Smart Montage', icon: Sparkles, color: 'text-indigo-400' },
-            { id: 'quick_merge', label: '2. Szybkie Scalanie & Render', icon: Layers, color: 'text-emerald-400' },
-            { id: 'ai_chat', label: '3. Konsola Poleceń Montażu', icon: MessageSquare, color: 'text-cyan-400' },
-            { id: 'quality_audit', label: '4. Audyt Jakości & Duplikaty', icon: ShieldCheck, color: 'text-purple-400' },
-            { id: 'beat_subtitles', label: '5. Rytmika (Beat-Sync) & Napisy', icon: Music, color: 'text-rose-400' },
+            { id: 'director', label: '1. Reżyseria & Smart Montage', icon: Sparkles },
+            { id: 'quick_merge', label: '2. Szybkie Scalanie & Render', icon: Layers },
+            { id: 'ai_chat', label: '3. Konsola Poleceń Montażu', icon: MessageSquare },
+            { id: 'quality_audit', label: '4. Audyt Jakości & Duplikaty', icon: ShieldCheck },
+            { id: 'beat_subtitles', label: '5. Rytmika (Beat-Sync) & Napisy', icon: Music },
           ].map(tab => {
             const isActive = activeTab === tab.id;
             const Icon = tab.icon;
@@ -622,11 +622,11 @@ export function MasterDirectorHubModal({
                 onClick={() => setActiveTab(tab.id as DirectorHubTab)}
                 className={`flex items-center gap-2 px-4 py-2.5 rounded-t-xl text-xs font-semibold whitespace-nowrap transition-all cursor-pointer border-b-2 ${
                   isActive
-                    ? 'bg-zinc-900 text-white border-indigo-500 shadow-sm'
+                    ? 'bg-[#18181b] text-[#00e5cc] border-[#00e5cc] shadow-sm'
                     : 'text-zinc-400 hover:text-white hover:bg-white/[0.04] border-transparent'
                 }`}
               >
-                <Icon className={`w-4 h-4 ${isActive ? tab.color : 'text-zinc-500'}`} />
+                <Icon className={`w-4 h-4 ${isActive ? 'text-[#00e5cc]' : 'text-zinc-500'}`} />
                 <span>{tab.label}</span>
               </button>
             );
@@ -634,7 +634,7 @@ export function MasterDirectorHubModal({
         </div>
 
         {/* TAB BODY AREA */}
-        <div className="flex-1 min-h-0 overflow-y-auto p-4 sm:p-6 custom-scrollbar bg-zinc-950">
+        <div className="flex-1 min-h-0 overflow-y-auto p-4 sm:p-6 custom-scrollbar bg-[#18181b]">
           
           {/* ================================================================ */}
           {/* TAB 1: INTELIGENTNA REŻYSERIA & SMART MONTAGE */}
@@ -642,22 +642,22 @@ export function MasterDirectorHubModal({
           {activeTab === 'director' && (
             <div className="space-y-6 animate-fadeIn">
               {/* Hero Banner */}
-              <div className="p-5 rounded-2xl bg-gradient-to-r from-zinc-900 via-zinc-900/80 to-indigo-950/40 border border-zinc-800 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 shadow-xl">
+              <div className="p-5 rounded-2xl bg-[#141417] border border-[#27272a] flex flex-col md:flex-row items-start md:items-center justify-between gap-4 shadow-xl">
                 <div>
-                  <span className="text-[11px] font-bold text-indigo-400 uppercase tracking-widest font-mono">
+                  <span className="text-[11px] font-bold text-[#00e5cc] uppercase tracking-widest font-mono">
                     ZAAWANSOWANY SILNIK MONTAŻU
                   </span>
                   <h3 className="text-lg font-bold text-white mt-1">
                     Precyzyjna Produkcja i Chronologiczna Reżyseria
                   </h3>
-                  <p className="text-xs text-zinc-300 mt-1 max-w-2xl leading-relaxed">
+                  <p className="text-xs text-zinc-300 mt-1 max-w-2xl leading-relaxed tabular-nums">
                     Silnik dokona analizy wszystkich Twoich materiałów ({project.mediaLibrary.length} klipów), rozpozna oświetlenie, stabilność oraz kluczowe ujęcia, ułoży optymalną kolejność na osi czasu i doda kinową czołówkę oraz napisy końcowe.
                   </p>
                 </div>
                 <button
                   onClick={handleRunSmartMontage}
                   disabled={isGeneratingSmartMontage || project.mediaLibrary.length === 0}
-                  className="shrink-0 px-5 py-3 rounded-2xl bg-gradient-to-r from-[#D4AF37] via-[#FDE047] to-[#CA8A04] text-black font-bold text-xs tracking-wider uppercase shadow-[0_0_20px_rgba(212,175,55,0.4)] hover:brightness-110 active:scale-95 transition-all cursor-pointer flex items-center gap-2 disabled:opacity-50"
+                  className="shrink-0 px-5 py-3 rounded-xl bg-[#00e5cc] hover:bg-[#14f3db] text-[#09090b] font-extrabold text-xs tracking-wider uppercase shadow-lg active:scale-95 transition-all cursor-pointer flex items-center gap-2 disabled:opacity-50"
                 >
                   {isGeneratingSmartMontage ? (
                     <>
@@ -666,7 +666,7 @@ export function MasterDirectorHubModal({
                     </>
                   ) : (
                     <>
-                      <Zap className="w-4 h-4 fill-black" />
+                      <Zap className="w-4 h-4 fill-[#09090b]" />
                       <span>Uruchom Magiczną Produkcję</span>
                     </>
                   )}
@@ -676,14 +676,14 @@ export function MasterDirectorHubModal({
               {/* Controls Grid */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {/* Style & Pacing */}
-                <div className="p-4 rounded-2xl bg-[#161A26] border border-[#262E44] space-y-4">
-                  <h4 className="text-xs font-bold text-[#93C5FD] uppercase tracking-wider flex items-center gap-2">
+                <div className="p-4 rounded-2xl bg-[#141417] border border-[#27272a] space-y-4">
+                  <h4 className="text-xs font-bold text-[#00e5cc] uppercase tracking-wider flex items-center gap-2">
                     <Sliders className="w-3.5 h-3.5" />
                     Styl & Tempo Montażu
                   </h4>
 
                   <div>
-                    <label className="text-xs text-[#94A3B8] block mb-1.5 font-medium">Tempo narracji:</label>
+                    <label className="text-xs text-zinc-400 block mb-1.5 font-medium">Tempo narracji:</label>
                     <div className="grid grid-cols-3 gap-2">
                       {[
                         { id: 'fast', label: 'Dynamiczne', sub: 'Krótkie cięcia' },
@@ -696,8 +696,8 @@ export function MasterDirectorHubModal({
                           onClick={() => setDirectorPacing(p.id as any)}
                           className={`p-2.5 rounded-xl text-left border transition-all cursor-pointer ${
                             directorPacing === p.id 
-                              ? 'bg-[#2A210C] border-[#D4AF37] text-[#FDE047]' 
-                              : 'bg-[#10131C] border-[#22283A] text-[#94A3B8] hover:border-[#38425E]'
+                              ? 'bg-[#00e5cc]/15 border-[#00e5cc] text-[#00e5cc]' 
+                              : 'bg-[#18181b] border-[#27272a] text-zinc-400 hover:border-zinc-600 hover:text-white'
                           }`}
                         >
                           <div className="text-xs font-bold">{p.label}</div>
@@ -708,13 +708,13 @@ export function MasterDirectorHubModal({
                   </div>
 
                   <div>
-                    <label className="text-xs text-[#94A3B8] block mb-1.5 font-medium">Styl czołówki:</label>
+                    <label className="text-xs text-zinc-400 block mb-1.5 font-medium">Styl czołówki:</label>
                     <select
                       value={directorStyle}
                       onChange={e => setDirectorStyle(e.target.value as any)}
-                      className="w-full bg-[#10131C] border border-[#22283A] rounded-xl px-3 py-2 text-xs text-white focus:border-[#D4AF37] outline-none"
+                      className="w-full bg-[#18181b] border border-[#27272a] rounded-xl px-3 py-2 text-xs text-white focus:border-[#00e5cc] outline-none"
                     >
-                      <option value="cinematic">Kinowy Złoty (Cinematic Gold)</option>
+                      <option value="cinematic">Kinowy (Cinematic)</option>
                       <option value="modern_bold">Nowoczesny Wyrazisty (Modern Bold)</option>
                       <option value="studio_slate">Klaps Studyjny (Studio Slate)</option>
                       <option value="cyber_neon">Cyber Neon / Vibe</option>
@@ -723,22 +723,22 @@ export function MasterDirectorHubModal({
                     </select>
                   </div>
 
-                  <div className="space-y-2 pt-2 border-t border-[#22283A]">
-                    <label className="flex items-center gap-2 text-xs text-[#CBD5E1] cursor-pointer">
+                  <div className="space-y-2 pt-2 border-t border-[#27272a]">
+                    <label className="flex items-center gap-2 text-xs text-zinc-300 cursor-pointer">
                       <input 
                         type="checkbox" 
                         checked={applyTransitions} 
                         onChange={e => setApplyTransitions(e.target.checked)}
-                        className="rounded border-[#333] text-[#D4AF37] focus:ring-0"
+                        className="rounded accent-[#00e5cc]"
                       />
                       <span>Płynne przejścia między scenami (Dissolve / Cut)</span>
                     </label>
-                    <label className="flex items-center gap-2 text-xs text-[#CBD5E1] cursor-pointer">
+                    <label className="flex items-center gap-2 text-xs text-zinc-300 cursor-pointer">
                       <input 
                         type="checkbox" 
                         checked={applySmartTrim} 
                         onChange={e => setApplySmartTrim(e.target.checked)}
-                        className="rounded border-[#333] text-[#D4AF37] focus:ring-0"
+                        className="rounded accent-[#00e5cc]"
                       />
                       <span>Inteligentne przycinanie statycznych końcówek (Smart Trim)</span>
                     </label>
@@ -746,21 +746,21 @@ export function MasterDirectorHubModal({
                 </div>
 
                 {/* Title Cards Intro/Outro */}
-                <div className="p-4 rounded-2xl bg-[#161A26] border border-[#262E44] space-y-4">
-                  <h4 className="text-xs font-bold text-[#FDE047] uppercase tracking-wider flex items-center gap-2">
+                <div className="p-4 rounded-2xl bg-[#141417] border border-[#27272a] space-y-4">
+                  <h4 className="text-xs font-bold text-[#00e5cc] uppercase tracking-wider flex items-center gap-2">
                     <Type className="w-3.5 h-3.5" />
                     Czołówka & Napisy Końcowe
                   </h4>
 
                   {/* Intro */}
-                  <div className="space-y-2 p-3 rounded-xl bg-[#10131C] border border-[#22283A]">
+                  <div className="space-y-2 p-3 rounded-xl bg-[#18181b] border border-[#27272a]">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-bold text-white">🎬 Czołówka filmu (Intro)</span>
+                      <span className="text-xs font-bold text-white">Czołówka filmu (Intro)</span>
                       <input 
                         type="checkbox" 
                         checked={includeIntroCard} 
                         onChange={e => setIncludeIntroCard(e.target.checked)}
-                        className="rounded border-[#333] text-[#D4AF37] focus:ring-0"
+                        className="rounded accent-[#00e5cc]"
                       />
                     </div>
                     {includeIntroCard && (
@@ -770,28 +770,28 @@ export function MasterDirectorHubModal({
                           value={introTitle}
                           onChange={e => setIntroTitle(e.target.value)}
                           placeholder="Tytuł filmu..."
-                          className="w-full bg-[#181D2B] border border-[#28324A] rounded-lg px-2.5 py-1.5 text-xs text-white focus:border-[#D4AF37] outline-none"
+                          className="w-full bg-[#141417] border border-[#27272a] rounded-lg px-2.5 py-1.5 text-xs text-white focus:border-[#00e5cc] outline-none"
                         />
                         <input
                           type="text"
                           value={introSubtitle}
                           onChange={e => setIntroSubtitle(e.target.value)}
                           placeholder="Podtytuł / data..."
-                          className="w-full bg-[#181D2B] border border-[#28324A] rounded-lg px-2.5 py-1.5 text-xs text-[#94A3B8] focus:border-[#D4AF37] outline-none"
+                          className="w-full bg-[#141417] border border-[#27272a] rounded-lg px-2.5 py-1.5 text-xs text-zinc-300 focus:border-[#00e5cc] outline-none"
                         />
                       </div>
                     )}
                   </div>
 
                   {/* Outro */}
-                  <div className="space-y-2 p-3 rounded-xl bg-[#10131C] border border-[#22283A]">
+                  <div className="space-y-2 p-3 rounded-xl bg-[#18181b] border border-[#27272a]">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-bold text-white">✨ Napisy Końcowe (Outro)</span>
+                      <span className="text-xs font-bold text-white">Napisy Końcowe (Outro)</span>
                       <input 
                         type="checkbox" 
                         checked={includeOutroCard} 
                         onChange={e => setIncludeOutroCard(e.target.checked)}
-                        className="rounded border-[#333] text-[#D4AF37] focus:ring-0"
+                        className="rounded accent-[#00e5cc]"
                       />
                     </div>
                     {includeOutroCard && (
@@ -801,14 +801,14 @@ export function MasterDirectorHubModal({
                           value={outroTitle}
                           onChange={e => setOutroTitle(e.target.value)}
                           placeholder="Tytuł końcowy..."
-                          className="w-full bg-[#181D2B] border border-[#28324A] rounded-lg px-2.5 py-1.5 text-xs text-white focus:border-[#D4AF37] outline-none"
+                          className="w-full bg-[#141417] border border-[#27272a] rounded-lg px-2.5 py-1.5 text-xs text-white focus:border-[#00e5cc] outline-none"
                         />
                         <input
                           type="text"
                           value={outroSubtitle}
                           onChange={e => setOutroSubtitle(e.target.value)}
                           placeholder="Podpis i realizacja..."
-                          className="w-full bg-[#181D2B] border border-[#28324A] rounded-lg px-2.5 py-1.5 text-xs text-[#94A3B8] focus:border-[#D4AF37] outline-none"
+                          className="w-full bg-[#141417] border border-[#27272a] rounded-lg px-2.5 py-1.5 text-xs text-zinc-300 focus:border-[#00e5cc] outline-none"
                         />
                       </div>
                     )}
@@ -823,19 +823,19 @@ export function MasterDirectorHubModal({
           {/* ================================================================ */}
           {activeTab === 'quick_merge' && (
             <div className="space-y-4 animate-fadeIn">
-              <div className="flex items-center justify-between">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
                   <h3 className="text-base font-bold text-white">Kolejność i Lista Ujęć do Scalenia</h3>
-                  <p className="text-xs text-[#94A3B8]">
+                  <p className="text-xs text-zinc-400">
                     Ułóż kolejność ujęć, wybierz rodzaj przejścia i kliknij „Scal i Zmontuj” lub przejdź do Eksportu.
                   </p>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="text-xs text-[#CBD5E1]">Przejście:</span>
+                  <span className="text-xs text-zinc-300">Przejście:</span>
                   <select
                     value={mergeTransition}
                     onChange={e => setMergeTransition(e.target.value as TransitionType)}
-                    className="bg-[#161A26] border border-[#262E44] rounded-xl px-3 py-1.5 text-xs text-white focus:border-[#D4AF37] outline-none"
+                    className="bg-[#141417] border border-[#27272a] rounded-xl px-3 py-1.5 text-xs text-white focus:border-[#00e5cc] outline-none"
                   >
                     <option value="dissolve">Płynne Przenikanie (Dissolve)</option>
                     <option value="fade">Zanikanie do czerni (Fade)</option>
@@ -850,26 +850,27 @@ export function MasterDirectorHubModal({
                 {selectedClipsForMerge.map((clip, index) => (
                   <div
                     key={clip.id}
-                    className="p-2.5 rounded-xl bg-[#141824] border border-[#22283A] flex items-center justify-between gap-3 hover:border-[#38435E] transition-all"
+                    className="p-2.5 rounded-xl bg-[#141417] border border-[#27272a] flex items-center justify-between gap-3 hover:border-zinc-600 transition-all"
                   >
                     <div className="flex items-center gap-3 min-w-0">
-                      <span className="w-6 h-6 rounded-lg bg-[#202738] text-[11px] font-mono font-bold text-[#94A3B8] flex items-center justify-center shrink-0">
+                      <span className="w-6 h-6 rounded-lg bg-[#18181b] border border-[#27272a] text-[11px] font-mono font-bold text-zinc-400 flex items-center justify-center shrink-0 tabular-nums">
                         {index + 1}
                       </span>
-                      <div className="w-12 h-8 rounded-lg bg-black/50 overflow-hidden shrink-0 border border-white/10 flex items-center justify-center">
+                      <div className="w-12 h-8 rounded-lg bg-black/50 overflow-hidden shrink-0 border border-[#27272a] flex items-center justify-center">
                         {clip.thumbnailUrl ? (
                           <img src={clip.thumbnailUrl} alt="" className="w-full h-full object-cover" />
                         ) : (
-                          <Film className="w-4 h-4 text-[#64748B]" />
+                          <Film className="w-4 h-4 text-zinc-500" />
                         )}
                       </div>
                       <div className="min-w-0">
                         <div className="text-xs font-semibold text-white truncate max-w-[280px]">
                           {clip.name}
                         </div>
-                        <div className="text-[10px] text-[#94A3B8] flex items-center gap-2">
-                          <span>⏱️ {(clip.duration || 0).toFixed(1)}s</span>
-                          <span>📐 {clip.width || 1920}×{clip.height || 1080}</span>
+                        <div className="text-[10px] text-zinc-400 flex items-center gap-2 font-mono tabular-nums">
+                          <span>{(clip.duration || 0).toFixed(1)}s</span>
+                          <span>•</span>
+                          <span>{clip.width || 1920}×{clip.height || 1080}</span>
                         </div>
                       </div>
                     </div>
@@ -884,7 +885,7 @@ export function MasterDirectorHubModal({
                           arr.splice(index - 1, 0, item);
                           setSelectedClipsForMerge(arr);
                         }}
-                        className="p-1.5 rounded-lg bg-[#1E2433] hover:bg-[#2B3448] text-[#94A3B8] hover:text-white disabled:opacity-20 cursor-pointer"
+                        className="p-1.5 rounded-lg bg-[#18181b] hover:bg-zinc-800 border border-[#27272a] text-zinc-400 hover:text-white disabled:opacity-20 cursor-pointer"
                         title="Przesuń wyżej"
                       >
                         <MoveUp className="w-3.5 h-3.5" />
@@ -898,7 +899,7 @@ export function MasterDirectorHubModal({
                           arr.splice(index + 1, 0, item);
                           setSelectedClipsForMerge(arr);
                         }}
-                        className="p-1.5 rounded-lg bg-[#1E2433] hover:bg-[#2B3448] text-[#94A3B8] hover:text-white disabled:opacity-20 cursor-pointer"
+                        className="p-1.5 rounded-lg bg-[#18181b] hover:bg-zinc-800 border border-[#27272a] text-zinc-400 hover:text-white disabled:opacity-20 cursor-pointer"
                         title="Przesuń niżej"
                       >
                         <MoveDown className="w-3.5 h-3.5" />
@@ -908,7 +909,7 @@ export function MasterDirectorHubModal({
                         onClick={() => {
                           setSelectedClipsForMerge(prev => prev.filter(c => c.id !== clip.id));
                         }}
-                        className="p-1.5 rounded-lg bg-[#1E2433] hover:bg-rose-950/60 text-[#94A3B8] hover:text-rose-400 cursor-pointer"
+                        className="p-1.5 rounded-lg bg-[#18181b] hover:bg-rose-950/60 border border-[#27272a] text-zinc-400 hover:text-rose-400 cursor-pointer"
                         title="Usuń z listy scalania"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
@@ -919,9 +920,9 @@ export function MasterDirectorHubModal({
               </div>
 
               {/* Action Buttons */}
-              <div className="pt-4 border-t border-[#23293B] flex items-center justify-between">
-                <div className="text-xs text-[#94A3B8]">
-                  Łącznie: <strong className="text-white">{selectedClipsForMerge.length} ujęć</strong> • Czas trwania: <strong className="text-[#FDE047]">{selectedClipsForMerge.reduce((acc, c) => acc + (c.duration || 0), 0).toFixed(1)}s</strong>
+              <div className="pt-4 border-t border-[#27272a] flex flex-wrap items-center justify-between gap-3">
+                <div className="text-xs text-zinc-400 font-mono tabular-nums">
+                  Łącznie: <strong className="text-white">{selectedClipsForMerge.length} ujęć</strong> • Czas trwania: <strong className="text-[#00e5cc]">{selectedClipsForMerge.reduce((acc, c) => acc + (c.duration || 0), 0).toFixed(1)}s</strong>
                 </div>
                 <div className="flex items-center gap-2">
                   {onNavigateToExport && (
@@ -930,15 +931,15 @@ export function MasterDirectorHubModal({
                         handleApplyQuickMerge();
                         onNavigateToExport();
                       }}
-                      className="px-4 py-2.5 rounded-xl bg-[#1E2433] hover:bg-[#2B3448] text-white font-semibold text-xs transition-colors cursor-pointer flex items-center gap-2"
+                      className="px-4 py-2.5 rounded-xl bg-[#141417] hover:bg-zinc-800 border border-[#27272a] text-white font-semibold text-xs transition-colors cursor-pointer flex items-center gap-2"
                     >
-                      <Download className="w-4 h-4 text-[#38BDF8]" />
+                      <Download className="w-4 h-4 text-[#00e5cc]" />
                       <span>Scal i przejdź do Eksportu</span>
                     </button>
                   )}
                   <button
                     onClick={handleApplyQuickMerge}
-                    className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#10B981] to-[#059669] text-white font-bold text-xs uppercase tracking-wider shadow-lg hover:brightness-110 active:scale-95 transition-all cursor-pointer flex items-center gap-2"
+                    className="px-5 py-2.5 rounded-xl bg-[#00e5cc] hover:bg-[#14f3db] text-[#09090b] font-extrabold text-xs uppercase tracking-wider shadow-lg active:scale-95 transition-all cursor-pointer flex items-center gap-2"
                   >
                     <Check className="w-4 h-4" />
                     <span>Zastosuj Scalenie na Osi Czasu</span>
@@ -952,7 +953,7 @@ export function MasterDirectorHubModal({
           {/* TAB 3: KONSOLA POLECEŃ & ASYSTENT MONTAŻU */}
           {/* ================================================================ */}
           {activeTab === 'ai_chat' && (
-            <div className="h-[480px] flex flex-col rounded-2xl bg-zinc-900/60 border border-zinc-800 overflow-hidden animate-fadeIn">
+            <div className="h-[480px] flex flex-col rounded-2xl bg-[#141417] border border-[#27272a] overflow-hidden animate-fadeIn">
               {/* Chat Message List */}
               <div className="flex-1 overflow-y-auto p-4 space-y-3 custom-scrollbar">
                 {chatMessages.map(msg => {
@@ -963,24 +964,24 @@ export function MasterDirectorHubModal({
                       className={`flex items-start gap-3 ${isAssistant ? 'justify-start' : 'justify-end'}`}
                     >
                       {isAssistant && (
-                        <div className="w-7 h-7 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center shrink-0">
-                          <Bot className="w-4 h-4 text-amber-400" />
+                        <div className="w-7 h-7 rounded-xl bg-[#00e5cc]/15 border border-[#00e5cc]/30 flex items-center justify-center shrink-0">
+                          <Bot className="w-4 h-4 text-[#00e5cc]" />
                         </div>
                       )}
                       <div
                         className={`max-w-[80%] p-3.5 rounded-2xl text-xs leading-relaxed ${
                           isAssistant
-                            ? 'bg-zinc-800/90 border border-zinc-700/80 text-zinc-100 shadow-md'
-                            : 'bg-gradient-to-r from-amber-400 to-yellow-500 text-zinc-950 font-medium shadow-md'
+                            ? 'bg-[#18181b] border border-[#27272a] text-zinc-100 shadow-md'
+                            : 'bg-[#00e5cc] text-[#09090b] font-semibold shadow-md'
                         }`}
                       >
                         <p className="whitespace-pre-wrap">{msg.text}</p>
-                        <span className={`text-[9px] block mt-1 ${isAssistant ? 'text-zinc-400' : 'text-zinc-950/70 font-mono'}`}>
+                        <span className={`text-[9px] block mt-1 font-mono tabular-nums ${isAssistant ? 'text-zinc-400' : 'text-[#09090b]/70'}`}>
                           {msg.timestamp}
                         </span>
                       </div>
                       {!isAssistant && (
-                        <div className="w-7 h-7 rounded-xl bg-zinc-800 border border-zinc-700 flex items-center justify-center shrink-0">
+                        <div className="w-7 h-7 rounded-xl bg-[#18181b] border border-[#27272a] flex items-center justify-center shrink-0">
                           <UserIcon className="w-4 h-4 text-white" />
                         </div>
                       )}
@@ -988,7 +989,7 @@ export function MasterDirectorHubModal({
                   );
                 })}
                 {isAiThinking && (
-                  <div className="flex items-center gap-2 text-xs text-amber-400 p-2">
+                  <div className="flex items-center gap-2 text-xs text-[#00e5cc] p-2">
                     <RotateCw className="w-3.5 h-3.5 animate-spin" />
                     <span>System analizuje projekt i przygotowuje narrację...</span>
                   </div>
@@ -997,7 +998,7 @@ export function MasterDirectorHubModal({
               </div>
 
               {/* Chat Input Bar */}
-              <div className="shrink-0 p-3 bg-zinc-950 border-t border-zinc-800 flex items-center gap-2">
+              <div className="shrink-0 p-3 bg-[#18181b] border-t border-[#27272a] flex items-center gap-2">
                 <input
                   type="text"
                   value={chatInput}
@@ -1006,12 +1007,12 @@ export function MasterDirectorHubModal({
                     if (e.key === 'Enter') handleSendChatMessage();
                   }}
                   placeholder="Zapytaj asystenta: np. 'Zaproponuj kolejność scen', 'Napisz scenariusz pod dynamiczną muzykę'..."
-                  className="flex-1 bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-2.5 text-xs text-white placeholder-zinc-500 focus:border-amber-500 outline-none"
+                  className="flex-1 bg-[#141417] border border-[#27272a] rounded-xl px-4 py-2.5 text-xs text-white placeholder-zinc-500 focus:border-[#00e5cc] outline-none"
                 />
                 <button
                   onClick={handleSendChatMessage}
                   disabled={!chatInput.trim() || isAiThinking}
-                  className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 text-zinc-950 font-bold text-xs uppercase tracking-wider hover:brightness-110 active:scale-95 disabled:opacity-40 transition-all cursor-pointer flex items-center gap-1.5"
+                  className="px-4 py-2.5 rounded-xl bg-[#00e5cc] hover:bg-[#14f3db] text-[#09090b] font-extrabold text-xs uppercase tracking-wider active:scale-95 disabled:opacity-40 transition-all cursor-pointer flex items-center gap-1.5"
                 >
                   <Send className="w-3.5 h-3.5" />
                   <span>Wyślij</span>
@@ -1025,17 +1026,17 @@ export function MasterDirectorHubModal({
           {/* ================================================================ */}
           {activeTab === 'quality_audit' && (
             <div className="space-y-4 animate-fadeIn">
-              <div className="p-4 rounded-2xl bg-[#161A26] border border-[#262E44] flex items-center justify-between">
+              <div className="p-4 rounded-2xl bg-[#141417] border border-[#27272a] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
                   <h3 className="text-base font-bold text-white">Techniczny Audyt Biblioteki Mediów</h3>
-                  <p className="text-xs text-[#94A3B8]">
+                  <p className="text-xs text-zinc-400">
                     Analiza ostrości klatek, stabilności ujęć oraz wykrywanie niepotrzebnych powtórek (dubli).
                   </p>
                 </div>
                 <button
                   onClick={handleRunAudit}
                   disabled={isAuditing || project.mediaLibrary.length === 0}
-                  className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#8B5CF6] to-[#6D28D9] text-white font-bold text-xs uppercase tracking-wider shadow-lg hover:brightness-110 active:scale-95 transition-all cursor-pointer flex items-center gap-2 disabled:opacity-50"
+                  className="px-4 py-2.5 rounded-xl bg-[#00e5cc] hover:bg-[#14f3db] text-[#09090b] font-extrabold text-xs uppercase tracking-wider shadow-lg active:scale-95 transition-all cursor-pointer flex items-center gap-2 disabled:opacity-50 shrink-0 tabular-nums"
                 >
                   {isAuditing ? (
                     <>
@@ -1054,35 +1055,35 @@ export function MasterDirectorHubModal({
               {auditResults && (
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {/* Best Takes */}
-                  <div className="p-4 rounded-2xl bg-[#141824] border border-[#22283A] space-y-3">
-                    <h4 className="text-xs font-bold text-emerald-400 uppercase tracking-wider flex items-center gap-1.5">
+                  <div className="p-4 rounded-2xl bg-[#141417] border border-[#27272a] space-y-3">
+                    <h4 className="text-xs font-bold text-emerald-400 uppercase tracking-wider flex items-center gap-1.5 tabular-nums">
                       <Star className="w-3.5 h-3.5" />
                       Najlepsze Ujęcia ({auditResults.bestClips.length})
                     </h4>
                     <div className="space-y-1.5 max-h-[220px] overflow-y-auto custom-scrollbar">
                       {auditResults.bestClips.map(clip => (
-                        <div key={clip.id} className="p-2 rounded-lg bg-[#1B2130] text-xs flex items-center justify-between text-white">
+                        <div key={clip.id} className="p-2 rounded-lg bg-[#18181b] border border-[#27272a] text-xs flex items-center justify-between text-white">
                           <span className="truncate max-w-[200px]">{clip.name}</span>
-                          <span className="text-emerald-400 text-[10px] font-mono">Ocena: 95/100</span>
+                          <span className="text-emerald-400 text-[10px] font-mono tabular-nums">Ocena: 95/100</span>
                         </div>
                       ))}
                     </div>
                   </div>
 
                   {/* Problems / Duplicates */}
-                  <div className="p-4 rounded-2xl bg-[#141824] border border-[#22283A] space-y-3">
-                    <h4 className="text-xs font-bold text-amber-400 uppercase tracking-wider flex items-center gap-1.5">
+                  <div className="p-4 rounded-2xl bg-[#141417] border border-[#27272a] space-y-3">
+                    <h4 className="text-xs font-bold text-amber-400 uppercase tracking-wider flex items-center gap-1.5 tabular-nums">
                       <AlertTriangle className="w-3.5 h-3.5" />
                       Wykryte Uwagi ({auditResults.problemClips.length})
                     </h4>
                     <div className="space-y-1.5 max-h-[220px] overflow-y-auto custom-scrollbar">
                       {auditResults.problemClips.length === 0 ? (
-                        <div className="p-3 text-center text-xs text-[#94A3B8]">
+                        <div className="p-3 text-center text-xs text-zinc-400">
                           Brak krytycznych błędów w bibliotece ujęć!
                         </div>
                       ) : (
                         auditResults.problemClips.map((p, idx) => (
-                          <div key={idx} className="p-2 rounded-lg bg-[#1B2130] text-xs flex items-center justify-between text-[#CBD5E1]">
+                          <div key={idx} className="p-2 rounded-lg bg-[#18181b] border border-[#27272a] text-xs flex items-center justify-between text-zinc-200">
                             <span className="truncate max-w-[180px]">{p.clip.name}</span>
                             <span className="text-amber-400 text-[10px]">{p.issue}</span>
                           </div>
@@ -1102,26 +1103,26 @@ export function MasterDirectorHubModal({
             <div className="space-y-6 animate-fadeIn">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {/* Beat Sync Panel */}
-                <div className="p-5 rounded-2xl bg-[#161A26] border border-[#262E44] space-y-4">
+                <div className="p-5 rounded-2xl bg-[#141417] border border-[#27272a] space-y-4">
                   <div className="flex items-center gap-2">
-                    <div className="w-8 h-8 rounded-xl bg-rose-500/20 text-rose-400 border border-rose-500/30 flex items-center justify-center">
+                    <div className="w-8 h-8 rounded-xl bg-[#00e5cc]/15 text-[#00e5cc] border border-[#00e5cc]/30 flex items-center justify-center">
                       <Music className="w-4 h-4" />
                     </div>
                     <div>
                       <h4 className="text-sm font-bold text-white">Synchronizacja Muzyczna (Beat-Sync)</h4>
-                      <p className="text-[11px] text-[#94A3B8]">Dopasuj długość ujęć i cięć do tempa utworu</p>
+                      <p className="text-[11px] text-zinc-400">Dopasuj długość ujęć i cięć do tempa utworu</p>
                     </div>
                   </div>
 
                   <div>
-                    <label className="text-xs text-[#94A3B8] block mb-1">Tempo muzyki (BPM): <strong className="text-white">{musicBpm} BPM</strong></label>
+                    <label className="text-xs text-zinc-400 block mb-1 tabular-nums">Tempo muzyki (BPM): <strong className="text-[#00e5cc] font-mono">{musicBpm} BPM</strong></label>
                     <input 
                       type="range" 
                       min="60" 
                       max="180" 
                       value={musicBpm} 
                       onChange={e => setMusicBpm(parseInt(e.target.value, 10))}
-                      className="w-full accent-rose-500 cursor-pointer"
+                      className="w-full accent-[#00e5cc] cursor-pointer"
                     />
                   </div>
 
@@ -1130,8 +1131,8 @@ export function MasterDirectorHubModal({
                       <button
                         key={p}
                         onClick={() => setBeatSyncPacing(p as any)}
-                        className={`flex-1 py-1.5 rounded-xl text-xs font-semibold uppercase border transition-all cursor-pointer ${
-                          beatSyncPacing === p ? 'bg-rose-950/60 border-rose-500 text-rose-300' : 'bg-[#10131C] border-[#22283A] text-[#94A3B8]'
+                        className={`flex-1 py-1.5 rounded-xl text-xs font-semibold border transition-all cursor-pointer ${
+                          beatSyncPacing === p ? 'bg-[#00e5cc]/15 border-[#00e5cc] text-[#00e5cc]' : 'bg-[#18181b] border-[#27272a] text-zinc-400 hover:text-white'
                         }`}
                       >
                         {p === 'fast' ? 'Szybkie cięcia' : p === 'medium' ? 'Standard (4 beaty)' : 'Spokojne (8 beatów)'}
@@ -1141,34 +1142,34 @@ export function MasterDirectorHubModal({
 
                   <button
                     onClick={handleApplyBeatSync}
-                    className="w-full py-2.5 rounded-xl bg-gradient-to-r from-rose-500 to-pink-600 text-white font-bold text-xs uppercase tracking-wider shadow-lg hover:brightness-110 active:scale-95 transition-all cursor-pointer flex items-center justify-center gap-2"
+                    className="w-full py-2.5 rounded-xl bg-[#00e5cc] hover:bg-[#14f3db] text-[#09090b] font-extrabold text-xs uppercase tracking-wider shadow-lg active:scale-95 transition-all cursor-pointer flex items-center justify-center gap-2"
                   >
-                    <Zap className="w-4 h-4 fill-white" />
+                    <Zap className="w-4 h-4 fill-[#09090b]" />
                     <span>Zastosuj Cięcia do Muzyki</span>
                   </button>
                 </div>
 
                 {/* Subtitles & Voice Panel */}
-                <div className="p-5 rounded-2xl bg-[#161A26] border border-[#262E44] space-y-4">
+                <div className="p-5 rounded-2xl bg-[#141417] border border-[#27272a] space-y-4">
                   <div className="flex items-center gap-2">
-                    <div className="w-8 h-8 rounded-xl bg-blue-500/20 text-blue-400 border border-blue-500/30 flex items-center justify-center">
+                    <div className="w-8 h-8 rounded-xl bg-[#00e5cc]/15 text-[#00e5cc] border border-[#00e5cc]/30 flex items-center justify-center">
                       <Type className="w-4 h-4" />
                     </div>
                     <div>
                       <h4 className="text-sm font-bold text-white">Automatyczne Napisy & Własny Głos</h4>
-                      <p className="text-[11px] text-[#94A3B8]">Generowanie nakładek tekstowych oraz nagrywanie lektora</p>
+                      <p className="text-[11px] text-zinc-400">Generowanie nakładek tekstowych oraz nagrywanie lektora</p>
                     </div>
                   </div>
 
-                  <div className="p-3 rounded-xl bg-[#10131C] border border-[#22283A] space-y-2">
+                  <div className="p-3 rounded-xl bg-[#18181b] border border-[#27272a] space-y-2">
                     <span className="text-xs font-semibold text-white block">Automatyczne Podpisy Scen (Overlay)</span>
-                    <p className="text-[11px] text-[#94A3B8]">
+                    <p className="text-[11px] text-zinc-400">
                       Generuje eleganckie dolne belki z tytułami ujęć zsynchronizowane z czasem ich trwania.
                     </p>
                     <button
                       onClick={handleGenerateCaptions}
                       disabled={isGeneratingSubtitles}
-                      className="w-full py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-xs transition-colors cursor-pointer flex items-center justify-center gap-1.5"
+                      className="w-full py-2 rounded-xl bg-[#00e5cc] hover:bg-[#14f3db] text-[#09090b] font-extrabold text-xs transition-colors cursor-pointer flex items-center justify-center gap-1.5"
                     >
                       {isGeneratingSubtitles ? <RotateCw className="w-3.5 h-3.5 animate-spin" /> : <Sparkles className="w-3.5 h-3.5" />}
                       <span>Generuj Napisy dla Wszystkich Scen</span>
@@ -1176,17 +1177,17 @@ export function MasterDirectorHubModal({
                   </div>
 
                   {onOpenVoiceRecorder && (
-                    <div className="p-3 rounded-xl bg-[#10131C] border border-[#22283A] flex items-center justify-between">
+                    <div className="p-3 rounded-xl bg-[#18181b] border border-[#27272a] flex items-center justify-between">
                       <div>
                         <span className="text-xs font-semibold text-white block">Studio Nagrań Lektora</span>
-                        <span className="text-[10px] text-[#94A3B8]">Nagraj głos przez mikrofon lub wgraj MP3</span>
+                        <span className="text-[10px] text-zinc-400">Nagraj głos przez mikrofon lub wgraj MP3</span>
                       </div>
                       <button
                         onClick={() => {
                           onClose();
                           onOpenVoiceRecorder();
                         }}
-                        className="px-3 py-1.5 rounded-xl bg-[#1E2433] hover:bg-[#2A3448] text-[#FDE047] font-semibold text-xs border border-[#D4AF37]/40 transition-colors cursor-pointer flex items-center gap-1.5"
+                        className="px-3 py-1.5 rounded-xl bg-[#141417] hover:bg-zinc-800 text-[#00e5cc] font-semibold text-xs border border-[#00e5cc]/40 transition-colors cursor-pointer flex items-center gap-1.5"
                       >
                         <Mic className="w-3.5 h-3.5" />
                         <span>Nagraj Głos</span>
@@ -1201,14 +1202,14 @@ export function MasterDirectorHubModal({
         </div>
 
         {/* BOTTOM MODAL FOOTER */}
-        <div className="shrink-0 px-6 py-3.5 border-t border-zinc-800 bg-zinc-950 flex items-center justify-between">
+        <div className="shrink-0 px-6 py-3.5 border-t border-[#27272a] bg-[#141417] flex items-center justify-between">
           <div className="flex items-center gap-2 text-xs text-zinc-400">
             <span className="w-2 h-2 rounded-full bg-emerald-400"></span>
             <span>Wszystkie moduły połączone w czasie rzeczywistym z Twoją osią montażu</span>
           </div>
           <button
             onClick={onClose}
-            className="px-5 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white text-xs font-semibold transition-colors cursor-pointer"
+            className="px-5 py-2 rounded-xl bg-[#18181b] hover:bg-zinc-800 border border-[#27272a] text-white text-xs font-semibold transition-colors cursor-pointer"
           >
             Zamknij
           </button>

@@ -58,22 +58,22 @@ export function ToastProvider({ children }: { children: ReactNode }) {
           return (
             <div
               key={toast.id}
-              className={`pointer-events-auto p-3.5 sm:p-4 rounded-xl border shadow-[0_10px_30px_rgba(0,0,0,0.8)] backdrop-blur-xl flex items-start justify-between gap-3 text-xs sm:text-sm animate-in slide-in-from-bottom-3 duration-200 transition-all ${
+              className={`pointer-events-auto p-3.5 sm:p-4 rounded-xl border shadow-2xl backdrop-blur-xl flex items-start justify-between gap-3 text-xs sm:text-sm animate-in slide-in-from-bottom-3 duration-200 transition-all ${
                 isSuccess
-                  ? 'bg-[#0E1A12]/95 border-emerald-500/40 text-emerald-100 shadow-[0_0_20px_rgba(16,185,129,0.2)]'
+                  ? 'bg-[#141417]/95 border-emerald-500/40 text-emerald-100'
                   : isWarning
-                  ? 'bg-[#1C160B]/95 border-[#D4AF37]/50 text-amber-100 shadow-[0_0_20px_rgba(212,175,55,0.25)]'
+                  ? 'bg-[#18181b]/95 border-amber-500/50 text-amber-100'
                   : isError
-                  ? 'bg-[#1A0D0D]/95 border-red-500/40 text-red-100 shadow-[0_0_20px_rgba(239,68,68,0.25)]'
-                  : 'bg-[#141311]/95 border-[#2E281F] text-[#E8E4DA]'
+                  ? 'bg-[#1a1012]/95 border-rose-500/40 text-rose-100'
+                  : 'bg-[#18181b]/95 border-[#00e5cc]/40 text-zinc-100'
               }`}
             >
               <div className="flex items-start gap-2.5">
                 <div className="shrink-0 mt-0.5">
                   {isSuccess && <CheckCircle2 className="w-4 h-4 text-emerald-400" />}
-                  {isWarning && <AlertTriangle className="w-4 h-4 text-[#D4AF37]" />}
-                  {isError && <AlertCircle className="w-4 h-4 text-red-400" />}
-                  {!isSuccess && !isWarning && !isError && <Info className="w-4 h-4 text-[#D4AF37]" />}
+                  {isWarning && <AlertTriangle className="w-4 h-4 text-amber-400" />}
+                  {isError && <AlertCircle className="w-4 h-4 text-rose-400" />}
+                  {!isSuccess && !isWarning && !isError && <Info className="w-4 h-4 text-[#00e5cc]" />}
                 </div>
                 <p className="leading-snug font-medium text-left">{toast.message}</p>
               </div>

@@ -214,18 +214,18 @@ export function AiDirectorModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-md animate-fadeIn">
-      <div className="relative w-full max-w-4xl max-h-[92vh] flex flex-col bg-zinc-950 border border-zinc-800 rounded-3xl shadow-2xl overflow-hidden">
+      <div className="relative w-full max-w-4xl max-h-[92vh] flex flex-col bg-[#18181b] border border-[#27272a] rounded-3xl shadow-2xl overflow-hidden">
         
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-zinc-800 bg-zinc-900/60 backdrop-blur-md">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-[#27272a] bg-[#141417]">
           <div className="flex items-center gap-3">
-            <div className="p-2.5 rounded-2xl bg-indigo-600/20 text-indigo-400 border border-indigo-500/30 shadow-inner">
+            <div className="p-2.5 rounded-2xl bg-[#00e5cc]/10 text-[#00e5cc] border border-[#00e5cc]/30 shadow-inner">
               <Sparkles className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="text-base sm:text-lg font-bold text-white tracking-wide flex items-center gap-2 font-heading">
+              <h2 className="text-base sm:text-lg font-bold text-white tracking-wide flex items-center gap-2 flex-wrap">
                 AUTOMATYCZNE SEKWENCJONOWANIE & MONTAŻ
-                <span className="text-[11px] font-semibold text-indigo-400 bg-indigo-500/10 px-2.5 py-0.5 rounded-full border border-indigo-500/30">
+                <span className="text-[11px] font-semibold text-[#00e5cc] bg-[#00e5cc]/10 px-2.5 py-0.5 rounded-md border border-[#00e5cc]/30">
                   Silnik Reżyserii Wideo
                 </span>
               </h2>
@@ -237,7 +237,7 @@ export function AiDirectorModal({
 
           <button
             onClick={onClose}
-            className="p-2 text-zinc-400 hover:text-white rounded-xl hover:bg-zinc-800 transition-colors cursor-pointer"
+            className="p-2 text-zinc-400 hover:text-white rounded-xl hover:bg-[#27272a] transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -249,8 +249,8 @@ export function AiDirectorModal({
           {/* STEP 1: ANALYZE & CONFIGURE */}
           {step === 'ANALYZE' && (
             <div className="space-y-6">
-              <div className="p-4 rounded-2xl bg-zinc-900/60 border border-zinc-800 text-xs text-zinc-200 space-y-2">
-                <div className="flex items-center gap-2 text-sm font-semibold text-indigo-400">
+              <div className="p-4 rounded-2xl bg-[#141417] border border-[#27272a] text-xs text-zinc-200 space-y-2">
+                <div className="flex items-center gap-2 text-sm font-semibold text-[#00e5cc]">
                   <Wand2 className="w-4 h-4" />
                   <span>Jak działa automatyczny reżyser sekwencji?</span>
                 </div>
@@ -266,41 +266,41 @@ export function AiDirectorModal({
 
               {/* Director Settings */}
               <div className="space-y-3">
-                <h3 className="text-xs font-bold text-indigo-400 uppercase tracking-wider flex items-center gap-2">
+                <h3 className="text-xs font-bold text-[#00e5cc] uppercase tracking-wider flex items-center gap-2">
                   <Sliders className="w-3.5 h-3.5" /> Preferencje Reżyserskie
                 </h3>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                  <label className="flex items-start gap-3 p-3.5 rounded-2xl bg-zinc-900/40 border border-zinc-800/80 cursor-pointer hover:border-indigo-500/50 transition-all">
+                  <label className="flex items-start gap-3 p-3.5 rounded-2xl bg-[#141417] border border-[#27272a] cursor-pointer hover:border-[#00e5cc]/40 transition-all">
                     <input
                       type="checkbox"
                       checked={filterOutProblems}
                       onChange={(e) => setFilterOutProblems(e.target.checked)}
-                      className="mt-0.5 accent-indigo-500 w-4 h-4 rounded"
+                      className="mt-0.5 accent-[#00e5cc] w-4 h-4 rounded"
                     />
                     <div>
                       <div className="font-semibold text-white">Odrzucaj bardzo poruszone i ciemne klipy</div>
-                      <div className="text-[11px] text-zinc-500">Eliminuje materiały o niskiej stabilności (&lt; 40%)</div>
+                      <div className="text-[11px] text-zinc-400">Eliminuje materiały o niskiej stabilności (&lt; 40%)</div>
                     </div>
                   </label>
 
-                  <label className="flex items-start gap-3 p-3.5 rounded-2xl bg-zinc-900/40 border border-zinc-800/80 cursor-pointer hover:border-indigo-500/50 transition-all">
+                  <label className="flex items-start gap-3 p-3.5 rounded-2xl bg-[#141417] border border-[#27272a] cursor-pointer hover:border-[#00e5cc]/40 transition-all">
                     <input
                       type="checkbox"
                       checked={applySmartCuts}
                       onChange={(e) => setApplySmartCuts(e.target.checked)}
-                      className="mt-0.5 accent-indigo-500 w-4 h-4 rounded"
+                      className="mt-0.5 accent-[#00e5cc] w-4 h-4 rounded"
                     />
                     <div>
                       <div className="font-semibold text-white">Inteligentne cięcie (Smart Cut)</div>
-                      <div className="text-[11px] text-zinc-500">Wycina najstabilniejsze 4-8s z długich ujęć</div>
+                      <div className="text-[11px] text-zinc-400">Wycina najstabilniejsze 4-8s z długich ujęć</div>
                     </div>
                   </label>
 
-                  <div className="p-3.5 rounded-2xl bg-zinc-900/40 border border-zinc-800/80 flex flex-col justify-between space-y-2">
+                  <div className="p-3.5 rounded-2xl bg-[#141417] border border-[#27272a] flex flex-col justify-between space-y-2">
                     <div className="flex items-center justify-between">
                       <span className="font-semibold text-white">Docelowy czas filmu:</span>
-                      <span className="font-bold text-indigo-400 font-mono">
+                      <span className="font-bold text-[#00e5cc] font-mono tabular-nums">
                         {targetDurationMinutes >= 180 ? 'Pełna Długość (Bez limitu)' : `${targetDurationMinutes} min`}
                       </span>
                     </div>
@@ -311,7 +311,7 @@ export function AiDirectorModal({
                       step="1"
                       value={targetDurationMinutes}
                       onChange={(e) => setTargetDurationMinutes(Number(e.target.value))}
-                      className="w-full accent-indigo-500 cursor-pointer"
+                      className="w-full accent-[#00e5cc] cursor-pointer"
                     />
                     <div className="flex items-center gap-1.5 flex-wrap pt-1">
                       {[5, 15, 30, 60, 120, 180].map((mins) => (
@@ -319,10 +319,10 @@ export function AiDirectorModal({
                           key={mins}
                           type="button"
                           onClick={() => setTargetDurationMinutes(mins)}
-                          className={`px-2 py-0.5 rounded-md text-[10px] font-mono transition-colors cursor-pointer ${
+                          className={`px-2 py-0.5 rounded-md text-[10px] font-mono transition-colors cursor-pointer tabular-nums ${
                             targetDurationMinutes === mins
-                              ? 'bg-indigo-600 text-white font-bold'
-                              : 'bg-zinc-800 hover:bg-zinc-700 text-zinc-400 hover:text-zinc-200'
+                              ? 'bg-[#00e5cc] text-[#09090b] font-bold'
+                              : 'bg-[#18181b] hover:bg-[#27272a] text-zinc-400 hover:text-zinc-200 border border-[#27272a]'
                           }`}
                         >
                           {mins === 180 ? 'Max (3h)' : `${mins}m`}
@@ -335,23 +335,23 @@ export function AiDirectorModal({
 
               {/* Action / Progress */}
               {isAnalyzing ? (
-                <div className="p-4 rounded-2xl bg-zinc-900/80 border border-zinc-800 space-y-3">
+                <div className="p-4 rounded-2xl bg-[#141417] border border-[#27272a] space-y-3">
                   <div className="flex items-center justify-between text-xs">
                     <span className="text-zinc-200 font-medium flex items-center gap-2">
-                      <Loader2 className="w-4 h-4 animate-spin text-indigo-400" />
+                      <Loader2 className="w-4 h-4 animate-spin text-[#00e5cc]" />
                       {statusMessage}
                     </span>
-                    <span className="font-bold text-indigo-400 font-mono">{analysisProgress}%</span>
+                    <span className="font-bold text-[#00e5cc] font-mono tabular-nums">{analysisProgress}%</span>
                   </div>
-                  <div className="w-full h-2 bg-zinc-800 rounded-full overflow-hidden">
+                  <div className="w-full h-2 bg-[#18181b] rounded-full overflow-hidden border border-[#27272a]">
                     <div 
-                      className="h-full bg-gradient-to-r from-indigo-500 to-cyan-400 transition-all duration-300"
+                      className="h-full bg-[#00e5cc] transition-all duration-300"
                       style={{ width: `${analysisProgress}%` }}
                     />
                   </div>
                   <button
                     onClick={handleCancelAnalysis}
-                    className="px-3.5 py-1.5 rounded-xl bg-red-950/60 border border-red-500/40 text-red-300 text-xs font-medium hover:bg-red-900/60 cursor-pointer"
+                    className="px-3.5 py-1.5 rounded-xl bg-rose-950/60 border border-rose-500/40 text-rose-300 text-xs font-medium hover:bg-rose-900/60 cursor-pointer"
                   >
                     Anuluj analizę
                   </button>
@@ -360,7 +360,7 @@ export function AiDirectorModal({
                 <div className="flex justify-center pt-4">
                   <button
                     onClick={handleStartAnalysis}
-                    className="flex items-center gap-2.5 px-7 py-3.5 rounded-2xl bg-gradient-to-r from-indigo-600 via-indigo-500 to-cyan-500 text-white font-bold text-sm shadow-xl hover:shadow-indigo-500/25 hover:brightness-110 active:scale-95 transition-all cursor-pointer"
+                    className="flex items-center gap-2.5 px-7 py-3.5 rounded-2xl bg-[#00e5cc] hover:bg-[#14f3db] text-[#09090b] font-bold text-sm shadow-xl shadow-[#00e5cc]/20 active:scale-95 transition-all cursor-pointer"
                   >
                     <Sparkles className="w-4 h-4" />
                     <span>Uruchom Silnik Reżyserii (Generuj Propozycję)</span>
@@ -373,15 +373,15 @@ export function AiDirectorModal({
           {/* STEP 2: PREVIEW & CURATE */}
           {step === 'PREVIEW' && (
             <div className="space-y-4">
-              <div className="flex items-center justify-between p-3 rounded-xl bg-[#1A1916] border border-[#2A2824]">
+              <div className="flex items-center justify-between p-3.5 rounded-xl bg-[#141417] border border-[#27272a] gap-3 flex-wrap">
                 <div className="text-xs space-y-0.5">
-                  <div className="font-bold text-white flex items-center gap-2">
+                  <div className="font-bold text-white flex items-center gap-2 tabular-nums">
                     <span>Zaproponowano: {proposedItems.filter(p => p.isIncluded).length} ujęć</span>
-                    <span className="text-[#D4AF37]">
+                    <span className="text-[#00e5cc]">
                       (Łączny czas: {Math.floor(totalProposedDuration / 60)}m {Math.round(totalProposedDuration % 60)}s)
                     </span>
                   </div>
-                  <p className="text-[#888]">
+                  <p className="text-zinc-400">
                     Przejrzyj ujęcia przed zatwierdzeniem. Możesz odznaczyć dowolny fragment.
                   </p>
                 </div>
@@ -389,13 +389,13 @@ export function AiDirectorModal({
                 <div className="flex items-center gap-2">
                   <button
                     onClick={() => setStep('ANALYZE')}
-                    className="px-3 py-1.5 rounded-lg border border-[#333] bg-[#181818] text-[#AAA] hover:text-white text-xs cursor-pointer"
+                    className="px-3 py-1.5 rounded-lg border border-[#27272a] bg-[#18181b] text-zinc-300 hover:text-white text-xs cursor-pointer whitespace-nowrap"
                   >
                     Wróć do ustawień
                   </button>
                   <button
                     onClick={handleApplyToTimeline}
-                    className="flex items-center gap-1.5 px-4 py-1.5 rounded-lg bg-[#D4AF37] text-black font-bold text-xs hover:bg-[#E5C158] cursor-pointer shadow"
+                    className="flex items-center gap-1.5 px-4 py-1.5 rounded-lg bg-[#00e5cc] hover:bg-[#14f3db] text-[#09090b] font-bold text-xs cursor-pointer shadow whitespace-nowrap"
                   >
                     <Check className="w-4 h-4" />
                     <span>Zastosuj do Osi Czasu</span>
@@ -410,8 +410,8 @@ export function AiDirectorModal({
                     key={item.id}
                     className={`flex items-center gap-3 p-3 rounded-xl border transition-all ${
                       item.isIncluded 
-                        ? 'bg-[#181715] border-[#2C2923]' 
-                        : 'bg-[#121211] border-[#1E1E1C] opacity-50'
+                        ? 'bg-[#141417] border-[#27272a]' 
+                        : 'bg-[#121214] border-[#27272a]/50 opacity-50'
                     }`}
                   >
                     {/* Checkbox */}
@@ -419,16 +419,16 @@ export function AiDirectorModal({
                       type="checkbox"
                       checked={item.isIncluded}
                       onChange={() => toggleItemInclusion(item.id)}
-                      className="accent-[#D4AF37] w-4 h-4 cursor-pointer shrink-0"
+                      className="accent-[#00e5cc] w-4 h-4 cursor-pointer shrink-0"
                     />
 
                     {/* Sequence number */}
-                    <span className="text-xs font-mono font-bold text-[#666] w-5 text-center shrink-0">
+                    <span className="text-xs font-mono font-bold text-zinc-500 w-5 text-center shrink-0 tabular-nums">
                       {index + 1}
                     </span>
 
                     {/* Thumbnail */}
-                    <div className="w-16 h-10 rounded bg-[#222] overflow-hidden shrink-0 border border-[#333] relative">
+                    <div className="w-16 h-10 rounded bg-[#18181b] overflow-hidden shrink-0 border border-[#27272a] relative">
                       {item.clip.thumbnailUrl ? (
                         <img 
                           src={item.clip.thumbnailUrl} 
@@ -436,7 +436,7 @@ export function AiDirectorModal({
                           className="w-full h-full object-cover" 
                         />
                       ) : (
-                        <div className="w-full h-full flex items-center justify-center text-[10px] text-[#555]">
+                        <div className="w-full h-full flex items-center justify-center text-[10px] text-zinc-600">
                           <Film className="w-4 h-4" />
                         </div>
                       )}
@@ -451,24 +451,24 @@ export function AiDirectorModal({
 
                         {/* Chapter Tag */}
                         {item.category && item.category !== 'unassigned' && (
-                          <span className="text-[10px] font-semibold text-[#D4AF37] bg-[#D4AF37]/10 px-1.5 py-0.2 rounded border border-[#D4AF37]/20">
+                          <span className="text-[10px] font-semibold text-[#00e5cc] bg-[#00e5cc]/10 px-1.5 py-0.5 rounded border border-[#00e5cc]/25">
                             {item.category}
                           </span>
                         )}
                         
                         {/* Rating Badge */}
-                        <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded ${
-                          item.qualityTag === 'BEST' ? 'bg-emerald-950 text-emerald-400 border border-emerald-500/30' :
-                          item.qualityTag === 'GOOD' ? 'bg-blue-950 text-blue-400 border border-blue-500/30' :
-                          item.qualityTag === 'PROBLEM' ? 'bg-red-950 text-red-400 border border-red-500/30' :
-                          'bg-[#222] text-[#AAA]'
+                        <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded tabular-nums ${
+                          item.qualityTag === 'BEST' ? 'bg-emerald-950/60 text-emerald-400 border border-emerald-500/30' :
+                          item.qualityTag === 'GOOD' ? 'bg-sky-950/60 text-sky-400 border border-sky-500/30' :
+                          item.qualityTag === 'PROBLEM' ? 'bg-rose-950/60 text-rose-400 border border-rose-500/30' :
+                          'bg-[#18181b] text-zinc-400 border border-[#27272a]'
                         }`}>
                           {item.qualityTag} {item.clip.analysis?.qualityScore ? `(${item.clip.analysis.qualityScore})` : ''}
                         </span>
 
                         {/* Best in group badge */}
                         {item.bestInGroup && (
-                          <span className="flex items-center gap-1 text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">
+                          <span className="flex items-center gap-1 text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30">
                             <Star className="w-3 h-3 fill-current" />
                             Główne ujęcie z serii
                           </span>
@@ -476,23 +476,23 @@ export function AiDirectorModal({
 
                         {/* Duplicate badge */}
                         {item.duplicateStatus && item.duplicateStatus !== 'NONE' && (
-                          <span className="flex items-center gap-1 text-[10px] font-semibold px-1.5 py-0.5 rounded bg-purple-950/60 text-purple-300 border border-purple-500/30">
+                          <span className="flex items-center gap-1 text-[10px] font-semibold px-1.5 py-0.5 rounded bg-zinc-800 text-zinc-300 border border-zinc-700">
                             <Copy className="w-3 h-3" />
                             {item.duplicateStatus}
                           </span>
                         )}
                       </div>
 
-                      <div className="flex flex-wrap items-center gap-2 text-[11px] text-[#888] mt-0.5">
-                        <span className="font-mono text-[#AAA]">
+                      <div className="flex flex-wrap items-center gap-2 text-[11px] text-zinc-400 mt-0.5">
+                        <span className="font-mono text-zinc-300 tabular-nums">
                           {item.sourceStart.toFixed(1)}s - {item.sourceEnd.toFixed(1)}s ({item.duration.toFixed(1)}s)
                         </span>
                         <span>•</span>
-                        <span className="text-[#AAA69D] truncate">{item.reason}</span>
+                        <span className="text-zinc-400 truncate">{item.reason}</span>
                         {item.rhythmNotice && (
                           <>
                             <span>•</span>
-                            <span className="text-cyan-400/90 italic">{item.rhythmNotice}</span>
+                            <span className="text-[#00e5cc]/90 italic">{item.rhythmNotice}</span>
                           </>
                         )}
                       </div>
@@ -511,7 +511,7 @@ export function AiDirectorModal({
                           });
                         }
                       }}
-                      className="p-1.5 rounded-lg bg-[#222] hover:bg-[#333] text-[#AAA] hover:text-white cursor-pointer shrink-0"
+                      className="p-1.5 rounded-lg bg-[#18181b] hover:bg-[#27272a] border border-[#27272a] text-zinc-400 hover:text-white cursor-pointer shrink-0"
                       title="Podgląd fragmentu"
                     >
                       <Eye className="w-4 h-4" />
@@ -527,12 +527,12 @@ export function AiDirectorModal({
         {/* Video preview popup inside director */}
         {previewClip && (
           <div className="absolute inset-0 z-30 bg-black/90 flex flex-col items-center justify-center p-6">
-            <div className="relative w-full max-w-lg bg-[#141412] border border-[#2A2824] rounded-xl overflow-hidden shadow-2xl">
-              <div className="flex items-center justify-between p-3 border-b border-[#2A2824] bg-[#1A1916]">
+            <div className="relative w-full max-w-lg bg-[#18181b] border border-[#27272a] rounded-xl overflow-hidden shadow-2xl">
+              <div className="flex items-center justify-between p-3 border-b border-[#27272a] bg-[#141417]">
                 <span className="text-xs font-bold text-white truncate">{previewClip.clip.name}</span>
                 <button
                   onClick={() => setPreviewClip(null)}
-                  className="p-1 rounded text-[#888] hover:text-white"
+                  className="p-1 rounded text-zinc-400 hover:text-white cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -546,7 +546,7 @@ export function AiDirectorModal({
                   (e.target as HTMLVideoElement).currentTime = previewClip.start;
                 }}
               />
-              <div className="p-3 text-[11px] text-[#888] text-center bg-[#1A1916]">
+              <div className="p-3 text-[11px] text-zinc-400 text-center bg-[#141417] tabular-nums">
                 Podgląd sugerowanego fragmentu: {previewClip.start.toFixed(1)}s - {previewClip.end.toFixed(1)}s
               </div>
             </div>

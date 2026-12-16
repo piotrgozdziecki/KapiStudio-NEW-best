@@ -1117,6 +1117,9 @@ export function StudioApp() {
         onOpenVoiceRecorder={() => setIsVoiceRecorderOpen(true)}
         onOpenTemplateGallery={() => setIsTemplateGalleryOpen(true)}
         onOpenCommandPalette={() => setIsCommandPaletteOpen(true)}
+        onOpenAutoCaptions={() => setIsAutoCaptionsModalOpen(true)}
+        onOpenBeatSync={() => setIsBeatSyncModalOpen(true)}
+        onOpenSmartCut={() => setIsSmartCutModalOpen(true)}
         isDbConnected={isDbConnected}
       >
         <div className="flex-1 w-full min-h-0 overflow-y-auto overflow-x-hidden relative custom-scrollbar flex flex-col gap-3 p-2 sm:p-4 md:p-6 max-w-full pb-24 md:pb-6">
@@ -1129,13 +1132,13 @@ export function StudioApp() {
                   <AlertTriangle className="w-4 h-4 animate-pulse" />
                 </div>
                 <div>
-                  <span className="font-bold text-amber-300 block text-xs sm:text-sm">⚠️ Wykryto Brak Akceleracji GPU (WebCodecs / MediaRecorder)</span>
+                  <span className="font-bold text-amber-300 block text-xs sm:text-sm">Wykryto Brak Akceleracji GPU (WebCodecs / MediaRecorder)</span>
                   <p className="text-amber-100/90 text-xs mt-0.5 leading-relaxed">{gpuWarningHint}</p>
                 </div>
               </div>
               <button 
                 onClick={() => setActiveTab('export')}
-                className="shrink-0 px-3 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 text-xs font-semibold transition-colors cursor-pointer"
+                className="shrink-0 px-3 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap"
               >
                 Konfiguruj Eksport
               </button>
@@ -1204,7 +1207,7 @@ export function StudioApp() {
 
           {/* TAB 3: MONTAŻ (Pro Montage & Sequence Editor) */}
           {activeTab === 'montage' && (
-            <div className="h-full rounded-2xl overflow-hidden shadow-2xl border border-[#2A2824]">
+            <div className="h-full rounded-2xl overflow-hidden shadow-2xl border border-[#27272a]">
               <MontageView 
                 project={project}
                 onUpdateTimelineItem={updateTimelineItem}
@@ -1229,18 +1232,19 @@ export function StudioApp() {
 
           {/* TAB 4: EKSPORT (Final ISO MP4 Export) */}
           {activeTab === 'export' && (
-            <div className="h-full rounded-2xl overflow-hidden shadow-2xl border border-[#2A2824]">
+            <div className="h-full rounded-2xl overflow-hidden shadow-2xl border border-[#27272a]">
               <ExportView 
                 project={project} 
                 onUpdateProject={pushState}
                 onNavigateTab={setActiveTab}
+                onResetProject={handleResetProject}
               />
             </div>
           )}
 
           {/* TAB 5: USTAWIENIA & DIAGNOSTYKA */}
           {activeTab === 'settings' && (
-            <div className="h-full rounded-2xl overflow-hidden shadow-2xl border border-[#2A2824]">
+            <div className="h-full rounded-2xl overflow-hidden shadow-2xl border border-[#27272a]">
               <SettingsDiagnosticsView 
                 project={project}
                 onUpdateProject={pushState}

@@ -113,12 +113,12 @@ export function CommandPalette({ isOpen, onClose, commands }: CommandPaletteProp
   return (
     <div className="fixed inset-0 z-50 flex items-start justify-center pt-[12vh] px-4 bg-black/75 backdrop-blur-md animate-fadeIn">
       <div 
-        className="w-full max-w-2xl bg-[#0e0e12] border border-zinc-800/80 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[70vh] border-glow"
+        className="w-full max-w-2xl bg-[#18181b] border border-[#27272a] rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[70vh]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Search input bar */}
-        <div className="flex items-center gap-3 px-4 py-3.5 border-b border-white/[0.08] bg-zinc-900/60">
-          <Search className="w-5 h-5 text-zinc-400 shrink-0" />
+        <div className="flex items-center gap-3 px-4 py-3.5 border-b border-[#27272a] bg-[#141417]">
+          <Search className="w-5 h-5 text-[#00e5cc] shrink-0" />
           <input
             ref={inputRef}
             type="text"
@@ -127,17 +127,17 @@ export function CommandPalette({ isOpen, onClose, commands }: CommandPaletteProp
             placeholder="Wpisz polecenie lub wyszukaj akcję... (np. cięcie, napisy, eksport, lut, proxy)"
             className="w-full bg-transparent text-sm text-white placeholder-zinc-500 focus:outline-none font-sans"
           />
-          <kbd className="hidden sm:inline-block px-2 py-0.5 text-[10px] font-mono bg-zinc-800/80 border border-zinc-700/60 rounded text-zinc-400">
+          <kbd className="hidden sm:inline-block px-2 py-0.5 text-[10px] font-mono bg-[#18181b] border border-[#27272a] rounded text-zinc-400">
             ESC
           </kbd>
         </div>
 
         {/* Command list */}
-        <div ref={listRef} className="flex-1 overflow-y-auto p-2 space-y-4">
+        <div ref={listRef} className="flex-1 overflow-y-auto p-2 space-y-4 custom-scrollbar">
           {filteredCommands.length === 0 ? (
-            <div className="py-12 text-center text-zinc-500 space-y-1">
+            <div className="py-12 text-center text-zinc-400 space-y-1">
               <p className="text-xs">Nie znaleziono poleceń dla "{query}"</p>
-              <p className="text-[11px] text-zinc-600">Spróbuj wyszukać inną frazę lub skrót</p>
+              <p className="text-[11px] text-zinc-500">Spróbuj wyszukać inną frazę lub skrót</p>
             </div>
           ) : (
             groupedCategories.map((category) => {
@@ -164,13 +164,13 @@ export function CommandPalette({ isOpen, onClose, commands }: CommandPaletteProp
                           onMouseEnter={() => setSelectedIndex(itemIndex)}
                           className={`flex items-center justify-between px-3 py-2.5 rounded-xl cursor-pointer transition-all ${
                             isSelected
-                              ? 'bg-indigo-600/20 text-white border border-indigo-500/40 shadow-sm'
-                              : 'text-zinc-300 hover:bg-zinc-900/60 hover:text-white border border-transparent'
+                              ? 'bg-[#00e5cc]/15 text-white border border-[#00e5cc]/40 shadow-sm'
+                              : 'text-zinc-300 hover:bg-[#141417] hover:text-white border border-transparent'
                           }`}
                         >
                           <div className="flex items-center gap-3 min-w-0">
                             <div className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 ${
-                              isSelected ? 'bg-indigo-600 text-white' : 'bg-zinc-850 text-zinc-400'
+                              isSelected ? 'bg-[#00e5cc] text-[#09090b]' : 'bg-[#141417] border border-[#27272a] text-zinc-400'
                             }`}>
                               <Icon className="w-4 h-4" />
                             </div>
@@ -189,8 +189,8 @@ export function CommandPalette({ isOpen, onClose, commands }: CommandPaletteProp
                           {cmd.shortcut && (
                             <kbd className={`px-2 py-0.5 text-[10.5px] font-mono rounded border shrink-0 ${
                               isSelected
-                                ? 'bg-indigo-900/60 border-indigo-400/50 text-indigo-200'
-                                : 'bg-zinc-900 border-zinc-800 text-zinc-400'
+                                ? 'bg-[#00e5cc]/15 border-[#00e5cc]/40 text-[#00e5cc]'
+                                : 'bg-[#141417] border-[#27272a] text-zinc-400'
                             }`}>
                               {cmd.shortcut}
                             </kbd>
@@ -206,14 +206,14 @@ export function CommandPalette({ isOpen, onClose, commands }: CommandPaletteProp
         </div>
 
         {/* Footer shortcuts helper */}
-        <div className="px-4 py-2 bg-zinc-950/80 border-t border-white/[0.06] flex items-center justify-between text-[11px] text-zinc-400 font-mono">
+        <div className="px-4 py-2 bg-[#141417] border-t border-[#27272a] flex items-center justify-between text-[11px] text-zinc-400 font-mono">
           <div className="flex items-center gap-3">
             <span><strong className="text-zinc-300">↑↓</strong> Nawiguj</span>
             <span><strong className="text-zinc-300">↵</strong> Wybierz</span>
           </div>
           <div className="flex items-center gap-1.5">
-            <span className="w-1.5 h-1.5 rounded-full bg-indigo-400" />
-            <span>Kapi-Studio Raycast Engine</span>
+            <span className="w-1.5 h-1.5 rounded-full bg-[#00e5cc]" />
+            <span>Kapi-Studio Command Bar</span>
           </div>
         </div>
       </div>

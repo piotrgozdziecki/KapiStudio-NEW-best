@@ -701,10 +701,11 @@ export function ExportView({ project, onUpdateProject, onNavigateTab, onResetPro
           videoCodec: activeVideoCodec,
           container,
           colorGrade: (project.settings?.colorGrade as any) || 'none',
-          letterbox: project.settings?.letterbox === 'cinemascope' ? 'cinemascope' : 'none'
+          letterbox: project.settings?.letterbox || 'none'
         },
         {
-          audioTracks: project.audioTracks || []
+          audioTracks: project.audioTracks || [],
+          textLayers: project.textLayers || []
         }
       );
 
@@ -1097,30 +1098,30 @@ export function ExportView({ project, onUpdateProject, onNavigateTab, onResetPro
   return (
     <div className="max-w-5xl mx-auto w-full px-4 sm:px-6 py-6 sm:py-8 flex flex-col gap-6 sm:gap-8">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[var(--border-subtle)] pb-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#27272a] pb-4">
         <div>
-          <div className="flex items-center gap-2 text-[var(--gold-primary)] text-xs font-semibold tracking-wider uppercase mb-1">
+          <div className="flex items-center gap-2 text-[#00e5cc] text-xs font-semibold tracking-wider uppercase mb-1">
             <Download className="w-3.5 h-3.5" />
             <span>Ekran Eksportu</span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
             Finalizacja i Eksport Filmu
           </h1>
-          <p className="text-xs sm:text-sm text-[#888892] mt-0.5">
+          <p className="text-xs sm:text-sm text-zinc-400 mt-0.5 tabular-nums">
             Połączenie {totalClipsCount} {totalClipsCount === 1 ? 'filmu' : 'filmów'} w jeden plik ({formatDuration(totalDurationSec)})
           </p>
         </div>
 
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-2.5 flex-wrap">
           <button
             onClick={() => {
               setShowDiagnostics(!showDiagnostics);
               if (!capabilities) handleLoadCapabilities();
             }}
-            className="flex items-center gap-1.5 px-3 py-2 bg-[var(--bg-subtle)] hover:bg-white/[0.08] text-[var(--gold-primary)] border border-[var(--border-luxury)] text-xs font-semibold rounded-xl transition-all cursor-pointer shadow-sm min-h-[40px]"
-            title="Pokaż panel diagnostyki silnika dla developerów"
+            className="flex items-center gap-1.5 px-3 py-2 bg-[#18181b] hover:bg-[#1f1f23] text-zinc-200 border border-[#27272a] hover:border-[#00e5cc]/50 text-xs font-semibold rounded-xl transition-all cursor-pointer min-h-[40px] whitespace-nowrap"
+            title="Pokaż panel diagnostyki silnika"
           >
-            <Activity className="w-3.5 h-3.5" />
+            <Activity className="w-3.5 h-3.5 text-[#00e5cc]" />
             <span>Diagnostyka Silnika</span>
             {showDiagnostics ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />}
           </button>
@@ -1129,18 +1130,18 @@ export function ExportView({ project, onUpdateProject, onNavigateTab, onResetPro
             <div className="flex items-center gap-2">
               <button
                 onClick={handleEnqueueExport}
-                className="flex items-center gap-2 px-4 py-3 bg-[var(--bg-card)] hover:bg-white/[0.05] text-[var(--gold-primary)] border border-[var(--border-luxury)] font-bold text-xs rounded-xl transition-all cursor-pointer min-h-[44px]"
+                className="flex items-center gap-2 px-4 py-2.5 bg-[#18181b] hover:bg-[#1f1f23] text-[#00e5cc] border border-[#00e5cc]/40 font-bold text-xs rounded-xl transition-all cursor-pointer min-h-[44px] whitespace-nowrap"
                 title="Dodaj do kolejki bez natychmiastowego zablokowania ekranu"
               >
-                <Layers className="w-4 h-4 text-[var(--gold-primary)]" />
+                <Layers className="w-4 h-4 text-[#00e5cc]" />
                 <span>DODAJ DO KOLEJKI</span>
               </button>
 
               <button
                 onClick={handleStartExport}
-                className="flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-[var(--gold-primary)] to-[var(--gold-bright)] hover:brightness-110 text-black font-extrabold text-sm rounded-xl transition-all shadow-lg hover:scale-[1.02] cursor-pointer uppercase tracking-wider min-h-[44px]"
+                className="flex items-center gap-2 px-5 py-2.5 bg-[#00e5cc] hover:bg-[#14f3db] text-[#09090b] font-extrabold text-sm rounded-xl transition-all shadow-lg shadow-[#00e5cc]/20 hover:scale-[1.01] cursor-pointer uppercase tracking-wider min-h-[44px] whitespace-nowrap"
               >
-                <Play className="w-4 h-4 fill-black" />
+                <Play className="w-4 h-4 fill-[#09090b]" />
                 <span>ROZPOCZNIJ EKSPORT</span>
               </button>
             </div>
@@ -1150,23 +1151,23 @@ export function ExportView({ project, onUpdateProject, onNavigateTab, onResetPro
 
       {/* GPU Hardware Acceleration Support Banner & Browser Hint */}
       {capabilities && !isGpuAccelerated && (
-        <div className="p-4 sm:p-5 rounded-2xl bg-amber-950/40 border-2 border-amber-500/60 shadow-[0_0_25px_rgba(245,158,11,0.2)] flex flex-col sm:flex-row items-start gap-4 text-xs font-sans animate-fadeIn">
-          <div className="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center shrink-0 text-amber-400">
-            <AlertTriangle className="w-5 h-5 animate-pulse" />
+        <div className="p-4 sm:p-5 rounded-2xl bg-amber-950/30 border border-amber-500/40 flex flex-col sm:flex-row items-start gap-4 text-xs font-sans animate-fadeIn">
+          <div className="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center shrink-0 text-amber-400">
+            <AlertTriangle className="w-5 h-5" />
           </div>
           <div className="space-y-2 flex-1">
-            <div className="flex items-center gap-2 font-cinematic font-bold text-amber-300 text-sm">
-              <span>⚠️ Brak Akceleracji Sprzętowej GPU w Przeglądarce (WebCodecs / MediaRecorder)</span>
+            <div className="flex items-center gap-2 font-bold text-amber-300 text-sm">
+              <span>Brak Akceleracji Sprzętowej GPU w Przeglądarce (WebCodecs / MediaRecorder)</span>
             </div>
             <p className="text-amber-100/90 leading-relaxed">
-              Silnik wykrył brak aktywnego kodera sprzętowego GPU w bieżącej sesji przeglądarki. Eksport zostanie przeprowadzony w wolniejszym trybie programowym (CPU FFmpeg).
+              Silnik wykrył brak aktywnego kodera sprzętowego GPU w bieżącej sesji przeglądarki. Eksport zostanie przeprowadzony w wolniejszym trybie programowym (CPU).
             </p>
-            <div className="p-3.5 rounded-xl bg-black/50 border border-amber-500/30 text-[11px] font-mono text-amber-200/90 space-y-1.5">
-              <span className="font-bold text-amber-300 block">💡 Jak odblokować 10-krotnie szybszy render GPU (NVENC / Apple M1-M4 / Intel QuickSync):</span>
+            <div className="p-3.5 rounded-xl bg-[#141417] border border-amber-500/30 text-[11px] font-mono text-amber-200/90 space-y-1.5">
+              <span className="font-bold text-amber-300 block">Jak odblokować szybszy render GPU (NVENC / Apple M1-M4 / Intel QuickSync):</span>
               <ol className="list-decimal list-inside space-y-1 opacity-95">
                 <li>Używaj nowej wersji przeglądarki <strong>Google Chrome, Microsoft Edge lub Safari</strong>.</li>
                 <li>Otwórz Ustawienia przeglądarki (<code className="bg-amber-950/80 px-1.5 py-0.5 rounded text-amber-200">chrome://settings/system</code>).</li>
-                <li>Zaznacz opcję <strong>"Używaj akceleracji sprzętowej, gdy jest dostępna"</strong> (Hardware Acceleration) i zrestartuj przeglądarkę.</li>
+                <li>Zaznacz opcję <strong>&quot;Używaj akceleracji sprzętowej, gdy jest dostępna&quot;</strong> i zrestartuj przeglądarkę.</li>
               </ol>
             </div>
           </div>
@@ -1175,11 +1176,11 @@ export function ExportView({ project, onUpdateProject, onNavigateTab, onResetPro
 
       {/* Developer Diagnostics Panel */}
       {showDiagnostics && (
-        <div className="bg-[var(--bg-atelier)] border-2 border-[var(--border-luxury)] rounded-2xl p-5 shadow-2xl space-y-4 animate-fadeIn">
-          <div className="flex items-center justify-between border-b border-[var(--border-subtle)] pb-3">
+        <div className="bg-[#18181b] border border-[#27272a] rounded-2xl p-5 shadow-2xl space-y-4 animate-fadeIn">
+          <div className="flex items-center justify-between border-b border-[#27272a] pb-3">
             <div className="flex items-center gap-2">
-              <Cpu className="w-4 h-4 text-[var(--gold-bright)]" />
-              <h3 className="text-xs font-bold text-[var(--gold-bright)] uppercase tracking-wider font-mono">
+              <Cpu className="w-4 h-4 text-[#00e5cc]" />
+              <h3 className="text-xs font-bold text-[#00e5cc] uppercase tracking-wider font-mono">
                 Panel Diagnostyczny Silnika Wideo
               </h3>
             </div>
@@ -1187,7 +1188,7 @@ export function ExportView({ project, onUpdateProject, onNavigateTab, onResetPro
               <button
                 onClick={handleRunEngineTest}
                 disabled={isTestingEngine}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--bg-subtle)] border border-[var(--gold-primary)] text-xs font-bold text-[var(--gold-bright)] hover:bg-white/[0.05] cursor-pointer disabled:opacity-50 min-h-[36px]"
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#141417] border border-[#00e5cc]/50 text-xs font-bold text-[#00e5cc] hover:bg-[#1f1f23] cursor-pointer disabled:opacity-50 min-h-[36px] whitespace-nowrap"
               >
                 <RefreshCw className={`w-3 h-3 ${isTestingEngine ? 'animate-spin' : ''}`} />
                 <span>Test Eksportu MP4 (1s)</span>
@@ -1196,7 +1197,7 @@ export function ExportView({ project, onUpdateProject, onNavigateTab, onResetPro
           </div>
 
           {testResult && (
-            <div className={`p-3 rounded-xl border text-xs font-mono flex items-start gap-2 ${
+            <div className={`p-3 rounded-xl border text-xs font-mono flex items-start gap-2 tabular-nums ${
               testResult.success 
                 ? 'bg-emerald-950/30 border-emerald-800/50 text-emerald-300' 
                 : 'bg-rose-950/30 border-rose-800/50 text-rose-300'
@@ -1211,38 +1212,38 @@ export function ExportView({ project, onUpdateProject, onNavigateTab, onResetPro
 
           {/* Capabilities Grid */}
           <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-2 text-[11px] font-mono">
-            <div className="p-2.5 rounded-xl bg-[#0E0C08] border border-[#261E10]">
-              <span className="text-[#8C7E64] block">WebCodecs:</span>
+            <div className="p-2.5 rounded-xl bg-[#141417] border border-[#27272a]">
+              <span className="text-zinc-400 block">WebCodecs:</span>
               <span className={`font-bold ${capabilities?.webCodecsSupported ? 'text-emerald-400' : 'text-rose-400'}`}>
                 {capabilities?.webCodecsSupported ? 'Dostępny ✓' : 'Brak ✗'}
               </span>
             </div>
-            <div className="p-2.5 rounded-xl bg-[#0E0C08] border border-[#261E10]">
-              <span className="text-[#8C7E64] block">AV1 Master:</span>
-              <span className={`font-bold ${capabilities?.av1Supported ? 'text-emerald-400' : 'text-[#8C7E64]'}`}>
+            <div className="p-2.5 rounded-xl bg-[#141417] border border-[#27272a]">
+              <span className="text-zinc-400 block">AV1 Master:</span>
+              <span className={`font-bold ${capabilities?.av1Supported ? 'text-emerald-400' : 'text-zinc-400'}`}>
                 {capabilities?.av1Supported ? 'Akceleracja GPU ✓' : 'Software / Niedostępny'}
               </span>
             </div>
-            <div className="p-2.5 rounded-xl bg-[#0E0C08] border border-[#261E10]">
-              <span className="text-[#8C7E64] block">HEVC / H.265:</span>
-              <span className={`font-bold ${capabilities?.hevcSupported ? 'text-emerald-400' : 'text-[#8C7E64]'}`}>
+            <div className="p-2.5 rounded-xl bg-[#141417] border border-[#27272a]">
+              <span className="text-zinc-400 block">HEVC / H.265:</span>
+              <span className={`font-bold ${capabilities?.hevcSupported ? 'text-emerald-400' : 'text-zinc-400'}`}>
                 {capabilities?.hevcSupported ? 'Sprzętowy NVENC/Apple ✓' : 'Niedostępny'}
               </span>
             </div>
-            <div className="p-2.5 rounded-xl bg-[#0E0C08] border border-[#261E10]">
-              <span className="text-[#8C7E64] block">VP9 WebM:</span>
-              <span className={`font-bold ${capabilities?.vp9Supported ? 'text-emerald-400' : 'text-[#8C7E64]'}`}>
+            <div className="p-2.5 rounded-xl bg-[#141417] border border-[#27272a]">
+              <span className="text-zinc-400 block">VP9 WebM:</span>
+              <span className={`font-bold ${capabilities?.vp9Supported ? 'text-emerald-400' : 'text-zinc-400'}`}>
                 {capabilities?.vp9Supported ? 'Obsługiwany ✓' : 'Brak'}
               </span>
             </div>
-            <div className="p-2.5 rounded-xl bg-[#0E0C08] border border-[#261E10]">
-              <span className="text-[#8C7E64] block">H.264 / AVC:</span>
+            <div className="p-2.5 rounded-xl bg-[#141417] border border-[#27272a]">
+              <span className="text-zinc-400 block">H.264 / AVC:</span>
               <span className={`font-bold ${capabilities?.h264Supported ? 'text-emerald-400' : 'text-rose-400'}`}>
                 {capabilities?.h264Supported ? 'Obsługiwany ✓' : 'Brak ✗'}
               </span>
             </div>
-            <div className="p-2.5 rounded-xl bg-[#0E0C08] border border-[#261E10]">
-              <span className="text-[#8C7E64] block">Audio Codecs:</span>
+            <div className="p-2.5 rounded-xl bg-[#141417] border border-[#27272a]">
+              <span className="text-zinc-400 block">Audio Codecs:</span>
               <span className={`font-bold ${capabilities?.aacSupported || capabilities?.opusSupported ? 'text-emerald-400' : 'text-amber-400'}`}>
                 {capabilities?.aacSupported ? 'AAC ✓' : ''} {capabilities?.opusSupported ? '· Opus ✓' : ''}
               </span>
@@ -1252,14 +1253,14 @@ export function ExportView({ project, onUpdateProject, onNavigateTab, onResetPro
           {/* Live Diagnostic Logs stream */}
           {logs.length > 0 && (
             <div className="space-y-1">
-              <span className="text-[10px] text-[#8C7E64] uppercase font-bold tracking-wider font-mono">
+              <span className="text-[10px] text-zinc-400 uppercase font-bold tracking-wider font-mono">
                 Ostatnie Zdarzenia Silnika:
               </span>
-              <div className="max-h-32 overflow-y-auto bg-black/60 rounded-lg p-2.5 border border-[#241C0E] text-[10px] font-mono text-[#DDD2BC] space-y-1 custom-scrollbar">
+              <div className="max-h-32 overflow-y-auto bg-[#121214] rounded-lg p-2.5 border border-[#27272a] text-[10px] font-mono text-zinc-300 space-y-1 custom-scrollbar tabular-nums">
                 {logs.slice(-15).map((log, lIdx) => (
                   <div key={lIdx} className="flex items-center gap-2">
-                    <span className="text-[var(--ink-muted)]">[{new Date(log.timestamp).toLocaleTimeString()}]</span>
-                    <span className="text-[var(--gold-primary)] font-bold">[{log.category}]</span>
+                    <span className="text-zinc-500">[{new Date(log.timestamp).toLocaleTimeString()}]</span>
+                    <span className="text-[#00e5cc] font-bold">[{log.category}]</span>
                     <span>{log.message}</span>
                   </div>
                 ))}
@@ -1288,46 +1289,45 @@ export function ExportView({ project, onUpdateProject, onNavigateTab, onResetPro
 
       {/* Preset & Settings Selector (When idle) */}
       {!isExporting && !output && (
-        <div className="atelier-card rounded-3xl p-6 sm:p-8 border border-[var(--border-luxury)] shadow-[0_20px_60px_-15px_rgba(0,0,0,0.85)] space-y-7 relative overflow-hidden">
-          {/* Subtle Ambient Golden Glow */}
-          <div className="absolute top-0 right-0 w-80 h-80 bg-gradient-to-br from-[var(--gold-primary)]/10 to-transparent blur-3xl pointer-events-none" />
+        <div className="bg-[#18181b] rounded-2xl p-6 sm:p-7 border border-[#27272a] shadow-2xl space-y-6 relative overflow-hidden">
+          <div className="absolute top-0 right-0 w-72 h-72 bg-[#00e5cc]/[0.04] blur-3xl pointer-events-none" />
 
           {/* Engine Capability Badge Banner */}
-          <div className="flex flex-wrap items-center justify-between gap-3 p-4 bg-gradient-to-r from-[var(--bg-atelier)] via-[var(--bg-card)] to-[var(--bg-atelier)] border border-[var(--border-luxury)] rounded-2xl text-xs shadow-inner relative z-10">
+          <div className="flex flex-wrap items-center justify-between gap-3 p-3.5 bg-[#141417] border border-[#27272a] rounded-xl text-xs relative z-10">
             <div className="flex items-center gap-2.5">
-              <span className="flex h-2.5 w-2.5 relative">
+              <span className="flex h-2 w-2 relative">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
               </span>
-              <span className="text-[var(--gold-bright)] font-bold tracking-wide uppercase font-cinematic text-xs">
+              <span className="text-[#00e5cc] font-bold tracking-wide uppercase text-xs">
                 Silnik Renderujący Master Studio • WebCodecs GPU Multi-Codec
               </span>
             </div>
-            <div className="flex items-center gap-3 text-[11px] text-[var(--ink-secondary)] font-mono">
+            <div className="flex items-center gap-3 text-[11px] text-zinc-400 font-mono">
               <span className="flex items-center gap-1 text-emerald-400 font-bold">
                 <CheckCircle2 className="w-3.5 h-3.5" /> Akceleracja GPU Zero-Copy
               </span>
-              <span className="hidden sm:inline text-stone-600">·</span>
-              <span className="flex items-center gap-1 text-[var(--gold-bright)]">
+              <span className="hidden sm:inline text-zinc-600">·</span>
+              <span className="flex items-center gap-1 text-[#00e5cc]">
                 <Sparkles className="w-3.5 h-3.5" /> Rec.709 VBR Quality
               </span>
-              <span className="hidden sm:inline text-stone-600">·</span>
-              <span className="text-cyan-400">Audio Ducking -18dB</span>
+              <span className="hidden sm:inline text-zinc-600">·</span>
+              <span className="text-zinc-300">Audio Ducking -18dB</span>
             </div>
           </div>
 
           {/* Dynamic Real-Time Video Duration & Export Size Estimator Card */}
-          <div className="p-5 rounded-2xl bg-gradient-to-r from-[#1A150C] via-[#120F08] to-[#1A150C] border border-[#D4AF37]/40 shadow-xl relative z-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="p-4 sm:p-5 rounded-xl bg-[#141417] border border-[#27272a] relative z-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 tabular-nums">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-[#D4AF37]/10 border border-[#D4AF37]/30 flex items-center justify-center shrink-0 text-[#FDE047]">
+              <div className="w-10 h-10 rounded-xl bg-[#00e5cc]/10 border border-[#00e5cc]/30 flex items-center justify-center shrink-0 text-[#00e5cc]">
                 <Clock className="w-5 h-5" />
               </div>
               <div>
-                <span className="text-[10.5px] font-mono text-[#AAA69D] uppercase tracking-wider block">Czas filmu</span>
+                <span className="text-[10.5px] font-mono text-zinc-400 uppercase tracking-wider block">Czas filmu</span>
                 <span className="text-base font-bold text-white font-mono">
-                  {formatDuration(totalDurationSec)} <span className="text-xs text-[#D4AF37] font-normal">({totalDurationSec.toFixed(1)}s)</span>
+                  {formatDuration(totalDurationSec)} <span className="text-xs text-[#00e5cc] font-normal">({totalDurationSec.toFixed(1)}s)</span>
                 </span>
-                <span className="text-[10px] text-[#8C7E68] block">{totalClipsCount} ujęć na osi czasu</span>
+                <span className="text-[10px] text-zinc-500 block">{totalClipsCount} ujęć na osi czasu</span>
               </div>
             </div>
 
@@ -1336,37 +1336,37 @@ export function ExportView({ project, onUpdateProject, onNavigateTab, onResetPro
                 <HardDrive className="w-5 h-5" />
               </div>
               <div>
-                <span className="text-[10.5px] font-mono text-[#AAA69D] uppercase tracking-wider block">Szacowany eksport MP4</span>
+                <span className="text-[10.5px] font-mono text-zinc-400 uppercase tracking-wider block">Szacowany eksport MP4</span>
                 <span className="text-base font-bold text-emerald-300 font-mono">
                   {formatSize(estimatedExportBytes)}
                 </span>
-                <span className="text-[10px] text-emerald-500/80 block">Bitrate: ~{totalBitrateMbps.toFixed(1)} Mbps</span>
+                <span className="text-[10px] text-emerald-400/80 block">Bitrate: ~{totalBitrateMbps.toFixed(1)} Mbps</span>
               </div>
             </div>
 
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/30 flex items-center justify-center shrink-0 text-blue-400">
+              <div className="w-10 h-10 rounded-xl bg-sky-500/10 border border-sky-500/30 flex items-center justify-center shrink-0 text-sky-400">
                 <Film className="w-5 h-5" />
               </div>
               <div>
-                <span className="text-[10.5px] font-mono text-[#AAA69D] uppercase tracking-wider block">Materiał źródłowy</span>
-                <span className="text-base font-bold text-blue-200 font-mono">
+                <span className="text-[10.5px] font-mono text-zinc-400 uppercase tracking-wider block">Materiał źródłowy</span>
+                <span className="text-base font-bold text-sky-200 font-mono">
                   {formatSize(totalSourceBytes)}
                 </span>
-                <span className="text-[10px] text-blue-400/80 block">{project.mediaLibrary.length} plików w bibliotece</span>
+                <span className="text-[10px] text-sky-400/80 block">{project.mediaLibrary.length} plików w bibliotece</span>
               </div>
             </div>
 
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center shrink-0 text-amber-400">
+              <div className="w-10 h-10 rounded-xl bg-[#00e5cc]/10 border border-[#00e5cc]/30 flex items-center justify-center shrink-0 text-[#00e5cc]">
                 <Sparkles className="w-5 h-5" />
               </div>
               <div>
-                <span className="text-[10.5px] font-mono text-[#AAA69D] uppercase tracking-wider block">Jakość & Silnik</span>
-                <span className="text-xs font-bold text-amber-200 font-mono block truncate">
+                <span className="text-[10.5px] font-mono text-zinc-400 uppercase tracking-wider block">Jakość & Silnik</span>
+                <span className="text-xs font-bold text-white font-mono block truncate">
                   {resolution} • {fps} FPS
                 </span>
-                <span className="text-[10px] text-[#D4AF37] block truncate">
+                <span className="text-[10px] text-[#00e5cc] block truncate">
                   {videoCodec === 'auto' ? 'WebCodecs Hardware' : videoCodec}
                 </span>
               </div>
@@ -1375,13 +1375,13 @@ export function ExportView({ project, onUpdateProject, onNavigateTab, onResetPro
 
           {/* Preset Selector */}
           <div className="relative z-10 space-y-3">
-            <div className="flex items-center justify-between">
-              <h2 className="text-xs font-bold text-indigo-400 uppercase tracking-wider font-mono flex items-center gap-2">
-                <Sliders className="w-4 h-4 text-indigo-400" />
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 className="text-xs font-bold text-[#00e5cc] uppercase tracking-wider font-mono flex items-center gap-2">
+                <Sliders className="w-4 h-4 text-[#00e5cc]" />
                 <span>Wybierz Styl i Preset Jakości</span>
               </h2>
               <span className="text-[11px] font-mono text-zinc-400">
-                Zoptymalizowany dla telewizorów 4K i projekcji studyjnych
+                Zoptymalizowany dla telewizorów 4K i publikacji online
               </span>
             </div>
 
@@ -1395,16 +1395,16 @@ export function ExportView({ project, onUpdateProject, onNavigateTab, onResetPro
                 <button
                   key={p.id}
                   onClick={() => applyPreset(p.id as ExportPresetMode)}
-                  className={`p-4 rounded-2xl border text-left transition-all cursor-pointer min-h-[50px] relative overflow-hidden ${
+                  className={`p-3.5 rounded-xl border text-left transition-all cursor-pointer min-h-[50px] relative overflow-hidden ${
                     presetMode === p.id
-                      ? 'bg-zinc-800/90 border-indigo-500 text-white shadow-lg shadow-indigo-950/40'
-                      : 'bg-zinc-900/60 border-zinc-800 text-zinc-400 hover:text-white hover:border-zinc-700'
+                      ? 'bg-[#00e5cc]/10 border-[#00e5cc] text-white shadow-md shadow-[#00e5cc]/10'
+                      : 'bg-[#141417] border-[#27272a] text-zinc-400 hover:text-white hover:border-zinc-700'
                   }`}
                 >
-                  <span className={`block text-xs font-bold ${presetMode === p.id ? 'text-indigo-300' : 'text-white'}`}>
+                  <span className={`block text-xs font-bold ${presetMode === p.id ? 'text-[#00e5cc]' : 'text-white'}`}>
                     {p.name}
                   </span>
-                  <span className="block text-[10px] text-zinc-400 mt-1 font-mono">
+                  <span className="block text-[10px] text-zinc-400 mt-1 font-mono tabular-nums">
                     {p.desc}
                   </span>
                 </button>
@@ -1413,13 +1413,13 @@ export function ExportView({ project, onUpdateProject, onNavigateTab, onResetPro
           </div>
 
           {/* Granular Parameter Adjustments */}
-          <div className="grid grid-cols-1 sm:grid-cols-4 gap-4 pt-4 border-t border-zinc-800 relative z-10">
+          <div className="grid grid-cols-1 sm:grid-cols-4 gap-4 pt-4 border-t border-[#27272a] relative z-10">
             <div>
               <label className="text-xs text-zinc-300 block mb-1.5 font-medium">Rozdzielczość</label>
               <select
                 value={resolution}
                 onChange={(e) => setResolution(e.target.value as any)}
-                className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2.5 text-xs text-white focus:border-indigo-500 focus:outline-none min-h-[44px]"
+                className="w-full bg-[#141417] border border-[#27272a] rounded-xl px-3 py-2.5 text-xs text-white focus:border-[#00e5cc] focus:outline-none min-h-[44px]"
               >
                 <option value="1080p">1920 × 1080 (Full HD 16:9)</option>
                 <option value="1440p">2560 × 1440 (2K QHD 16:9)</option>
@@ -1436,7 +1436,7 @@ export function ExportView({ project, onUpdateProject, onNavigateTab, onResetPro
               <select
                 value={fps}
                 onChange={(e) => setFps(Number(e.target.value))}
-                className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2.5 text-xs text-white focus:border-indigo-500 focus:outline-none min-h-[44px]"
+                className="w-full bg-[#141417] border border-[#27272a] rounded-xl px-3 py-2.5 text-xs text-white focus:border-[#00e5cc] focus:outline-none min-h-[44px]"
               >
                 <option value={24}>24 FPS (Kinowy Hollywood 24p)</option>
                 <option value={25}>25 FPS (Europejski PAL 25p)</option>
@@ -1451,7 +1451,7 @@ export function ExportView({ project, onUpdateProject, onNavigateTab, onResetPro
               <select
                 value={quality}
                 onChange={(e) => setQuality(e.target.value as any)}
-                className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2.5 text-xs text-white focus:border-indigo-500 focus:outline-none min-h-[44px]"
+                className="w-full bg-[#141417] border border-[#27272a] rounded-xl px-3 py-2.5 text-xs text-white focus:border-[#00e5cc] focus:outline-none min-h-[44px]"
               >
                 <option value="maximum">Maksymalna Master (do 85-120 Mbps)</option>
                 <option value="high">Wysoka Studio (18-55 Mbps)</option>
@@ -1464,7 +1464,7 @@ export function ExportView({ project, onUpdateProject, onNavigateTab, onResetPro
               <select
                 value={fitMode}
                 onChange={(e) => setFitMode(e.target.value as any)}
-                className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2.5 text-xs text-white focus:border-indigo-500 focus:outline-none min-h-[44px]"
+                className="w-full bg-[#141417] border border-[#27272a] rounded-xl px-3 py-2.5 text-xs text-white focus:border-[#00e5cc] focus:outline-none min-h-[44px]"
               >
                 <option value="fit">FIT (Kadr + rozmyte tło dla mieszanych)</option>
                 <option value="fill">FILL (Wypełnij ekran bez pasów)</option>
@@ -1474,69 +1474,69 @@ export function ExportView({ project, onUpdateProject, onNavigateTab, onResetPro
           </div>
 
           {/* Dynamic Comparative Description Box for Current Selection */}
-          <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-[#17140E] via-[#12100B] to-[#17140E] border border-[#D4AF37]/30 shadow-inner relative z-10 space-y-3">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#2A2316] pb-2.5">
-              <div className="flex items-center gap-2 text-xs font-bold text-[#FDE047] font-cinematic uppercase tracking-wider">
-                <Info className="w-4 h-4 text-[#D4AF37]" />
+          <div className="p-4 sm:p-5 rounded-xl bg-[#141417] border border-[#27272a] relative z-10 space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#27272a] pb-2.5">
+              <div className="flex items-center gap-2 text-xs font-bold text-[#00e5cc] uppercase tracking-wider">
+                <Info className="w-4 h-4 text-[#00e5cc]" />
                 <span>Różnice i Specyfikacja Wybranych Parametrów</span>
               </div>
               <button
                 type="button"
                 onClick={() => setShowRenderGuide(!showRenderGuide)}
-                className="text-[11px] text-[#D4AF37] hover:text-[#FDE047] font-mono flex items-center gap-1 transition-colors cursor-pointer"
+                className="text-[11px] text-[#00e5cc] hover:text-[#14f3db] font-mono flex items-center gap-1 transition-colors cursor-pointer"
               >
                 <span>{showRenderGuide ? 'Ukryj pełny przewodnik' : 'Pokaż pełne kompendium opcji'}</span>
                 {showRenderGuide ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
               </button>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs tabular-nums">
               {/* Resolution details */}
-              <div className="p-3 rounded-xl bg-black/40 border border-[#2B2317] space-y-1">
-                <div className="flex items-center justify-between text-[11px] font-mono text-[#D4AF37]">
+              <div className="p-3 rounded-xl bg-[#18181b] border border-[#27272a] space-y-1">
+                <div className="flex items-center justify-between text-[11px] font-mono text-[#00e5cc]">
                   <span className="font-bold">Rozdzielczość:</span>
                   <span>{RESOLUTION_SPECS[resolution]?.pixels}</span>
                 </div>
-                <p className="text-[11.5px] text-white/90 leading-tight">
+                <p className="text-[11.5px] text-zinc-200 leading-tight">
                   {RESOLUTION_SPECS[resolution]?.desc}
                 </p>
-                <span className="text-[10px] text-[#A89F8F] font-mono block pt-1 border-t border-[#251F14]">
-                  🎯 {RESOLUTION_SPECS[resolution]?.bestFor}
+                <span className="text-[10px] text-zinc-400 font-mono block pt-1 border-t border-[#27272a]">
+                  {RESOLUTION_SPECS[resolution]?.bestFor}
                 </span>
               </div>
 
               {/* FPS details */}
-              <div className="p-3 rounded-xl bg-black/40 border border-[#2B2317] space-y-1">
+              <div className="p-3 rounded-xl bg-[#18181b] border border-[#27272a] space-y-1">
                 <div className="flex items-center justify-between text-[11px] font-mono text-emerald-400">
                   <span className="font-bold">Płynność (FPS):</span>
                   <span>{fps} kl/s</span>
                 </div>
-                <p className="text-[11.5px] text-white/90 leading-tight">
+                <p className="text-[11.5px] text-zinc-200 leading-tight">
                   {FPS_SPECS[fps]?.desc}
                 </p>
-                <span className="text-[10px] text-emerald-300/80 font-mono block pt-1 border-t border-[#251F14]">
-                  💡 {FPS_SPECS[fps]?.comp}
+                <span className="text-[10px] text-emerald-300/80 font-mono block pt-1 border-t border-[#27272a]">
+                  {FPS_SPECS[fps]?.comp}
                 </span>
               </div>
 
               {/* Quality details */}
-              <div className="p-3 rounded-xl bg-black/40 border border-[#2B2317] space-y-1">
-                <div className="flex items-center justify-between text-[11px] font-mono text-cyan-400">
+              <div className="p-3 rounded-xl bg-[#18181b] border border-[#27272a] space-y-1">
+                <div className="flex items-center justify-between text-[11px] font-mono text-[#00e5cc]">
                   <span className="font-bold">Jakość & Bitrate:</span>
                   <span>{QUALITY_SPECS[quality]?.bitrateRange}</span>
                 </div>
-                <p className="text-[11.5px] text-white/90 leading-tight">
+                <p className="text-[11.5px] text-zinc-200 leading-tight">
                   {QUALITY_SPECS[quality]?.desc}
                 </p>
               </div>
 
               {/* FitMode details */}
-              <div className="p-3 rounded-xl bg-black/40 border border-[#2B2317] space-y-1">
-                <div className="flex items-center justify-between text-[11px] font-mono text-amber-300">
+              <div className="p-3 rounded-xl bg-[#18181b] border border-[#27272a] space-y-1">
+                <div className="flex items-center justify-between text-[11px] font-mono text-zinc-200">
                   <span className="font-bold">Kadrowanie Proporcji:</span>
                   <span>{FIT_MODE_SPECS[fitMode]?.label}</span>
                 </div>
-                <p className="text-[11.5px] text-white/90 leading-tight">
+                <p className="text-[11.5px] text-zinc-200 leading-tight">
                   {FIT_MODE_SPECS[fitMode]?.desc}
                 </p>
               </div>
@@ -1544,51 +1544,51 @@ export function ExportView({ project, onUpdateProject, onNavigateTab, onResetPro
 
             {/* Expandable Full Compendium Guide */}
             {showRenderGuide && (
-              <div className="pt-3 border-t border-[#2B2317] space-y-4 animate-fadeIn text-xs">
-                <h4 className="text-xs font-bold text-[#D4AF37] font-cinematic uppercase tracking-wider">
-                  📖 Kompendium: Czym Różnią Się Poszczególne Opcje Renderowania?
+              <div className="pt-3 border-t border-[#27272a] space-y-4 animate-fadeIn text-xs">
+                <h4 className="text-xs font-bold text-[#00e5cc] uppercase tracking-wider">
+                  Kompendium: Czym Różnią Się Poszczególne Opcje Renderowania?
                 </h4>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-[11.5px] leading-relaxed">
-                  <div className="p-3.5 rounded-xl bg-[#0F0D09] border border-[#2B2317] space-y-2">
-                    <span className="font-bold text-[#FDE047] block font-cinematic">1. Rozdzielczości (Piksele & Zastosowanie):</span>
-                    <ul className="space-y-1 text-[#DCD4C4] list-disc list-inside">
-                      <li><strong>4K UHD (3840×2160)</strong>: Aż 8.3 miliona pikseli. 4-krotnie ostrzejszy niż 1080p. Najlepszy na telewizory 55&quot;+ i do archiwum pamiątkowego.</li>
-                      <li><strong>2K QHD (2560×1440)</strong>: Idealny złoty środek dla monitorów i laptopów. O 77% więcej detali niż 1080p, umiarkowana waga pliku.</li>
-                      <li><strong>1080p Full HD (1920×1080)</strong>: Najpopularniejszy standard wideo, bezproblemowy na każdym telefonie i telewizorze.</li>
-                      <li><strong>720p HD (1280×720)</strong>: Bardzo lekki plik do szybkiego podglądu lub wysyłki mailem.</li>
-                      <li><strong>Pionowy 9:16 (1080×1920 / 2160×3840)</strong>: Dopasowany do ekranu smartfona – do publikacji na Instagram Reels, TikTok i YouTube Shorts.</li>
+                  <div className="p-3.5 rounded-xl bg-[#18181b] border border-[#27272a] space-y-2">
+                    <span className="font-bold text-[#00e5cc] block">1. Rozdzielczości (Piksele & Zastosowanie):</span>
+                    <ul className="space-y-1 text-zinc-300 list-disc list-inside">
+                      <li><strong>4K UHD (3840×2160)</strong>: Aż 8.3 miliona pikseli. 4-krotnie ostrzejszy niż 1080p. Najlepszy na telewizory 55&quot;+ i do archiwum.</li>
+                      <li><strong>2K QHD (2560×1440)</strong>: Złoty środek dla monitorów i laptopów. O 77% więcej detali niż 1080p.</li>
+                      <li><strong>1080p Full HD (1920×1080)</strong>: Najpopularniejszy standard wideo, bezproblemowy na każdym telefonie i TV.</li>
+                      <li><strong>720p HD (1280×720)</strong>: Lekki plik do szybkiego podglądu lub wysyłki.</li>
+                      <li><strong>Pionowy 9:16 (1080×1920 / 2160×3840)</strong>: Do publikacji na Instagram Reels, TikTok i YouTube Shorts.</li>
                       <li><strong>Kwadrat 1:1 (1080×1080)</strong>: Do postów w siatce Instagrama i na Facebooku.</li>
                     </ul>
                   </div>
 
-                  <div className="p-3.5 rounded-xl bg-[#0F0D09] border border-[#2B2317] space-y-2">
-                    <span className="font-bold text-emerald-400 block font-cinematic">2. Płynność Klatek (FPS) i Styl Ruchu:</span>
-                    <ul className="space-y-1 text-[#DCD4C4] list-disc list-inside">
-                      <li><strong>24 FPS (Cinema)</strong>: Tradycyjny klatkarz filmów fabularnych z Hollywood. Nadaje poetyckie, miękkie rozmycie ruchu.</li>
-                      <li><strong>25 FPS (PAL)</strong>: Standard telewizyjny w Polsce i Europie. Idealny przy oświetleniu 50 Hz w polskich salach bankietowych.</li>
+                  <div className="p-3.5 rounded-xl bg-[#18181b] border border-[#27272a] space-y-2">
+                    <span className="font-bold text-emerald-400 block">2. Płynność Klatek (FPS) i Styl Ruchu:</span>
+                    <ul className="space-y-1 text-zinc-300 list-disc list-inside">
+                      <li><strong>24 FPS (Cinema)</strong>: Tradycyjny klatkarz filmów fabularnych z miękkim rozmyciem ruchu.</li>
+                      <li><strong>25 FPS (PAL)</strong>: Standard telewizyjny w Europie. Idealny przy oświetleniu 50 Hz.</li>
                       <li><strong>30 FPS (Standard)</strong>: Standard internetowy i smartfonowy, naturalny odbiór.</li>
-                      <li><strong>50 / 60 FPS (Ultra Smooth)</strong>: Podwójna liczba klatek. Bardzo wysoka ostrość w dynamicznym tańcu, konfetti i obrotach Pary Młodej.</li>
+                      <li><strong>50 / 60 FPS (Ultra Smooth)</strong>: Podwójna liczba klatek dla dynamicznych scen.</li>
                     </ul>
                   </div>
 
-                  <div className="p-3.5 rounded-xl bg-[#0F0D09] border border-[#2B2317] space-y-2">
-                    <span className="font-bold text-cyan-400 block font-cinematic">3. Kodeki Wideo (Kompatybilność vs Kompresja):</span>
-                    <ul className="space-y-1 text-[#DCD4C4] list-disc list-inside">
-                      <li><strong>Auto GPU (Zalecany)</strong>: Silnik automatycznie sprawdza Twoją kartę graficzną i wybiera najszybszy sprzętowy kodek (NVENC, Apple Silicon M1-M4, Intel QuickSync).</li>
-                      <li><strong>H.264 / AVC</strong>: Odtwarza się na 100% urządzeń na świecie (od smartfonów po najstarsze odtwarzacze TV).</li>
-                      <li><strong>HEVC / H.265</strong>: O 40–50% mniejszy plik niż H.264 przy tej samej jakości (wymaga wsparcia sprzętowego).</li>
-                      <li><strong>AV1 Master</strong>: Kodek przyszłości. Znakomite zachowanie detali w cieniach, dymie i trudnych warunkach oświetleniowych.</li>
-                      <li><strong>Master AVC 5.1</strong>: Wysoki bitrate (85-100 Mbps) bez żadnych kompromisów jakościowych.</li>
-                      <li><strong>MediaRecorder CPU</strong>: Silnik uniwersalny działający na procesorze komputera w każdej przeglądarce.</li>
+                  <div className="p-3.5 rounded-xl bg-[#18181b] border border-[#27272a] space-y-2">
+                    <span className="font-bold text-[#00e5cc] block">3. Kodeki Wideo (Kompatybilność vs Kompresja):</span>
+                    <ul className="space-y-1 text-zinc-300 list-disc list-inside">
+                      <li><strong>Auto GPU (Zalecany)</strong>: Silnik dobiera najszybszy sprzętowy kodek (NVENC, Apple Silicon, Intel QuickSync).</li>
+                      <li><strong>H.264 / AVC</strong>: Odtwarza się na niemal wszystkich urządzeniach na świecie.</li>
+                      <li><strong>HEVC / H.265</strong>: O 40–50% mniejszy plik niż H.264 przy tej samej jakości.</li>
+                      <li><strong>AV1 Master</strong>: Znakomite zachowanie detali w cieniach i trudnym oświetleniu.</li>
+                      <li><strong>Master AVC 5.1</strong>: Wysoki bitrate (do 100 Mbps) do archiwizacji.</li>
+                      <li><strong>MediaRecorder CPU</strong>: Silnik uniwersalny działający na CPU w każdej przeglądarce.</li>
                     </ul>
                   </div>
 
-                  <div className="p-3.5 rounded-xl bg-[#0F0D09] border border-[#2B2317] space-y-2">
-                    <span className="font-bold text-amber-400 block font-cinematic">4. Kontenery Pliku (MP4 vs WebM):</span>
-                    <ul className="space-y-1 text-[#DCD4C4] list-disc list-inside">
-                      <li><strong>MP4 (Audio AAC 48kHz)</strong>: Najbardziej uniwersalny format na świecie. Działa na pendrive w telewizorze, w samochodzie, na iPhonie i Windowsie.</li>
-                      <li><strong>WebM (Audio Opus 48kHz)</strong>: Nowoczesny kontener Google przeznaczony do serwisów internetowych i odtwarzaczy www.</li>
+                  <div className="p-3.5 rounded-xl bg-[#18181b] border border-[#27272a] space-y-2">
+                    <span className="font-bold text-zinc-100 block">4. Kontenery Pliku (MP4 vs WebM):</span>
+                    <ul className="space-y-1 text-zinc-300 list-disc list-inside">
+                      <li><strong>MP4 (Audio AAC 48kHz)</strong>: Najbardziej uniwersalny format dla Smart TV, smartfonów i systemów desktop.</li>
+                      <li><strong>WebM (Audio Opus 48kHz)</strong>: Nowoczesny kontener dla serwisów internetowych i odtwarzaczy www.</li>
                     </ul>
                   </div>
                 </div>
@@ -1597,10 +1597,10 @@ export function ExportView({ project, onUpdateProject, onNavigateTab, onResetPro
           </div>
 
           {/* Color Grading & CinemaScope Letterbox Controls */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-[var(--border-subtle)] relative z-10">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-[#27272a] relative z-10">
             <div>
-              <label className="text-xs text-[var(--gold-primary)] block mb-1.5 font-medium flex items-center gap-1.5 font-cinematic">
-                <span>🎨 Styl Barwny / LUT Kinowy</span>
+              <label className="text-xs text-[#00e5cc] block mb-1.5 font-medium flex items-center gap-1.5">
+                <span>Styl Barwny / LUT Kinowy</span>
               </label>
               <select
                 value={project.settings?.colorGrade || 'none'}
@@ -1615,20 +1615,20 @@ export function ExportView({ project, onUpdateProject, onNavigateTab, onResetPro
                     });
                   }
                 }}
-                className="w-full bg-[var(--bg-atelier)] border border-[var(--border-subtle)] rounded-xl px-3 py-2.5 text-xs text-white focus:border-[var(--gold-primary)] focus:outline-none min-h-[44px]"
+                className="w-full bg-[#141417] border border-[#27272a] rounded-xl px-3 py-2.5 text-xs text-white focus:border-[#00e5cc] focus:outline-none min-h-[44px]"
               >
                 <option value="none">Oryginalny (Czysty zapis z kamer)</option>
-                <option value="golden_hour">✨ Złota Godzina (Ciepły romantyczny blask)</option>
-                <option value="vivid_master">💎 Czysty Master (Maksymalna czystość & kontrast)</option>
-                <option value="pastel_boho">🌸 Pastelowy Sen (Soft Boho & Delikatne pastele)</option>
-                <option value="vintage_35mm">🎞️ Vintage 35mm (Analogowe ziarno & sepia)</option>
-                <option value="cinematic_noir">🎬 Kinowy Noir (Głęboki czarno-biały luksus)</option>
+                <option value="golden_hour">Złota Godzina (Ciepły blask)</option>
+                <option value="vivid_master">Czysty Master (Maksymalna czystość & kontrast)</option>
+                <option value="pastel_boho">Pastelowy Sen (Soft Boho & Delikatne pastele)</option>
+                <option value="vintage_35mm">Vintage 35mm (Analogowe ziarno)</option>
+                <option value="cinematic_noir">Kinowy Noir (Głęboki czarno-biały)</option>
               </select>
             </div>
 
             <div>
-              <label className="text-xs text-[var(--gold-primary)] block mb-1.5 font-medium flex items-center gap-1.5 font-cinematic">
-                <span>🎬 Format Kinowy (Letterbox)</span>
+              <label className="text-xs text-[#00e5cc] block mb-1.5 font-medium flex items-center gap-1.5">
+                <span>Format Kinowy (Letterbox)</span>
               </label>
               <select
                 value={project.settings?.letterbox || 'none'}
@@ -1643,29 +1643,29 @@ export function ExportView({ project, onUpdateProject, onNavigateTab, onResetPro
                     });
                   }
                 }}
-                className="w-full bg-[var(--bg-atelier)] border border-[var(--border-subtle)] rounded-xl px-3 py-2.5 text-xs text-white focus:border-[var(--gold-primary)] focus:outline-none min-h-[44px]"
+                className="w-full bg-[#141417] border border-[#27272a] rounded-xl px-3 py-2.5 text-xs text-white focus:border-[#00e5cc] focus:outline-none min-h-[44px]"
               >
                 <option value="none">Standardowy (16:9 Pełny kadr)</option>
-                <option value="cinemascope">CinemaScope 2.39:1 (Hollywoodzkie czarne pasy góra/dół)</option>
+                <option value="cinemascope">CinemaScope 2.39:1 (Kinowe pasy góra/dół)</option>
               </select>
             </div>
           </div>
 
           {/* ADVANCED MULTI-CODEC & CONTAINER ENGINE CONFIGURATION */}
-          <div className="pt-4 border-t border-[#261E13] space-y-4 relative z-10">
+          <div className="pt-4 border-t border-[#27272a] space-y-4 relative z-10">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h3 className="text-xs font-bold text-[#FDE047] uppercase tracking-wider font-cinematic flex items-center gap-2">
-                  <Cpu className="w-4 h-4 text-[#D4AF37]" />
+                <h3 className="text-xs font-bold text-[#00e5cc] uppercase tracking-wider flex items-center gap-2">
+                  <Cpu className="w-4 h-4 text-[#00e5cc]" />
                   <span>Kodek Wideo & Akceleracja Sprzętowa GPU</span>
                 </h3>
-                <p className="text-[11px] text-[#8C7D5B] font-mono mt-0.5">
+                <p className="text-[11px] text-zinc-400 font-mono mt-0.5">
                   Domyślnie silnik bada sprzęt i samoczynnie dobiera optymalny kodek bez konieczności wiedzy technicznej.
                 </p>
               </div>
 
               {/* Mode Toggle: Auto vs Manual */}
-              <div className="flex items-center gap-1.5 p-1 bg-[#120F0A] border border-[#2A2114] rounded-xl text-[11px] font-mono">
+              <div className="flex items-center gap-1.5 p-1 bg-[#141417] border border-[#27272a] rounded-xl text-[11px] font-mono">
                 <button
                   type="button"
                   onClick={() => {
@@ -1673,42 +1673,42 @@ export function ExportView({ project, onUpdateProject, onNavigateTab, onResetPro
                     setVideoCodec('auto');
                     setContainer('auto');
                   }}
-                  className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer font-bold ${
+                  className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer font-bold whitespace-nowrap ${
                     !isManualCodecMode 
-                      ? 'bg-gradient-to-r from-[#D4AF37] to-[#FDE047] text-black shadow-md' 
-                      : 'text-[#8C7D5B] hover:text-white'
+                      ? 'bg-[#00e5cc] text-[#09090b] shadow-md' 
+                      : 'text-zinc-400 hover:text-white'
                   }`}
                 >
-                  ⚡ Wybór Automatyczny (Rekomendowany)
+                  Wybór Automatyczny (Rekomendowany)
                 </button>
                 <button
                   type="button"
                   onClick={() => setIsManualCodecMode(true)}
-                  className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer font-medium ${
+                  className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer font-medium whitespace-nowrap ${
                     isManualCodecMode 
-                      ? 'bg-[#2B2112] text-[#FDE047] border border-[#D4AF37]/50 shadow-md' 
-                      : 'text-[#8C7D5B] hover:text-white'
+                      ? 'bg-[#00e5cc]/15 text-[#00e5cc] border border-[#00e5cc]/40 shadow-md' 
+                      : 'text-zinc-400 hover:text-white'
                   }`}
                 >
-                  ⚙️ Wybór Ręczny (Zaawansowany)
+                  Wybór Ręczny (Zaawansowany)
                 </button>
               </div>
             </div>
 
             {/* If Automatic Mode (Default) */}
             {!isManualCodecMode ? (
-              <div className="p-5 rounded-2xl bg-gradient-to-br from-[#241A0B] via-[#161209] to-[#0E0C08] border border-[#D4AF37]/50 shadow-[0_0_30px_rgba(212,175,55,0.15)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+              <div className="p-5 rounded-xl bg-[#141417] border border-[#00e5cc]/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                 <div className="space-y-1.5 max-w-xl">
-                  <div className="flex items-center gap-2 text-xs font-cinematic font-bold text-[#FDE047]">
-                    <Sparkles className="w-4 h-4 text-[#D4AF37]" />
+                  <div className="flex items-center gap-2 text-xs font-bold text-[#00e5cc]">
+                    <Sparkles className="w-4 h-4 text-[#00e5cc]" />
                     <span>Tryb Inteligentny Studio & GPU Aktywny (Auto)</span>
                   </div>
-                  <p className="text-xs text-[#EADFC9] leading-relaxed">
-                    Nie musisz znać kodeków. Silnik automatycznie wykryje Twoją kartę graficzną (<span className="text-[#FDE047] font-semibold">Apple Silicon M1-M4 / NVENC / AV1 / H.264</span>) oraz klipy wideo i zastosuje najnowocześniejsze kodowanie sprzętowe z bezstratnym audio i kalibracją barwną Rec.709.
+                  <p className="text-xs text-zinc-300 leading-relaxed">
+                    Nie musisz znać kodeków. Silnik automatycznie wykryje Twoją kartę graficzną (<span className="text-[#00e5cc] font-semibold">Apple Silicon M1-M4 / NVENC / AV1 / H.264</span>) oraz klipy wideo i zastosuje sprzętowe kodowanie z bezstratnym audio i kalibracją barwną Rec.709.
                   </p>
                 </div>
 
-                <div className="flex flex-col gap-1.5 shrink-0 text-right sm:border-l sm:border-[var(--border-subtle)] sm:pl-5 text-xs font-mono">
+                <div className="flex flex-col gap-1.5 shrink-0 text-right sm:border-l sm:border-[#27272a] sm:pl-5 text-xs font-mono">
                   {isGpuAccelerated ? (
                     <span className="text-emerald-400 font-bold flex items-center justify-end gap-1.5">
                       <CheckCircle2 className="w-3.5 h-3.5" /> Akceleracja GPU Zero-Copy
@@ -1718,10 +1718,10 @@ export function ExportView({ project, onUpdateProject, onNavigateTab, onResetPro
                       <AlertTriangle className="w-3.5 h-3.5" /> Tryb Programowy CPU (Brak GPU)
                     </span>
                   )}
-                  <span className="text-[var(--gold-primary)]">
+                  <span className="text-[#00e5cc]">
                     Kontener: Auto (MP4 / WebM)
                   </span>
-                  <span className="text-[var(--gold-dark)] text-[10px]">
+                  <span className="text-zinc-400 text-[10px]">
                     Bitrate: VBR Adaptive Cinema
                   </span>
                 </div>
@@ -1771,14 +1771,14 @@ export function ExportView({ project, onUpdateProject, onNavigateTab, onResetPro
                       id: 'AVC_Master_High' as VideoCodecOption, 
                       title: 'Master AVC 5.1', 
                       badge: '100 Mbps Master',
-                      desc: 'Maksymalny profil H.264 High 5.1 dla ekranów 4K i projekcji kinowych',
+                      desc: 'Maksymalny profil H.264 High 5.1 dla ekranów 4K',
                       isHw: true
                     },
                     { 
                       id: 'MediaRecorder_CPU' as VideoCodecOption, 
                       title: 'MediaRecorder CPU', 
                       badge: 'Zgodność 100%',
-                      desc: 'Wewnętrzny silnik Canvas bez konieczności wsparcia GPU',
+                      desc: 'Wewnętrzny silnik Canvas bez wymogu GPU',
                       isHw: false
                     }
                   ].map(c => {
@@ -1788,28 +1788,28 @@ export function ExportView({ project, onUpdateProject, onNavigateTab, onResetPro
                         key={c.id}
                         type="button"
                         onClick={() => setVideoCodec(c.id)}
-                        className={`p-3.5 rounded-2xl border text-left transition-all cursor-pointer flex flex-col justify-between gap-2 min-h-[96px] ${
+                        className={`p-3.5 rounded-xl border text-left transition-all cursor-pointer flex flex-col justify-between gap-2 min-h-[96px] ${
                           isSelected
-                            ? 'bg-gradient-to-br from-[#1B4332] via-[#0D1A10] to-[#050705] border-[#C5A059] text-white shadow-[0_0_20px_rgba(197,160,89,0.3)] ring-1 ring-[#C5A059]/50'
-                            : 'bg-[#0A0C0A]/80 border-[#202520] text-[#949B96] hover:border-[#C5A059]/40 hover:text-white'
+                            ? 'bg-[#00e5cc]/15 border-[#00e5cc] text-white shadow-md shadow-[#00e5cc]/10'
+                            : 'bg-[#141417] border-[#27272a] text-zinc-400 hover:border-zinc-700 hover:text-white'
                         }`}
                       >
                         <div>
                           <div className="flex items-center justify-between gap-1 mb-1">
-                            <span className={`text-xs font-bold font-cinematic ${isSelected ? 'text-[#E5C992]' : 'text-[#F8F7F4]'}`}>
+                            <span className={`text-xs font-bold ${isSelected ? 'text-[#00e5cc]' : 'text-zinc-100'}`}>
                               {c.title}
                             </span>
                             {isSelected && (
-                              <span className="w-1.5 h-1.5 rounded-full bg-[#E5C992] shadow-[0_0_6px_#E5C992]" />
+                              <span className="w-1.5 h-1.5 rounded-full bg-[#00e5cc] shadow-[0_0_6px_#00e5cc]" />
                             )}
                           </div>
-                          <span className={`text-[9.5px] font-mono font-semibold block ${c.id === 'FFMPEG_X264' ? 'text-cyan-400' : 'text-[#C5A059]'}`}>
+                          <span className={`text-[9.5px] font-mono font-semibold block ${c.id === 'auto' || c.id === 'AVC_Master_High' ? 'text-[#00e5cc]' : 'text-zinc-400'}`}>
                             {c.badge}
                           </span>
                         </div>
 
                         <div>
-                          <p className={`text-[9.5px] font-mono leading-tight ${isSelected ? 'text-white/80' : 'text-[#7A6E57]'}`}>
+                          <p className={`text-[9.5px] font-mono leading-tight ${isSelected ? 'text-white/85' : 'text-zinc-500'}`}>
                             {c.desc}
                           </p>
                         </div>
@@ -1820,13 +1820,13 @@ export function ExportView({ project, onUpdateProject, onNavigateTab, onResetPro
 
                 {/* Container Format Selector (MP4 vs WebM) */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-                  <div className="p-4 rounded-2xl bg-[#14110A]/90 border border-[#2B2317]">
-                    <label className="text-xs text-[#EADFC9] block mb-2 font-medium flex items-center justify-between font-cinematic">
+                  <div className="p-4 rounded-xl bg-[#141417] border border-[#27272a]">
+                    <label className="text-xs text-zinc-200 block mb-2 font-medium flex items-center justify-between">
                       <span className="flex items-center gap-2">
-                        <Layers className="w-3.5 h-3.5 text-[#D4AF37]" />
+                        <Layers className="w-3.5 h-3.5 text-[#00e5cc]" />
                         <span>Kontener Pliku Wyjściowego</span>
                       </span>
-                      <span className="text-[10px] text-[#D4AF37] font-mono">
+                      <span className="text-[10px] text-[#00e5cc] font-mono">
                         {container === 'auto' ? 'Auto-Dopasowany' : container.toUpperCase()}
                       </span>
                     </label>
@@ -1843,40 +1843,41 @@ export function ExportView({ project, onUpdateProject, onNavigateTab, onResetPro
                           onClick={() => setContainer(cnt.id)}
                           className={`p-2.5 rounded-xl border text-center transition-all cursor-pointer ${
                             container === cnt.id
-                              ? 'bg-[var(--gold-soft)] border-[var(--gold-primary)] text-[var(--gold-bright)] font-bold shadow-md'
-                              : 'bg-[var(--bg-atelier)] border-[var(--border-subtle)] text-[var(--gold-dark)] hover:text-[#CCC]'
+                              ? 'bg-[#00e5cc]/15 border-[#00e5cc] text-[#00e5cc] font-bold shadow-sm'
+                              : 'bg-[#18181b] border-[#27272a] text-zinc-400 hover:text-white'
                           }`}
                         >
                           <span className="block text-xs font-mono">{cnt.name}</span>
-                          <span className="block text-[9.5px] font-mono text-[#8C7D5B] mt-0.5">{cnt.audio}</span>
+                          <span className="block text-[9.5px] font-mono text-zinc-500 mt-0.5">{cnt.audio}</span>
                         </button>
                       ))}
                     </div>
 
-                    <p className="text-[10px] text-[var(--gold-dark)] font-mono mt-2.5 leading-relaxed">
-                      {container === 'mp4' && 'Kontener MP4 gwarantuje bezproblemowe odtworzenie na telewizorach Smart TV, odtwarzaczach stacjonarnych i smartfonach z audio AAC.'}
-                      {container === 'webm' && 'WebM oferuje zoptymalizowane strumieniowanie z bezstratnym kodekiem Opus 48 kHz (standard YouTube 4K).'}
+                    <p className="text-[10px] text-zinc-400 font-mono mt-2.5 leading-relaxed">
+                      {container === 'mp4' && 'Kontener MP4 gwarantuje odtworzenie na telewizorach Smart TV, odtwarzaczach stacjonarnych i smartfonach z audio AAC.'}
+                      {container === 'webm' && 'WebM oferuje zoptymalizowane strumieniowanie z bezstratnym kodekiem Opus 48 kHz.'}
                       {container === 'auto' && 'Automatycznie dobiera kontener MP4 dla H.264/HEVC/AV1 oraz WebM dla VP9.'}
                     </p>
                   </div>
 
                   {/* Codec Advantage Technical Specs Card */}
-                  <div className="p-4 rounded-2xl bg-[var(--bg-card)] border border-[var(--border-subtle)] flex flex-col justify-between">
+                  <div className="p-4 rounded-xl bg-[#141417] border border-[#27272a] flex flex-col justify-between">
                     <div>
-                      <span className="text-xs font-bold text-[var(--gold-primary)] uppercase tracking-wider font-cinematic block mb-1.5">
+                      <span className="text-xs font-bold text-[#00e5cc] uppercase tracking-wider block mb-1.5">
                         Charakterystyka: {videoCodec === 'auto' ? 'Auto GPU' : videoCodec}
                       </span>
-                      <p className="text-[11px] text-[#A89C82] leading-relaxed">
-                        {videoCodec === 'AV1' && 'AOMedia Video 1 redukuje bitrate o 40% bez jakichkolwiek bloków kompresyjnych na ciemnym tle i w trudnych scenach oświetleniowych.'}
-                        {videoCodec === 'H.265' && 'HEVC wykorzystuje sprzętowe jednostki NVENC i Apple Silicon Media Engine, skracając czas renderowania nawet 3-krotnie.'}
-                        {videoCodec === 'VP9' && 'VP9 to format rekomendowany do bezpośredniej publikacji na YouTube z natywnym dźwiękiem Opus 48 kHz bez ponownej kompresji.'}
-                        {videoCodec === 'H.264' && 'Klasyczny High Profile AVC gwarantuje zgodność z każdym, nawet 10-letnim telewizorem i odtwarzaczem samochodowym.'}
-                        {videoCodec === 'ProRes_Master' && 'Profil Master Studio z bitrate dochodzącym do 120 Mbps — idealny do archiwizacji na dyskach twardych.'}
+                      <p className="text-[11px] text-zinc-300 leading-relaxed">
+                        {videoCodec === 'AV1' && 'AOMedia Video 1 redukuje bitrate o 40% bez bloków kompresyjnych na ciemnym tle i w trudnym oświetleniu.'}
+                        {videoCodec === 'H.265' && 'HEVC wykorzystuje sprzętowe jednostki NVENC i Apple Silicon Media Engine, znacznie skracając czas renderowania.'}
+                        {videoCodec === 'VP9' && 'VP9 to format rekomendowany do publikacji internetowej z dźwiękiem Opus 48 kHz.'}
+                        {videoCodec === 'H.264' && 'High Profile AVC gwarantuje zgodność z niemal każdym telewizorem, telefonem i odtwarzaczem.'}
+                        {videoCodec === 'AVC_Master_High' && 'Profil Master AVC High 5.1 z bitrate do 100 Mbps — idealny do archiwizacji w jakości master.'}
+                        {videoCodec === 'MediaRecorder_CPU' && 'Uniwersalny potok Canvas + MediaRecorder działający nawet bez sprzętowych enkoderów WebCodecs.'}
                         {videoCodec === 'auto' && 'Inteligentna analiza bada możliwości Twojej karty graficznej i wybiera optymalną kombinację jakości do czasu renderowania.'}
                       </p>
                     </div>
 
-                    <div className="flex items-center justify-between text-[10px] font-mono text-[var(--ink-muted)] pt-2 border-t border-[var(--border-subtle)] mt-2">
+                    <div className="flex items-center justify-between text-[10px] font-mono text-zinc-500 pt-2 border-t border-[#27272a] mt-2">
                       <span>Przestrzeń barw: Rec.709 Broadcast</span>
                       <span>Tryb: VBR Adaptive</span>
                     </div>
@@ -1890,10 +1891,10 @@ export function ExportView({ project, onUpdateProject, onNavigateTab, onResetPro
 
       {/* In-Flight Real Progress View */}
       {isExporting && (
-        <div className="bg-[var(--bg-atelier)] border border-[var(--gold-primary)]/50 rounded-2xl p-6 sm:p-10 shadow-2xl space-y-8 my-2">
+        <div className="bg-[#18181b] border border-[#00e5cc]/50 rounded-2xl p-6 sm:p-10 shadow-2xl space-y-8 my-2 tabular-nums">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <span className="text-xs uppercase text-[var(--gold-primary)] font-bold tracking-wider flex items-center gap-2 font-mono">
+              <span className="text-xs uppercase text-[#00e5cc] font-bold tracking-wider flex items-center gap-2 font-mono">
                 <Loader2 className="w-3.5 h-3.5 animate-spin" />
                 EKSPORT W TOKU
               </span>
@@ -1916,7 +1917,7 @@ export function ExportView({ project, onUpdateProject, onNavigateTab, onResetPro
             <span className="text-6xl sm:text-7xl font-extrabold text-white tracking-tight font-mono block">
               {progress?.percent || 0}%
             </span>
-            <span className="text-sm font-mono text-[#AAA] block">
+            <span className="text-sm font-mono text-zinc-400 block">
               {progress?.currentClipIndex
                 ? `Klip ${progress.currentClipIndex} z ${progress.totalClips || totalClipsCount} • ${progress.currentClipName || ''}`
                 : `Przetwarzanie sekwencji (${totalClipsCount} ujęć)`}
@@ -1924,15 +1925,15 @@ export function ExportView({ project, onUpdateProject, onNavigateTab, onResetPro
           </div>
 
           {/* Real progress bar */}
-          <div className="h-3 w-full bg-[var(--bg-subtle)] rounded-full overflow-hidden p-0.5 border border-[var(--border-subtle)]">
+          <div className="h-3 w-full bg-[#141417] rounded-full overflow-hidden p-0.5 border border-[#27272a]">
             <div 
-              className="h-full bg-gradient-to-r from-[var(--gold-dark)] via-[var(--gold-primary)] to-[var(--gold-bright)] rounded-full transition-all duration-200"
+              className="h-full bg-gradient-to-r from-[#00b8a3] via-[#00e5cc] to-[#5efce8] rounded-full transition-all duration-200"
               style={{ width: `${progress?.percent || 0}%` }}
             />
           </div>
 
           {/* Real Engine Stage Indicators */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2 pt-2 border-t border-[#202024] text-xs font-mono">
+          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2 pt-2 border-t border-[#27272a] text-xs font-mono">
             {STAGES_DISPLAY.map(st => {
               const status = getStageVisualStatus(st.id);
               return (
@@ -1942,8 +1943,8 @@ export function ExportView({ project, onUpdateProject, onNavigateTab, onResetPro
                     status === 'DONE'
                       ? 'bg-emerald-950/30 border-emerald-800/50 text-emerald-400'
                       : (status === 'ACTIVE'
-                        ? 'bg-[#2A2414] border-[#D4AF37] text-[#E5C158] font-bold animate-pulse shadow-[0_0_10px_rgba(212,175,55,0.2)]'
-                        : 'bg-[#161619] border-[#222226] text-[#666670]')
+                        ? 'bg-[#00e5cc]/15 border-[#00e5cc] text-[#00e5cc] font-bold animate-pulse shadow-[0_0_10px_rgba(0,229,204,0.2)]'
+                        : 'bg-[#141417] border-[#27272a] text-zinc-500')
                   }`}
                 >
                   <span>{st.icon}</span>
@@ -1955,28 +1956,28 @@ export function ExportView({ project, onUpdateProject, onNavigateTab, onResetPro
           </div>
 
           {/* Live Metrics */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs font-mono bg-[#16161A] p-4 rounded-xl border border-[#24242A]">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs font-mono bg-[#141417] p-4 rounded-xl border border-[#27272a]">
             <div>
-              <span className="text-[#777782] block text-[10px] uppercase">Klatki:</span>
+              <span className="text-zinc-500 block text-[10px] uppercase">Klatki:</span>
               <span className="text-white font-bold mt-0.5 block">
                 {progress?.currentFrame || 0} / {progress?.totalFrames || 0}
               </span>
             </div>
             <div>
-              <span className="text-[#777782] block text-[10px] uppercase">Prędkość / FPS:</span>
+              <span className="text-zinc-500 block text-[10px] uppercase">Prędkość / FPS:</span>
               <span className="text-white font-bold mt-0.5 block">
                 {progress?.fps || 0} FPS
               </span>
             </div>
             <div>
-              <span className="text-[#777782] block text-[10px] uppercase">Czas pracy:</span>
+              <span className="text-zinc-500 block text-[10px] uppercase">Czas pracy:</span>
               <span className="text-white font-bold mt-0.5 block">
                 {progress?.elapsedSeconds || 0}s
               </span>
             </div>
             <div>
-              <span className="text-[#777782] block text-[10px] uppercase">Pozostały czas (ETA):</span>
-              <span className="text-[#D4AF37] font-bold mt-0.5 block">
+              <span className="text-zinc-500 block text-[10px] uppercase">Pozostały czas (ETA):</span>
+              <span className="text-[#00e5cc] font-bold mt-0.5 block">
                 {progress?.etaSeconds ? `~${progress.etaSeconds}s` : 'Obliczanie...'}
               </span>
             </div>
@@ -2076,55 +2077,55 @@ export function ExportView({ project, onUpdateProject, onNavigateTab, onResetPro
                 <button
                   type="button"
                   onClick={handlePlayResult}
-                  className="w-16 h-16 rounded-full bg-gradient-to-tr from-[#C29B27] via-[#D4AF37] to-[#FDE047] text-black flex items-center justify-center shadow-[0_0_30px_rgba(212,175,55,0.7)] hover:scale-110 active:scale-95 transition-transform pointer-events-auto cursor-pointer"
+                  className="w-16 h-16 rounded-full bg-[#00e5cc] hover:bg-[#14f3db] text-[#09090b] flex items-center justify-center shadow-[0_0_25px_rgba(0,229,204,0.45)] hover:scale-110 active:scale-95 transition-transform pointer-events-auto cursor-pointer"
                   title="Kliknij, aby odtworzyć film"
                 >
-                  <Play className="w-7 h-7 fill-black ml-1" />
+                  <Play className="w-7 h-7 fill-[#09090b] ml-1" />
                 </button>
               </div>
             )}
           </div>
 
           {/* Technical Specs Summary */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3 text-xs font-mono bg-[#16161A] p-4 rounded-xl border border-[#24242A]">
+          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3 text-xs font-mono bg-[#141417] p-4 rounded-xl border border-[#27272a] tabular-nums">
             <div className="col-span-2">
-              <span className="text-[#777782] block text-[10px] uppercase">Nazwa pliku:</span>
+              <span className="text-zinc-500 block text-[10px] uppercase">Nazwa pliku:</span>
               <span className="text-white font-bold mt-0.5 block truncate" title={output.fileName}>
                 {output.fileName}
               </span>
             </div>
 
             <div>
-              <span className="text-[#777782] block text-[10px] uppercase">Rozmiar:</span>
+              <span className="text-zinc-500 block text-[10px] uppercase">Rozmiar:</span>
               <span className="text-white font-bold mt-0.5 block">
                 {formatSize(output.sizeBytes)}
               </span>
             </div>
 
             <div>
-              <span className="text-[#777782] block text-[10px] uppercase">Czas trwania:</span>
+              <span className="text-zinc-500 block text-[10px] uppercase">Czas trwania:</span>
               <span className="text-white font-bold mt-0.5 block">
                 {formatDuration(output.duration)}
               </span>
             </div>
 
             <div>
-              <span className="text-[#777782] block text-[10px] uppercase">Rozdzielczość:</span>
+              <span className="text-zinc-500 block text-[10px] uppercase">Rozdzielczość:</span>
               <span className="text-white font-bold mt-0.5 block">
                 {output.width} × {output.height}
               </span>
             </div>
 
             <div>
-              <span className="text-[#777782] block text-[10px] uppercase">Płynność (FPS):</span>
+              <span className="text-zinc-500 block text-[10px] uppercase">Płynność (FPS):</span>
               <span className="text-white font-bold mt-0.5 block">
                 {output.fps} FPS
               </span>
             </div>
 
             <div>
-              <span className="text-[#777782] block text-[10px] uppercase">Format & Audio:</span>
-              <span className="text-[#D4AF37] font-bold mt-0.5 block">
+              <span className="text-zinc-500 block text-[10px] uppercase">Format & Audio:</span>
+              <span className="text-[#00e5cc] font-bold mt-0.5 block">
                 {output.videoCodec} / {output.audioCodec}
               </span>
             </div>
@@ -2134,15 +2135,15 @@ export function ExportView({ project, onUpdateProject, onNavigateTab, onResetPro
           <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 pt-2">
             <button
               onClick={handlePlayResult}
-              className="px-4 py-3 bg-zinc-900 hover:bg-zinc-800 text-white border border-zinc-800 font-medium text-xs rounded-xl transition-all flex items-center justify-center gap-2 cursor-pointer min-h-[44px]"
+              className="px-4 py-3 bg-[#18181b] hover:bg-[#1f1f23] text-white border border-[#27272a] font-medium text-xs rounded-xl transition-all flex items-center justify-center gap-2 cursor-pointer min-h-[44px]"
             >
-              <Play className="w-4 h-4 text-indigo-400" />
+              <Play className="w-4 h-4 text-[#00e5cc]" />
               <span>ODTWÓRZ</span>
             </button>
 
             <button
               onClick={handleSaveOutput}
-              className="px-4 py-3 btn-primary text-white font-semibold text-xs rounded-xl transition-all shadow-lg flex items-center justify-center gap-2 cursor-pointer min-h-[44px]"
+              className="px-4 py-3 bg-[#00e5cc] hover:bg-[#14f3db] text-[#09090b] font-bold text-xs rounded-xl transition-all shadow-lg shadow-[#00e5cc]/20 flex items-center justify-center gap-2 cursor-pointer min-h-[44px]"
             >
               <Download className="w-4 h-4" />
               <span>POBIERZ PLIK</span>
@@ -2151,11 +2152,11 @@ export function ExportView({ project, onUpdateProject, onNavigateTab, onResetPro
             <button
               onClick={() => handleUploadToGoogleDrive()}
               disabled={isUploadingToDrive}
-              className="px-4 py-3 bg-zinc-900 hover:bg-zinc-800 text-white border border-zinc-700/80 hover:border-indigo-500/60 font-semibold text-xs rounded-xl transition-all flex items-center justify-center gap-2 cursor-pointer min-h-[44px] disabled:opacity-50"
+              className="px-4 py-3 bg-[#18181b] hover:bg-[#1f1f23] text-white border border-[#27272a] hover:border-[#00e5cc]/50 font-semibold text-xs rounded-xl transition-all flex items-center justify-center gap-2 cursor-pointer min-h-[44px] disabled:opacity-50"
               title="Zapisz gotowy film bezpośrednio na Dysku Google"
             >
               {isUploadingToDrive ? (
-                <Loader2 className="w-4 h-4 animate-spin text-indigo-400" />
+                <Loader2 className="w-4 h-4 animate-spin text-[#00e5cc]" />
               ) : (
                 <GoogleDriveIcon className="w-4 h-4" />
               )}
@@ -2164,7 +2165,7 @@ export function ExportView({ project, onUpdateProject, onNavigateTab, onResetPro
 
             <button
               onClick={handleShareOutput}
-              className="px-4 py-3 bg-zinc-900 hover:bg-zinc-800 text-white border border-zinc-800 font-medium text-xs rounded-xl transition-all flex items-center justify-center gap-2 cursor-pointer min-h-[44px]"
+              className="px-4 py-3 bg-[#18181b] hover:bg-[#1f1f23] text-white border border-[#27272a] font-medium text-xs rounded-xl transition-all flex items-center justify-center gap-2 cursor-pointer min-h-[44px]"
             >
               <Share2 className="w-4 h-4 text-emerald-400" />
               <span>UDOSTĘPNIJ</span>
@@ -2178,7 +2179,7 @@ export function ExportView({ project, onUpdateProject, onNavigateTab, onResetPro
                   onNavigateTab('project');
                 }
               }}
-              className="px-4 py-3 bg-zinc-900 hover:bg-rose-950/40 text-zinc-400 hover:text-rose-400 border border-zinc-800 hover:border-rose-900/40 font-medium text-xs rounded-xl transition-all flex items-center justify-center gap-2 cursor-pointer min-h-[44px]"
+              className="px-4 py-3 bg-[#18181b] hover:bg-rose-950/40 text-zinc-400 hover:text-rose-400 border border-[#27272a] hover:border-rose-900/40 font-medium text-xs rounded-xl transition-all flex items-center justify-center gap-2 cursor-pointer min-h-[44px]"
             >
               <RotateCcw className="w-4 h-4" />
               <span>NOWY PROJEKT</span>
@@ -2186,8 +2187,8 @@ export function ExportView({ project, onUpdateProject, onNavigateTab, onResetPro
           </div>
 
           {driveExportLink && (
-            <div className="mt-3 p-3 rounded-xl bg-indigo-950/40 border border-indigo-500/30 flex items-center justify-between animate-fadeIn text-xs">
-              <div className="flex items-center gap-2 text-indigo-300">
+            <div className="mt-3 p-3 rounded-xl bg-[#00e5cc]/10 border border-[#00e5cc]/30 flex items-center justify-between animate-fadeIn text-xs">
+              <div className="flex items-center gap-2 text-[#00e5cc]">
                 <GoogleDriveIcon className="w-4 h-4 shrink-0" />
                 <span>Film został zapisany na Twoim Dysku Google!</span>
               </div>
@@ -2195,7 +2196,7 @@ export function ExportView({ project, onUpdateProject, onNavigateTab, onResetPro
                 href={driveExportLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-medium transition-colors"
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#00e5cc] hover:bg-[#14f3db] text-[#09090b] font-bold transition-colors"
               >
                 <span>Otwórz na Dysku</span>
                 <ExternalLink className="w-3.5 h-3.5" />
@@ -2206,22 +2207,22 @@ export function ExportView({ project, onUpdateProject, onNavigateTab, onResetPro
       )}
 
       {/* PERSISTENT SAVED VIDEOS GALLERY ON SITE */}
-      <div className="bg-[#121217] border border-[#2B2822] rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#25221C] pb-4">
+      <div className="bg-[#18181b] border border-[#27272a] rounded-2xl p-6 sm:p-7 shadow-2xl space-y-6">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#27272a] pb-4">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-[#D4AF37]/10 border border-[#D4AF37]/30 flex items-center justify-center text-[#D4AF37]">
-              <HardDrive className="w-5 h-5 text-[#D4AF37]" />
+            <div className="w-10 h-10 rounded-xl bg-[#00e5cc]/10 border border-[#00e5cc]/30 flex items-center justify-center text-[#00e5cc]">
+              <HardDrive className="w-5 h-5 text-[#00e5cc]" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h3 className="text-base font-bold text-white tracking-tight font-cinematic">
+                <h3 className="text-base font-bold text-white tracking-tight">
                   Zapisane Filmy na Stronie
                 </h3>
-                <span className="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-[#D4AF37]/15 text-[#FDE047] border border-[#D4AF37]/30">
+                <span className="px-2.5 py-0.5 rounded-md text-xs font-mono font-bold bg-[#00e5cc]/15 text-[#00e5cc] border border-[#00e5cc]/30 tabular-nums">
                   {savedVideos.length} {savedVideos.length === 1 ? 'film' : (savedVideos.length >= 2 && savedVideos.length <= 4 ? 'filmy' : 'filmów')}
                 </span>
               </div>
-              <p className="text-xs text-[#8E8A82] font-mono mt-0.5">
+              <p className="text-xs text-zinc-400 font-mono mt-0.5">
                 Bezpieczna pamięć lokalna IndexedDB w Twojej przeglądarce. Filmy nie znikają po odświeżeniu strony.
               </p>
             </div>
@@ -2229,7 +2230,7 @@ export function ExportView({ project, onUpdateProject, onNavigateTab, onResetPro
 
           <button
             onClick={() => loadSavedVideos()}
-            className="flex items-center gap-1.5 px-3 py-1.5 bg-[#1A1A22] hover:bg-[#252530] text-[#AAA] hover:text-white border border-[#33333E] rounded-xl text-xs font-mono transition-colors cursor-pointer self-start sm:self-auto min-h-[36px]"
+            className="flex items-center gap-1.5 px-3 py-1.5 bg-[#141417] hover:bg-[#1f1f23] text-zinc-300 hover:text-white border border-[#27272a] rounded-xl text-xs font-mono transition-colors cursor-pointer self-start sm:self-auto min-h-[36px]"
             title="Odśwież listę zapisanych filmów"
           >
             <RefreshCw className="w-3.5 h-3.5" />
@@ -2238,14 +2239,14 @@ export function ExportView({ project, onUpdateProject, onNavigateTab, onResetPro
         </div>
 
         {savedVideos.length === 0 ? (
-          <div className="p-8 rounded-2xl bg-[#16161D]/50 border border-dashed border-[#2E2E38] text-center space-y-3">
-            <div className="w-12 h-12 rounded-full bg-[#1F1F28] flex items-center justify-center mx-auto text-[#777785]">
+          <div className="p-8 rounded-2xl bg-[#141417] border border-dashed border-[#27272a] text-center space-y-3">
+            <div className="w-12 h-12 rounded-full bg-[#18181b] border border-[#27272a] flex items-center justify-center mx-auto text-zinc-500">
               <FileVideo className="w-6 h-6" />
             </div>
             <div className="max-w-md mx-auto space-y-1">
               <p className="text-sm font-semibold text-white">Brak wyrenderowanych filmów na tej stronie</p>
-              <p className="text-xs text-[#7F7F8C] leading-relaxed">
-                Gdy klikniesz <span className="text-[#D4AF37] font-semibold">„ROZPOCZNIJ EKSPORT”</span> lub dodasz zadanie do kolejki, każdy ukończony film zostanie trwale zapisany w pamięci Twojej przeglądarki i będzie dostępny tutaj do natychmiastowego odtworzenia, pobrania oraz ponownego wykorzystania.
+              <p className="text-xs text-zinc-400 leading-relaxed">
+                Gdy klikniesz <span className="text-[#00e5cc] font-semibold">„ROZPOCZNIJ EKSPORT”</span> lub dodasz zadanie do kolejki, każdy ukończony film zostanie trwale zapisany w pamięci Twojej przeglądarki i będzie dostępny tutaj do odtworzenia, pobrania oraz ponownego użycia.
               </p>
             </div>
           </div>
@@ -2263,13 +2264,13 @@ export function ExportView({ project, onUpdateProject, onNavigateTab, onResetPro
               return (
                 <div
                   key={video.id}
-                  className="bg-zinc-900 border border-zinc-800 hover:border-zinc-700 rounded-2xl p-4.5 flex flex-col justify-between gap-4 transition-all shadow-lg hover:shadow-xl group"
+                  className="bg-[#141417] border border-[#27272a] hover:border-[#00e5cc]/40 rounded-2xl p-4 flex flex-col justify-between gap-4 transition-all shadow-lg group tabular-nums"
                 >
                   <div className="space-y-3">
                     {/* Header: Title and Delete */}
                     <div className="flex items-start justify-between gap-2">
                       <div className="flex items-center gap-2 min-w-0">
-                        <Film className="w-4 h-4 text-indigo-400 shrink-0" />
+                        <Film className="w-4 h-4 text-[#00e5cc] shrink-0" />
                         <h4 className="text-xs font-semibold text-zinc-100 truncate" title={video.title || video.fileName}>
                           {video.title || video.fileName}
                         </h4>
@@ -2284,7 +2285,7 @@ export function ExportView({ project, onUpdateProject, onNavigateTab, onResetPro
                     </div>
 
                     {/* Technical metadata */}
-                    <div className="grid grid-cols-2 gap-2 text-[10.5px] font-mono bg-zinc-950 p-2.5 rounded-xl border border-zinc-800">
+                    <div className="grid grid-cols-2 gap-2 text-[10.5px] font-mono bg-[#18181b] p-2.5 rounded-xl border border-[#27272a]">
                       <div>
                         <span className="text-zinc-500 block text-[9.5px]">Rozdzielczość:</span>
                         <span className="text-zinc-200 font-semibold">{video.resolution || `${video.width}×${video.height}`}</span>
@@ -2295,7 +2296,7 @@ export function ExportView({ project, onUpdateProject, onNavigateTab, onResetPro
                       </div>
                       <div>
                         <span className="text-zinc-500 block text-[9.5px]">Czas trwania:</span>
-                        <span className="text-indigo-400 font-semibold">{formatDuration(video.duration)}</span>
+                        <span className="text-[#00e5cc] font-semibold">{formatDuration(video.duration)}</span>
                       </div>
                       <div>
                         <span className="text-zinc-500 block text-[9.5px]">Rozmiar pliku:</span>
@@ -2305,24 +2306,24 @@ export function ExportView({ project, onUpdateProject, onNavigateTab, onResetPro
 
                     <div className="flex items-center justify-between text-[10px] text-zinc-500 font-mono px-1">
                       <span>{videoDate}</span>
-                      <span className="text-indigo-400 font-semibold">{video.videoCodec || 'H.264'}</span>
+                      <span className="text-[#00e5cc] font-semibold">{video.videoCodec || 'H.264'}</span>
                     </div>
                   </div>
 
                   {/* Actions */}
-                  <div className="grid grid-cols-4 gap-2 pt-2 border-t border-zinc-800">
+                  <div className="grid grid-cols-4 gap-2 pt-2 border-t border-[#27272a]">
                     <button
                       onClick={() => handlePlaySavedVideo(video)}
-                      className="px-2 py-2 bg-zinc-800 hover:bg-zinc-700 text-white rounded-xl text-xs font-medium transition-all flex items-center justify-center gap-1 cursor-pointer min-h-[38px]"
+                      className="px-2 py-2 bg-[#18181b] hover:bg-[#1f1f23] text-white border border-[#27272a] rounded-xl text-xs font-medium transition-all flex items-center justify-center gap-1 cursor-pointer min-h-[38px]"
                       title="Odtwórz w oknie podglądu"
                     >
-                      <Play className="w-3.5 h-3.5 text-indigo-400" />
+                      <Play className="w-3.5 h-3.5 text-[#00e5cc]" />
                       <span>Graj</span>
                     </button>
 
                     <button
                       onClick={() => handleDownloadSavedVideo(video)}
-                      className="px-2 py-2 bg-zinc-800 hover:bg-zinc-700 text-white rounded-xl text-xs font-medium transition-all flex items-center justify-center gap-1 cursor-pointer min-h-[38px]"
+                      className="px-2 py-2 bg-[#18181b] hover:bg-[#1f1f23] text-white border border-[#27272a] rounded-xl text-xs font-medium transition-all flex items-center justify-center gap-1 cursor-pointer min-h-[38px]"
                       title="Pobierz plik wideo na dysk"
                     >
                       <Download className="w-3.5 h-3.5 text-zinc-300" />
@@ -2332,7 +2333,7 @@ export function ExportView({ project, onUpdateProject, onNavigateTab, onResetPro
                     <button
                       onClick={() => handleUploadToGoogleDrive(video.blob, video.fileName)}
                       disabled={isUploadingToDrive}
-                      className="px-2 py-2 bg-zinc-800 hover:bg-zinc-700 text-white border border-zinc-700/60 rounded-xl text-xs font-medium transition-all flex items-center justify-center gap-1 cursor-pointer min-h-[38px] disabled:opacity-50"
+                      className="px-2 py-2 bg-[#18181b] hover:bg-[#1f1f23] text-white border border-[#27272a] rounded-xl text-xs font-medium transition-all flex items-center justify-center gap-1 cursor-pointer min-h-[38px] disabled:opacity-50"
                       title="Prześlij ten wyrenderowany film na Dysk Google"
                     >
                       <GoogleDriveIcon className="w-3.5 h-3.5" />
@@ -2341,10 +2342,10 @@ export function ExportView({ project, onUpdateProject, onNavigateTab, onResetPro
 
                     <button
                       onClick={() => handleAddSavedVideoToProject(video)}
-                      className="px-2 py-2 bg-zinc-800 hover:bg-indigo-600/40 text-white rounded-xl text-xs font-medium transition-all flex items-center justify-center gap-1 cursor-pointer min-h-[38px]"
+                      className="px-2 py-2 bg-[#18181b] hover:bg-[#00e5cc]/15 hover:border-[#00e5cc]/40 text-white border border-[#27272a] rounded-xl text-xs font-medium transition-all flex items-center justify-center gap-1 cursor-pointer min-h-[38px]"
                       title="Dodaj ten film z powrotem do biblioteki mediów w projekcie"
                     >
-                      <Layers className="w-3.5 h-3.5 text-indigo-300" />
+                      <Layers className="w-3.5 h-3.5 text-[#00e5cc]" />
                       <span>Media</span>
                     </button>
                   </div>
@@ -2357,11 +2358,11 @@ export function ExportView({ project, onUpdateProject, onNavigateTab, onResetPro
 
       {/* Serial Export Queue Panel */}
       {queueTasks.length > 0 && (
-        <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-5 shadow-xl space-y-4">
-          <div className="flex items-center justify-between border-b border-zinc-800 pb-3">
+        <div className="bg-[#18181b] border border-[#27272a] rounded-2xl p-5 shadow-xl space-y-4 tabular-nums">
+          <div className="flex items-center justify-between border-b border-[#27272a] pb-3">
             <div className="flex items-center gap-2">
-              <Layers className="w-4 h-4 text-indigo-400" />
-              <h3 className="text-xs font-semibold text-indigo-300 uppercase tracking-wider font-mono">
+              <Layers className="w-4 h-4 text-[#00e5cc]" />
+              <h3 className="text-xs font-semibold text-[#00e5cc] uppercase tracking-wider font-mono">
                 Seryjna Kolejka Eksportu ({queueTasks.length})
               </h3>
             </div>
@@ -2381,22 +2382,22 @@ export function ExportView({ project, onUpdateProject, onNavigateTab, onResetPro
                 key={task.id} 
                 className={`p-4 rounded-xl border transition-all ${
                   task.status === 'processing'
-                    ? 'bg-zinc-950 border-indigo-500 shadow-lg shadow-indigo-500/20'
+                    ? 'bg-[#141417] border-[#00e5cc] shadow-lg shadow-[#00e5cc]/10'
                     : task.status === 'completed'
                     ? 'bg-emerald-950/20 border-emerald-900/50'
                     : task.status === 'failed'
                     ? 'bg-rose-950/20 border-rose-900/50'
-                    : 'bg-zinc-950 border-zinc-800'
+                    : 'bg-[#141417] border-[#27272a]'
                 }`}
               >
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div>
-                    <div className="flex items-center gap-2">
+                    <div className="flex items-center gap-2 flex-wrap">
                       <span className="text-xs font-semibold text-white">{task.title}</span>
                       <span className="text-[10px] text-zinc-400 font-mono">({task.projectName})</span>
-                      <span className={`px-2 py-0.5 text-[10px] font-mono font-semibold rounded-full ${
+                      <span className={`px-2 py-0.5 text-[10px] font-mono font-semibold rounded-md ${
                         task.status === 'processing'
-                          ? 'bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 animate-pulse'
+                          ? 'bg-[#00e5cc]/15 text-[#00e5cc] border border-[#00e5cc]/40 animate-pulse'
                           : task.status === 'completed'
                           ? 'bg-emerald-950/60 text-emerald-400 border border-emerald-800/60'
                           : task.status === 'failed'
@@ -2431,7 +2432,7 @@ export function ExportView({ project, onUpdateProject, onNavigateTab, onResetPro
                     {task.status === 'queued' && (
                       <button
                         onClick={() => exportQueueService.removeTask(task.id)}
-                        className="px-3 py-1.5 bg-[#222228] hover:bg-rose-950/40 text-[#AAA] hover:text-rose-300 border border-[#33333E] text-xs rounded-lg transition-colors cursor-pointer min-h-[36px]"
+                        className="px-3 py-1.5 bg-[#18181b] hover:bg-rose-950/40 text-zinc-400 hover:text-rose-300 border border-[#27272a] text-xs rounded-lg transition-colors cursor-pointer min-h-[36px]"
                       >
                         Usuń
                       </button>
@@ -2449,9 +2450,9 @@ export function ExportView({ project, onUpdateProject, onNavigateTab, onResetPro
                     {task.status === 'completed' && task.output && (
                       <button
                         onClick={() => videoExportService.saveOutput(task.output!)}
-                        className="px-3 py-1.5 bg-[#D4AF37] hover:bg-[#E5C158] text-black font-extrabold text-xs rounded-lg transition-colors shadow-md flex items-center gap-1 cursor-pointer min-h-[36px]"
+                        className="px-3 py-1.5 bg-[#00e5cc] hover:bg-[#14f3db] text-[#09090b] font-extrabold text-xs rounded-lg transition-colors shadow-md flex items-center gap-1 cursor-pointer min-h-[36px]"
                       >
-                        <Download className="w-3.5 h-3.5 fill-black" />
+                        <Download className="w-3.5 h-3.5" />
                         <span>Pobierz MP4</span>
                       </button>
                     )}
@@ -2460,14 +2461,14 @@ export function ExportView({ project, onUpdateProject, onNavigateTab, onResetPro
 
                 {/* Progress bar for active task */}
                 {task.status === 'processing' && task.progress && (
-                  <div className="mt-3 space-y-1.5 pt-2 border-t border-[#2B2416]">
+                  <div className="mt-3 space-y-1.5 pt-2 border-t border-[#27272a]">
                     <div className="flex items-center justify-between text-xs font-mono">
-                      <span className="text-[#D4AF37]">{task.progress.statusMessage}</span>
+                      <span className="text-[#00e5cc]">{task.progress.statusMessage}</span>
                       <span className="text-white font-bold">{task.progress.percent}%</span>
                     </div>
-                    <div className="h-2 w-full bg-[#1A1A1E] rounded-full overflow-hidden border border-[#2E2E36]">
+                    <div className="h-2 w-full bg-[#18181b] rounded-full overflow-hidden border border-[#27272a]">
                       <div 
-                        className="h-full bg-gradient-to-r from-[#B8942A] to-[#FDE047] transition-all duration-150"
+                        className="h-full bg-gradient-to-r from-[#00b8a3] to-[#00e5cc] transition-all duration-150"
                         style={{ width: `${task.progress.percent}%` }}
                       />
                     </div>

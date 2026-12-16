@@ -113,43 +113,43 @@ export const SettingsDiagnosticsView: React.FC<SettingsDiagnosticsViewProps> = (
           </span>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 font-mono">
-          <div className="bg-[#16161A] p-4 rounded-xl border border-[#24242A]">
-            <span className="text-[#888892] block text-[10px] uppercase">Płynność UI (FPS):</span>
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 font-mono tabular-nums">
+          <div className="bg-[#141417] p-4 rounded-xl border border-[#27272a]">
+            <span className="text-zinc-400 block text-[10px] uppercase">Płynność UI (FPS):</span>
             <span className={`text-2xl font-bold mt-1 block ${
               metrics.uiFps >= 50 ? 'text-emerald-400' : (metrics.uiFps >= 30 ? 'text-amber-400' : 'text-rose-400')
             }`}>
               {metrics.uiFps} FPS
             </span>
-            <span className="text-[10px] text-[#777] mt-0.5 block">Śr. klatka: {metrics.averageFrameTimeMs} ms</span>
+            <span className="text-[10px] text-zinc-500 mt-0.5 block">Śr. klatka: {metrics.averageFrameTimeMs} ms</span>
           </div>
 
-          <div className="bg-[#16161A] p-4 rounded-xl border border-[#24242A]">
-            <span className="text-[#888892] block text-[10px] uppercase">Pominięte klatki:</span>
+          <div className="bg-[#141417] p-4 rounded-xl border border-[#27272a]">
+            <span className="text-zinc-400 block text-[10px] uppercase">Pominięte klatki:</span>
             <span className={`text-2xl font-bold mt-1 block ${
               metrics.droppedFramesCount === 0 ? 'text-emerald-400' : 'text-amber-400'
             }`}>
               {metrics.droppedFramesCount}
             </span>
-            <span className="text-[10px] text-[#777] mt-0.5 block">z {metrics.totalFramesSampled} klatek</span>
+            <span className="text-[10px] text-zinc-500 mt-0.5 block">z {metrics.totalFramesSampled} klatek</span>
           </div>
 
-          <div className="bg-[#16161A] p-4 rounded-xl border border-[#24242A]">
-            <span className="text-[#888892] block text-[10px] uppercase">Zużycie RAM (JS Heap):</span>
+          <div className="bg-[#141417] p-4 rounded-xl border border-[#27272a]">
+            <span className="text-zinc-400 block text-[10px] uppercase">Zużycie RAM (JS Heap):</span>
             <span className="text-2xl font-bold mt-1 block text-white">
               {hw?.memoryMb ? `${hw.memoryMb.used} MB` : 'Dostępna'}
             </span>
-            <span className="text-[10px] text-[#777] mt-0.5 block">
+            <span className="text-[10px] text-zinc-500 mt-0.5 block">
               {hw?.memoryMb ? `Limit: ${hw.memoryMb.limit} MB` : 'Standardowa'}
             </span>
           </div>
 
-          <div className="bg-[#16161A] p-4 rounded-xl border border-[#24242A]">
-            <span className="text-[#888892] block text-[10px] uppercase">Akceleracja GPU:</span>
+          <div className="bg-[#141417] p-4 rounded-xl border border-[#27272a]">
+            <span className="text-zinc-400 block text-[10px] uppercase">Akceleracja GPU:</span>
             <span className={`text-2xl font-bold mt-1 block ${hw?.gpuAvailable ? 'text-emerald-400' : 'text-rose-400'}`}>
               {hw?.gpuAvailable ? 'DOSTĘPNA' : 'BRAK'}
             </span>
-            <span className="text-[10px] text-[#777] mt-0.5 block truncate" title={hw?.gpuRenderer}>
+            <span className="text-[10px] text-zinc-500 mt-0.5 block truncate" title={hw?.gpuRenderer}>
               {hw?.webgl2Supported ? 'WebGL 2.0' : 'WebGL'}
             </span>
           </div>
@@ -253,7 +253,7 @@ export const SettingsDiagnosticsView: React.FC<SettingsDiagnosticsViewProps> = (
           <button
             onClick={handleRunEngineTest}
             disabled={isTestingEngine}
-            className="flex items-center gap-2 px-6 py-2.5 bg-[#00e5cc] hover:bg-[#00c5b5] text-black font-extrabold text-xs rounded-xl transition-all shadow-md cursor-pointer disabled:opacity-50 self-start sm:self-auto uppercase tracking-wider min-h-[44px]"
+            className="flex items-center gap-2 px-6 py-2.5 bg-[#00e5cc] hover:bg-[#14f3db] text-[#09090b] font-extrabold text-xs rounded-xl transition-all shadow-md cursor-pointer disabled:opacity-50 self-start sm:self-auto uppercase tracking-wider min-h-[44px]"
           >
             {isTestingEngine ? (
               <>
@@ -262,7 +262,7 @@ export const SettingsDiagnosticsView: React.FC<SettingsDiagnosticsViewProps> = (
               </>
             ) : (
               <>
-                <Play className="w-4 h-4 fill-black" />
+                <Play className="w-4 h-4 fill-[#09090b]" />
                 <span>URUCHOM TEST</span>
               </>
             )}
@@ -270,7 +270,7 @@ export const SettingsDiagnosticsView: React.FC<SettingsDiagnosticsViewProps> = (
         </div>
 
         {testResult && (
-          <div className={`p-4 rounded-xl border text-xs font-mono ${
+          <div className={`p-4 rounded-xl border text-xs font-mono tabular-nums ${
             testResult.success 
               ? 'bg-emerald-950/20 border-emerald-800/40 text-emerald-300' 
               : 'bg-rose-950/20 border-rose-800/40 text-rose-300'
@@ -282,7 +282,7 @@ export const SettingsDiagnosticsView: React.FC<SettingsDiagnosticsViewProps> = (
                 <XCircle className="w-4 h-4 text-rose-400" />
               )}
               <span>{testResult.success ? 'TEST SILNIKA ZALICZONY POMYŚLNIE' : 'TEST SILNIKA NIEPOWIODŁY'}</span>
-              <span className="text-[#888] font-normal">({testResult.durationMs} ms)</span>
+              <span className="text-zinc-400 font-normal">({testResult.durationMs} ms)</span>
             </div>
             <p className="text-[11px] opacity-90">{testResult.details}</p>
           </div>
@@ -304,9 +304,9 @@ export const SettingsDiagnosticsView: React.FC<SettingsDiagnosticsViewProps> = (
         <div className="flex items-center gap-3">
           <button
             onClick={onClearCache}
-            className="flex items-center gap-1.5 px-4 py-2.5 bg-[#18181C] hover:bg-[#24242A] text-white border border-[#2E2E36] rounded-xl text-xs font-semibold transition-colors cursor-pointer min-h-[44px]"
+            className="flex items-center gap-1.5 px-4 py-2.5 bg-[#141417] hover:bg-zinc-800 text-white border border-[#27272a] rounded-xl text-xs font-semibold transition-colors cursor-pointer min-h-[44px]"
           >
-            <RefreshCw className="w-3.5 h-3.5" />
+            <RefreshCw className="w-3.5 h-3.5 text-[#00e5cc]" />
             <span>Wyczyść cache</span>
           </button>
 

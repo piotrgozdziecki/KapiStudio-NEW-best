@@ -140,54 +140,54 @@ export function TitleCardModal({
 
   return (
     <div className="fixed inset-0 z-[120] flex items-center justify-center bg-black/85 backdrop-blur-md p-3 sm:p-6 animate-in fade-in duration-200">
-      <div className="w-full max-w-4xl bg-[#0e111a] border border-[#23293b] rounded-2xl shadow-2xl flex flex-col max-h-[92vh] overflow-hidden text-slate-100">
+      <div className="w-full max-w-4xl bg-[#18181b] border border-[#27272a] rounded-2xl shadow-2xl flex flex-col max-h-[92vh] overflow-hidden text-zinc-100">
         
         {/* Header */}
-        <div className="px-6 py-4 border-b border-[#23293b] flex items-center justify-between bg-[#131724]">
+        <div className="px-6 py-4 border-b border-[#27272a] flex items-center justify-between bg-[#141417]">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400">
+            <div className="w-10 h-10 rounded-xl bg-[#00e5cc]/15 border border-[#00e5cc]/30 flex items-center justify-center text-[#00e5cc]">
               <Type className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="text-base sm:text-lg font-bold text-white tracking-wide font-cinematic">
+              <h2 className="text-base sm:text-lg font-bold text-white tracking-wide">
                 {getModalTitle()}
               </h2>
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-zinc-400">
                 Profesjonalna plansza graficzna renderowana przed lub po sekwencji wideo
               </p>
             </div>
           </div>
           <button 
             onClick={onClose}
-            className="w-8 h-8 rounded-lg flex items-center justify-center text-slate-400 hover:text-white hover:bg-white/10 transition"
+            className="w-8 h-8 rounded-lg flex items-center justify-center text-zinc-400 hover:text-white hover:bg-white/10 transition cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Content Body */}
-        <div className="flex-1 overflow-y-auto p-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div className="flex-1 overflow-y-auto p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 tabular-nums">
           
           {/* Left Column: Form Controls */}
           <div className="lg:col-span-7 flex flex-col gap-5">
             
             {/* Enable switch */}
-            <div className="flex items-center justify-between p-3.5 bg-[#141825] rounded-xl border border-white/5">
+            <div className="flex items-center justify-between p-3.5 bg-[#141417] rounded-xl border border-[#27272a]">
               <div>
                 <span className="text-sm font-semibold text-white">Aktywuj kartę</span>
-                <p className="text-xs text-slate-400">Wyświetlaj tę planszę w finalnym filmie i podglądzie</p>
+                <p className="text-xs text-zinc-400">Wyświetlaj tę planszę w finalnym filmie i podglądzie</p>
               </div>
               <input 
                 type="checkbox" 
                 checked={enabled} 
                 onChange={(e) => setEnabled(e.target.checked)}
-                className="w-5 h-5 accent-amber-500 rounded cursor-pointer"
+                className="w-5 h-5 accent-[#00e5cc] rounded cursor-pointer"
               />
             </div>
 
             {/* Title input */}
             <div>
-              <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">
+              <label className="block text-xs font-semibold text-zinc-300 uppercase tracking-wider mb-2">
                 Główny Tytuł / Hasło
               </label>
               <input
@@ -195,13 +195,13 @@ export function TitleCardModal({
                 value={text}
                 onChange={(e) => setText(e.target.value)}
                 placeholder={cardType === 'outro' ? 'THE END' : 'TYTUŁ FILMU'}
-                className="w-full bg-[#161a29] border border-[#2a324b] rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500 transition"
+                className="w-full bg-[#141417] border border-[#27272a] rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#00e5cc] transition"
               />
             </div>
 
             {/* Subtitle input */}
             <div>
-              <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">
+              <label className="block text-xs font-semibold text-zinc-300 uppercase tracking-wider mb-2">
                 Podtytuł / Twórcy / Dedykacja
               </label>
               <textarea
@@ -209,17 +209,17 @@ export function TitleCardModal({
                 value={subtitle}
                 onChange={(e) => setSubtitle(e.target.value)}
                 placeholder="Podtytuł, data lub nazwiska twórców..."
-                className="w-full bg-[#161a29] border border-[#2a324b] rounded-xl px-4 py-2 text-sm text-white focus:outline-none focus:border-amber-500 transition resize-none"
+                className="w-full bg-[#141417] border border-[#27272a] rounded-xl px-4 py-2 text-sm text-white focus:outline-none focus:border-[#00e5cc] transition resize-none"
               />
             </div>
 
             {/* Duration slider */}
             <div>
               <div className="flex justify-between items-center mb-2">
-                <label className="text-xs font-semibold text-slate-300 uppercase tracking-wider">
+                <label className="text-xs font-semibold text-zinc-300 uppercase tracking-wider">
                   Czas wyświetlania (sekundy)
                 </label>
-                <span className="text-xs font-mono font-bold text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/20">
+                <span className="text-xs font-mono font-bold text-[#00e5cc] bg-[#00e5cc]/15 px-2 py-0.5 rounded border border-[#00e5cc]/30">
                   {duration.toFixed(1)}s
                 </span>
               </div>
@@ -230,9 +230,9 @@ export function TitleCardModal({
                 step="0.5"
                 value={duration} 
                 onChange={(e) => setDuration(parseFloat(e.target.value))}
-                className="w-full accent-amber-500 cursor-pointer"
+                className="w-full accent-[#00e5cc] cursor-pointer"
               />
-              <div className="flex justify-between text-[10px] text-slate-500 mt-1">
+              <div className="flex justify-between text-[10px] text-zinc-500 mt-1">
                 <span>1.0s (Szybkie)</span>
                 <span>3.5s (Zalecane)</span>
                 <span>10.0s (Długie)</span>
@@ -241,7 +241,7 @@ export function TitleCardModal({
 
             {/* Style Presets Grid */}
             <div>
-              <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">
+              <label className="block text-xs font-semibold text-zinc-300 uppercase tracking-wider mb-2">
                 Wybierz styl graficzny
               </label>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -254,17 +254,17 @@ export function TitleCardModal({
                       onClick={() => setStyle(p.id)}
                       className={`text-left p-3 rounded-xl border transition-all cursor-pointer ${
                         isSelected 
-                          ? 'bg-amber-500/10 border-amber-500 text-white shadow-lg shadow-amber-500/5' 
-                          : 'bg-[#141825] border-white/5 text-slate-300 hover:border-slate-600'
+                          ? 'bg-[#00e5cc]/15 border-[#00e5cc] text-white shadow-md' 
+                          : 'bg-[#141417] border-[#27272a] text-zinc-300 hover:border-zinc-600'
                       }`}
                     >
                       <div className="flex items-center justify-between mb-1">
                         <span className="text-xs font-bold">{p.name}</span>
-                        <span className="text-[9px] uppercase tracking-wider px-1.5 py-0.5 rounded bg-white/5 text-slate-400 border border-white/5 font-mono">
+                        <span className="text-[9px] uppercase tracking-wider px-1.5 py-0.5 rounded bg-white/5 text-zinc-400 border border-white/5 font-mono">
                           {p.badge}
                         </span>
                       </div>
-                      <p className="text-[11px] text-slate-400 line-clamp-2 leading-relaxed">
+                      <p className="text-[11px] text-zinc-400 line-clamp-2 leading-relaxed">
                         {p.description}
                       </p>
                     </button>
@@ -275,10 +275,10 @@ export function TitleCardModal({
 
             {/* Background Color preset */}
             <div>
-              <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">
+              <label className="block text-xs font-semibold text-zinc-300 uppercase tracking-wider mb-2">
                 Tło planszy
               </label>
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 {[
                   { id: 'gradient', label: 'Gradient Kinowy' },
                   { id: '#000000', label: 'Czerń (OLED)' },
@@ -291,8 +291,8 @@ export function TitleCardModal({
                     onClick={() => setBackgroundColor(bg.id)}
                     className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition cursor-pointer ${
                       backgroundColor === bg.id 
-                        ? 'border-amber-500 bg-amber-500/15 text-amber-300' 
-                        : 'border-white/10 bg-[#141825] text-slate-400 hover:text-white'
+                        ? 'border-[#00e5cc] bg-[#00e5cc]/15 text-[#00e5cc]' 
+                        : 'border-[#27272a] bg-[#141417] text-zinc-400 hover:text-white'
                     }`}
                   >
                     {bg.label}
@@ -306,16 +306,16 @@ export function TitleCardModal({
           {/* Right Column: Live Preview Screen */}
           <div className="lg:col-span-5 flex flex-col gap-3">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold text-slate-300 uppercase tracking-wider flex items-center gap-1.5">
-                <Eye className="w-3.5 h-3.5 text-amber-400" />
+              <span className="text-xs font-semibold text-zinc-300 uppercase tracking-wider flex items-center gap-1.5">
+                <Eye className="w-3.5 h-3.5 text-[#00e5cc]" />
                 Podgląd na żywo (16:9)
               </span>
-              <span className="text-[10px] text-slate-400 font-mono">
+              <span className="text-[10px] text-zinc-400 font-mono">
                 Canvas 640x360
               </span>
             </div>
 
-            <div className="relative w-full aspect-video bg-black rounded-xl overflow-hidden border border-[#2a324b] shadow-2xl flex items-center justify-center">
+            <div className="relative w-full aspect-video bg-black rounded-xl overflow-hidden border border-[#27272a] shadow-2xl flex items-center justify-center">
               <canvas
                 ref={canvasRef}
                 width={640}
@@ -324,16 +324,16 @@ export function TitleCardModal({
               />
               {!enabled && (
                 <div className="absolute inset-0 bg-black/75 backdrop-blur-xs flex items-center justify-center text-center p-4">
-                  <span className="text-xs text-slate-400 font-medium">
+                  <span className="text-xs text-zinc-400 font-medium">
                     Karta jest wyłączona (nie będzie renderowana)
                   </span>
                 </div>
               )}
             </div>
 
-            <div className="p-4 bg-[#141825] rounded-xl border border-white/5 space-y-2 text-xs text-slate-400 leading-relaxed">
+            <div className="p-4 bg-[#141417] rounded-xl border border-[#27272a] space-y-2 text-xs text-zinc-400 leading-relaxed">
               <div className="font-semibold text-white flex items-center gap-1.5">
-                <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+                <Sparkles className="w-3.5 h-3.5 text-[#00e5cc]" />
                 Kinowa precyzja
               </div>
               <p>
@@ -345,11 +345,11 @@ export function TitleCardModal({
         </div>
 
         {/* Footer actions */}
-        <div className="px-6 py-4 border-t border-[#23293b] flex items-center justify-between bg-[#131724]">
+        <div className="px-6 py-4 border-t border-[#27272a] flex items-center justify-between bg-[#141417]">
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-2 rounded-xl border border-white/10 text-xs font-semibold text-slate-300 hover:bg-white/5 transition cursor-pointer"
+            className="px-4 py-2 rounded-xl border border-[#27272a] text-xs font-semibold text-zinc-300 hover:bg-white/5 transition cursor-pointer"
           >
             Anuluj
           </button>
@@ -358,7 +358,7 @@ export function TitleCardModal({
             <button
               type="button"
               onClick={handleSave}
-              className="px-5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs flex items-center gap-2 shadow-lg shadow-amber-500/20 transition cursor-pointer"
+              className="px-5 py-2 rounded-xl bg-[#00e5cc] hover:bg-[#14f3db] text-[#09090b] font-bold text-xs flex items-center gap-2 shadow-lg shadow-[#00e5cc]/20 transition cursor-pointer"
             >
               <Check className="w-4 h-4" />
               Zapisz i zastosuj planszę

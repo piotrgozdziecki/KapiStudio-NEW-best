@@ -143,14 +143,14 @@ export function SmartCutModal({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-fadeIn">
       <div 
-        className="w-full max-w-xl bg-zinc-950 border border-zinc-800 rounded-2xl shadow-2xl overflow-hidden flex flex-col"
+        className="w-full max-w-xl bg-[#18181b] border border-[#27272a] rounded-2xl shadow-2xl overflow-hidden flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="p-5 border-b border-white/[0.08] flex items-center justify-between bg-zinc-900/60">
+        <div className="p-5 border-b border-[#27272a] flex items-center justify-between bg-[#141417]">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600/30 to-purple-600/30 border border-indigo-500/40 flex items-center justify-center">
-              <Scissors className="w-5 h-5 text-indigo-400" />
+            <div className="w-10 h-10 rounded-xl bg-[#00e5cc]/15 border border-[#00e5cc]/30 flex items-center justify-center">
+              <Scissors className="w-5 h-5 text-[#00e5cc]" />
             </div>
             <div>
               <h3 className="text-white font-bold text-sm flex items-center gap-2">
@@ -164,14 +164,14 @@ export function SmartCutModal({
 
           <button 
             onClick={onClose}
-            className="p-1.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-400 hover:text-white transition"
+            className="p-1.5 rounded-xl bg-[#18181b] hover:bg-[#1f1f23] text-zinc-400 hover:text-white transition cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
         {/* Body */}
-        <div className="p-5 space-y-5 overflow-y-auto max-h-[65vh]">
+        <div className="p-5 space-y-5 overflow-y-auto max-h-[65vh] tabular-nums">
           {error && (
             <div className="p-3 bg-rose-500/10 border border-rose-500/30 rounded-xl text-xs text-rose-300 flex items-center gap-2">
               <AlertCircle className="w-4 h-4 shrink-0 text-rose-400" />
@@ -187,7 +187,7 @@ export function SmartCutModal({
             <select
               value={targetClipId}
               onChange={(e) => setTargetClipId(e.target.value)}
-              className="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-indigo-500"
+              className="w-full bg-[#141417] border border-[#27272a] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#00e5cc]"
             >
               {project.timelineItems.map((item, idx) => {
                 const clip = project.mediaLibrary.find(c => c.id === item.clipId);
@@ -201,11 +201,11 @@ export function SmartCutModal({
           </div>
 
           {/* Parameters sliders */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 bg-zinc-900/50 p-4 rounded-xl border border-white/[0.06]">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 bg-[#141417] p-4 rounded-xl border border-[#27272a]">
             <div>
               <div className="flex justify-between text-[11px] font-mono text-zinc-300 mb-1">
                 <span>Próg ciszy (dB):</span>
-                <span className="font-bold text-indigo-400">{thresholdDb} dB</span>
+                <span className="font-bold text-[#00e5cc]">{thresholdDb} dB</span>
               </div>
               <input
                 type="range"
@@ -214,7 +214,7 @@ export function SmartCutModal({
                 step={1}
                 value={thresholdDb}
                 onChange={(e) => setThresholdDb(parseInt(e.target.value, 10))}
-                className="w-full accent-indigo-500"
+                className="w-full accent-[#00e5cc]"
               />
               <span className="text-[10px] text-zinc-500 block">Domyślnie -38 dB</span>
             </div>
@@ -222,7 +222,7 @@ export function SmartCutModal({
             <div>
               <div className="flex justify-between text-[11px] font-mono text-zinc-300 mb-1">
                 <span>Min. czas pauzy:</span>
-                <span className="font-bold text-indigo-400">{minDurationSec.toFixed(2)}s</span>
+                <span className="font-bold text-[#00e5cc]">{minDurationSec.toFixed(2)}s</span>
               </div>
               <input
                 type="range"
@@ -231,7 +231,7 @@ export function SmartCutModal({
                 step={0.05}
                 value={minDurationSec}
                 onChange={(e) => setMinDurationSec(parseFloat(e.target.value))}
-                className="w-full accent-indigo-500"
+                className="w-full accent-[#00e5cc]"
               />
               <span className="text-[10px] text-zinc-500 block">Domyślnie 0.45s</span>
             </div>
@@ -239,7 +239,7 @@ export function SmartCutModal({
             <div>
               <div className="flex justify-between text-[11px] font-mono text-zinc-300 mb-1">
                 <span>Margines przed mową:</span>
-                <span className="font-bold text-indigo-400">+{Math.round(padBeforeSec * 1000)}ms</span>
+                <span className="font-bold text-[#00e5cc]">+{Math.round(padBeforeSec * 1000)}ms</span>
               </div>
               <input
                 type="range"
@@ -248,14 +248,14 @@ export function SmartCutModal({
                 step={0.02}
                 value={padBeforeSec}
                 onChange={(e) => setPadBeforeSec(parseFloat(e.target.value))}
-                className="w-full accent-indigo-500"
+                className="w-full accent-[#00e5cc]"
               />
             </div>
 
             <div>
               <div className="flex justify-between text-[11px] font-mono text-zinc-300 mb-1">
                 <span>Margines po mowie:</span>
-                <span className="font-bold text-indigo-400">+{Math.round(padAfterSec * 1000)}ms</span>
+                <span className="font-bold text-[#00e5cc]">+{Math.round(padAfterSec * 1000)}ms</span>
               </div>
               <input
                 type="range"
@@ -264,34 +264,34 @@ export function SmartCutModal({
                 step={0.02}
                 value={padAfterSec}
                 onChange={(e) => setPadAfterSec(parseFloat(e.target.value))}
-                className="w-full accent-indigo-500"
+                className="w-full accent-[#00e5cc]"
               />
             </div>
           </div>
 
           {/* Analysis Results Display */}
           {analysisResult && (
-            <div className="p-4 bg-indigo-950/20 border border-indigo-500/30 rounded-xl space-y-3">
+            <div className="p-4 bg-[#00e5cc]/10 border border-[#00e5cc]/30 rounded-xl space-y-3">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold text-white flex items-center gap-1.5">
-                  <Sparkles className="w-3.5 h-3.5 text-amber-300" />
+                  <Sparkles className="w-3.5 h-3.5 text-[#00e5cc]" />
                   Wyniki analizy Smart Cut:
                 </span>
-                <span className="text-xs font-mono font-bold text-indigo-300">
+                <span className="text-xs font-mono font-bold text-[#00e5cc]">
                   {analysisResult.silencePercentage}% ciszy
                 </span>
               </div>
 
               <div className="grid grid-cols-3 gap-2 text-center text-xs font-mono">
-                <div className="bg-zinc-900/80 p-2 rounded-lg border border-white/[0.06]">
+                <div className="bg-[#18181b] p-2 rounded-lg border border-[#27272a]">
                   <span className="text-zinc-500 block text-[10px]">Wykryte pauzy</span>
                   <strong className="text-white text-sm">{analysisResult.silenceRegions.length}</strong>
                 </div>
-                <div className="bg-zinc-900/80 p-2 rounded-lg border border-white/[0.06]">
+                <div className="bg-[#18181b] p-2 rounded-lg border border-[#27272a]">
                   <span className="text-zinc-500 block text-[10px]">Czas do wycięcia</span>
                   <strong className="text-amber-400 text-sm">{analysisResult.totalSilenceDuration.toFixed(1)}s</strong>
                 </div>
-                <div className="bg-zinc-900/80 p-2 rounded-lg border border-white/[0.06]">
+                <div className="bg-[#18181b] p-2 rounded-lg border border-[#27272a]">
                   <span className="text-zinc-500 block text-[10px]">Czysta mowa</span>
                   <strong className="text-emerald-400 text-sm">{analysisResult.totalSpeechDuration.toFixed(1)}s</strong>
                 </div>
@@ -301,13 +301,13 @@ export function SmartCutModal({
         </div>
 
         {/* Footer actions */}
-        <div className="p-4 border-t border-white/[0.08] bg-zinc-900/60 flex items-center justify-between">
+        <div className="p-4 border-t border-[#27272a] bg-[#141417] flex items-center justify-between">
           <button
             onClick={handleRunAnalysis}
             disabled={isAnalyzing}
-            className="px-4 py-2 bg-zinc-800 hover:bg-zinc-700 text-white text-xs font-bold rounded-xl flex items-center gap-2 cursor-pointer transition disabled:opacity-50"
+            className="px-4 py-2 bg-[#18181b] hover:bg-[#1f1f23] border border-[#27272a] text-white text-xs font-bold rounded-xl flex items-center gap-2 cursor-pointer transition disabled:opacity-50"
           >
-            {isAnalyzing ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Zap className="w-3.5 h-3.5 text-indigo-400" />}
+            {isAnalyzing ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Zap className="w-3.5 h-3.5 text-[#00e5cc]" />}
             <span>{isAnalyzing ? 'Analizowanie...' : 'Skanuj ciszę (RMS)'}</span>
           </button>
 
@@ -322,7 +322,7 @@ export function SmartCutModal({
             <button
               onClick={handleApplySmartCut}
               disabled={!analysisResult || analysisResult.silenceRegions.length === 0}
-              className="btn-primary px-5 py-2 rounded-xl text-xs font-bold flex items-center gap-2 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed shadow-md"
+              className="bg-[#00e5cc] hover:bg-[#14f3db] text-[#09090b] px-5 py-2 rounded-xl text-xs font-bold flex items-center gap-2 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed shadow-md"
             >
               <Scissors className="w-3.5 h-3.5" />
               <span>Zastosuj cięcia Ripple ({analysisResult?.silenceRegions.length || 0})</span>

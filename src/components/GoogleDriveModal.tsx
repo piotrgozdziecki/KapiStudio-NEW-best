@@ -390,13 +390,13 @@ export function GoogleDriveModal({ isOpen, onClose, onImportClips, existingClips
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-xl animate-fadeIn">
-      <div className="bg-[#0e121a] border border-white/[0.08] rounded-2xl w-full max-w-4xl max-h-[88vh] flex flex-col shadow-2xl overflow-hidden">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-xl animate-fadeIn">
+      <div className="bg-[#18181b] border border-[#27272a] rounded-2xl w-full max-w-4xl max-h-[88vh] flex flex-col shadow-2xl overflow-hidden">
         
-        {/* Header with Luxury Styling */}
-        <div className="p-4 sm:p-5 border-b border-white/[0.08] flex items-center justify-between bg-zinc-900/60">
+        {/* Header */}
+        <div className="p-4 sm:p-5 border-b border-[#27272a] flex items-center justify-between bg-[#141417]">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-500/20 via-sky-500/15 to-emerald-500/20 border border-indigo-400/30 flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-xl bg-[#00e5cc]/15 border border-[#00e5cc]/30 flex items-center justify-center shrink-0">
               <GoogleDriveIcon className="w-6 h-6" />
             </div>
             <div>
@@ -404,7 +404,7 @@ export function GoogleDriveModal({ isOpen, onClose, onImportClips, existingClips
                 <h2 className="text-sm sm:text-base font-bold text-white tracking-tight">
                   Import Materiałów & Dysk Google
                 </h2>
-                <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+                <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-[#00e5cc]/15 text-[#00e5cc] border border-[#00e5cc]/30">
                   WebCodecs 4K
                 </span>
               </div>
@@ -416,19 +416,19 @@ export function GoogleDriveModal({ isOpen, onClose, onImportClips, existingClips
 
           <button
             onClick={onClose}
-            className="p-2 rounded-xl text-zinc-400 hover:text-white hover:bg-zinc-800 transition-colors cursor-pointer"
+            className="p-2 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800 transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Tab Navigation */}
-        <div className="flex items-center gap-2 px-5 pt-3 bg-zinc-950/40 border-b border-white/[0.06]">
+        <div className="flex items-center gap-2 px-5 pt-3 bg-[#141417] border-b border-[#27272a] overflow-x-auto no-scrollbar">
           <button
             onClick={() => setActiveTab('local')}
-            className={`flex items-center gap-2 px-4 py-2 text-xs font-mono font-bold border-b-2 transition-all cursor-pointer ${
+            className={`flex items-center gap-2 px-4 py-2 text-xs font-mono font-bold border-b-2 transition-all cursor-pointer whitespace-nowrap ${
               activeTab === 'local'
-                ? 'border-indigo-500 text-indigo-300'
+                ? 'border-[#00e5cc] text-[#00e5cc]'
                 : 'border-transparent text-zinc-400 hover:text-white'
             }`}
           >
@@ -438,9 +438,9 @@ export function GoogleDriveModal({ isOpen, onClose, onImportClips, existingClips
 
           <button
             onClick={() => setActiveTab('cloud')}
-            className={`flex items-center gap-2 px-4 py-2 text-xs font-mono font-bold border-b-2 transition-all cursor-pointer ${
+            className={`flex items-center gap-2 px-4 py-2 text-xs font-mono font-bold border-b-2 transition-all cursor-pointer whitespace-nowrap ${
               activeTab === 'cloud'
-                ? 'border-indigo-500 text-indigo-300'
+                ? 'border-[#00e5cc] text-[#00e5cc]'
                 : 'border-transparent text-zinc-400 hover:text-white'
             }`}
           >
@@ -450,9 +450,9 @@ export function GoogleDriveModal({ isOpen, onClose, onImportClips, existingClips
 
           <button
             onClick={() => setActiveTab('url')}
-            className={`flex items-center gap-2 px-4 py-2 text-xs font-mono font-bold border-b-2 transition-all cursor-pointer ${
+            className={`flex items-center gap-2 px-4 py-2 text-xs font-mono font-bold border-b-2 transition-all cursor-pointer whitespace-nowrap ${
               activeTab === 'url'
-                ? 'border-indigo-500 text-indigo-300'
+                ? 'border-[#00e5cc] text-[#00e5cc]'
                 : 'border-transparent text-zinc-400 hover:text-white'
             }`}
           >
@@ -462,17 +462,17 @@ export function GoogleDriveModal({ isOpen, onClose, onImportClips, existingClips
         </div>
 
         {/* Content */}
-        <div className="flex-1 overflow-y-auto p-4 sm:p-6">
+        <div className="flex-1 overflow-y-auto p-4 sm:p-6 custom-scrollbar">
           
           {/* TAB 1: Szybki import lokalny z folderu Google Drive / Dysku */}
           {activeTab === 'local' && (
             <div className="space-y-5">
               <div 
                 onClick={() => localFileInputRef.current?.click()}
-                className="border-2 border-dashed border-indigo-500/40 hover:border-indigo-400 bg-indigo-950/15 hover:bg-indigo-950/25 rounded-2xl p-8 sm:p-12 text-center flex flex-col items-center justify-center gap-4 cursor-pointer transition-all shadow-xl group"
+                className="border-2 border-dashed border-[#00e5cc]/40 hover:border-[#00e5cc] bg-[#141417] hover:bg-[#00e5cc]/5 rounded-2xl p-8 sm:p-12 text-center flex flex-col items-center justify-center gap-4 cursor-pointer transition-all shadow-xl group"
               >
-                <div className="w-16 h-16 rounded-2xl bg-indigo-600/20 border border-indigo-400/40 flex items-center justify-center group-hover:scale-105 transition-transform">
-                  <Upload className="w-8 h-8 text-indigo-400 animate-bounce" />
+                <div className="w-16 h-16 rounded-2xl bg-[#00e5cc]/15 border border-[#00e5cc]/30 flex items-center justify-center group-hover:scale-105 transition-transform">
+                  <Upload className="w-8 h-8 text-[#00e5cc]" />
                 </div>
                 <div className="space-y-1 max-w-md">
                   <h3 className="text-white font-bold text-base">
@@ -484,7 +484,7 @@ export function GoogleDriveModal({ isOpen, onClose, onImportClips, existingClips
                 </div>
 
                 <div className="flex items-center gap-2 mt-2">
-                  <span className="px-3 py-1.5 rounded-xl bg-indigo-600 text-white font-bold text-xs shadow-lg shadow-indigo-600/30">
+                  <span className="px-4 py-2 rounded-lg bg-[#00e5cc] text-[#09090b] font-extrabold text-xs shadow-lg">
                     Wybierz pliki z dysku
                   </span>
                 </div>
@@ -499,8 +499,8 @@ export function GoogleDriveModal({ isOpen, onClose, onImportClips, existingClips
                 className="hidden"
               />
 
-              <div className="p-4 rounded-xl bg-zinc-900/60 border border-white/[0.06] flex items-start gap-3">
-                <Sparkles className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+              <div className="p-4 rounded-xl bg-[#141417] border border-[#27272a] flex items-start gap-3">
+                <Sparkles className="w-4 h-4 text-[#00e5cc] shrink-0 mt-0.5" />
                 <p className="text-xs text-zinc-300 leading-relaxed">
                   <strong>Wskazówka profesjonalisty:</strong> Jeśli korzystasz z aplikacji <em>Dysk Google dla komputerów (Google Drive for Desktop)</em>, Twoje pliki znajdują się w folderze dysku wirtualnego (np. G:\ lub ~/Google Drive) – możesz je przeciągnąć bezpośrednio do okna edytora z zerowym czasem oczekiwania!
                 </p>
@@ -513,7 +513,7 @@ export function GoogleDriveModal({ isOpen, onClose, onImportClips, existingClips
             <div>
               {!user ? (
                 <div className="py-12 flex flex-col items-center justify-center text-center space-y-4 max-w-md mx-auto">
-                  <div className="w-16 h-16 rounded-2xl bg-zinc-900 border border-zinc-800 flex items-center justify-center shadow-xl">
+                  <div className="w-16 h-16 rounded-2xl bg-[#141417] border border-[#27272a] flex items-center justify-center shadow-xl">
                     <GoogleDriveIcon className="w-9 h-9" />
                   </div>
                   <div>
@@ -533,10 +533,10 @@ export function GoogleDriveModal({ isOpen, onClose, onImportClips, existingClips
                   <button
                     onClick={() => handleLogin(false)}
                     disabled={isLoggingIn}
-                    className="btn-primary px-6 py-3 rounded-xl text-xs font-bold flex items-center gap-2.5 cursor-pointer shadow-lg disabled:opacity-50"
+                    className="px-6 py-3 rounded-xl bg-[#00e5cc] hover:bg-[#14f3db] text-[#09090b] text-xs font-extrabold flex items-center gap-2.5 cursor-pointer shadow-lg disabled:opacity-50 transition-colors"
                   >
                     {isLoggingIn ? (
-                      <Loader2 className="w-4 h-4 animate-spin text-white" />
+                      <Loader2 className="w-4 h-4 animate-spin text-[#09090b]" />
                     ) : (
                       <GoogleDriveIcon className="w-4 h-4" />
                     )}
@@ -554,16 +554,16 @@ export function GoogleDriveModal({ isOpen, onClose, onImportClips, existingClips
                         placeholder="Wyszukaj plik na Dysku..."
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
-                        className="w-full bg-zinc-900/90 border border-zinc-800 rounded-xl pl-9 pr-3 py-2 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-indigo-500 transition-colors"
+                        className="w-full bg-[#141417] border border-[#27272a] rounded-xl pl-9 pr-3 py-2 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-[#00e5cc] transition-colors"
                       />
                     </div>
 
                     <div className="flex items-center gap-2 w-full sm:w-auto justify-between sm:justify-end">
-                      <div className="flex items-center bg-zinc-900/80 border border-zinc-800 rounded-xl p-0.5 text-xs">
+                      <div className="flex items-center bg-[#141417] border border-[#27272a] rounded-xl p-0.5 text-xs">
                         <button
                           onClick={() => setFilterType('all')}
                           className={`px-2.5 py-1 rounded-lg transition-colors cursor-pointer ${
-                            filterType === 'all' ? 'bg-zinc-800 text-white font-medium' : 'text-zinc-400 hover:text-white'
+                            filterType === 'all' ? 'bg-[#00e5cc] text-[#09090b] font-bold' : 'text-zinc-400 hover:text-white'
                           }`}
                         >
                           Wszystkie
@@ -571,7 +571,7 @@ export function GoogleDriveModal({ isOpen, onClose, onImportClips, existingClips
                         <button
                           onClick={() => setFilterType('video')}
                           className={`px-2.5 py-1 rounded-lg transition-colors cursor-pointer ${
-                            filterType === 'video' ? 'bg-zinc-800 text-white font-medium' : 'text-zinc-400 hover:text-white'
+                            filterType === 'video' ? 'bg-[#00e5cc] text-[#09090b] font-bold' : 'text-zinc-400 hover:text-white'
                           }`}
                         >
                           Wideo
@@ -579,7 +579,7 @@ export function GoogleDriveModal({ isOpen, onClose, onImportClips, existingClips
                         <button
                           onClick={() => setFilterType('image')}
                           className={`px-2.5 py-1 rounded-lg transition-colors cursor-pointer ${
-                            filterType === 'image' ? 'bg-zinc-800 text-white font-medium' : 'text-zinc-400 hover:text-white'
+                            filterType === 'image' ? 'bg-[#00e5cc] text-[#09090b] font-bold' : 'text-zinc-400 hover:text-white'
                           }`}
                         >
                           Zdjęcia
@@ -589,10 +589,10 @@ export function GoogleDriveModal({ isOpen, onClose, onImportClips, existingClips
                       <button
                         onClick={() => fetchDriveFiles()}
                         disabled={loading}
-                        className="p-2 bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 rounded-xl text-zinc-400 hover:text-white transition-colors cursor-pointer"
+                        className="p-2 bg-[#141417] hover:bg-zinc-800 border border-[#27272a] rounded-xl text-zinc-400 hover:text-white transition-colors cursor-pointer"
                         title="Odśwież listę plików z Dysku"
                       >
-                        <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin text-indigo-400' : ''}`} />
+                        <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin text-[#00e5cc]' : ''}`} />
                       </button>
                     </div>
                   </div>
@@ -600,12 +600,12 @@ export function GoogleDriveModal({ isOpen, onClose, onImportClips, existingClips
                   {/* File List */}
                   {loading ? (
                     <div className="py-20 flex flex-col items-center justify-center space-y-3">
-                      <Loader2 className="w-8 h-8 animate-spin text-indigo-500" />
+                      <Loader2 className="w-8 h-8 animate-spin text-[#00e5cc]" />
                       <p className="text-xs text-zinc-400 font-mono">Pobieranie plików z chmury...</p>
                     </div>
                   ) : needsDriveAuth && files.length === 0 ? (
-                    <div className="py-8 px-6 text-center border border-indigo-500/30 bg-gradient-to-b from-indigo-950/30 to-zinc-900/60 rounded-2xl space-y-4 max-w-lg mx-auto shadow-xl">
-                      <div className="w-14 h-14 rounded-2xl bg-indigo-600/20 border border-indigo-500/30 flex items-center justify-center mx-auto">
+                    <div className="py-8 px-6 text-center border border-[#00e5cc]/30 bg-[#141417] rounded-2xl space-y-4 max-w-lg mx-auto shadow-xl">
+                      <div className="w-14 h-14 rounded-2xl bg-[#00e5cc]/15 border border-[#00e5cc]/30 flex items-center justify-center mx-auto">
                         <GoogleDriveIcon className="w-7 h-7" />
                       </div>
                       <div className="space-y-1.5">
@@ -619,23 +619,23 @@ export function GoogleDriveModal({ isOpen, onClose, onImportClips, existingClips
                         <button
                           onClick={() => handleLogin(true)}
                           disabled={isLoggingIn}
-                          className="btn-primary w-full sm:w-auto px-5 py-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-2 cursor-pointer shadow-lg"
+                          className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-[#00e5cc] hover:bg-[#14f3db] text-[#09090b] text-xs font-extrabold flex items-center justify-center gap-2 cursor-pointer shadow-lg transition-colors"
                         >
-                          {isLoggingIn ? <Loader2 className="w-4 h-4 animate-spin" /> : <Sparkles className="w-4 h-4 text-amber-300" />}
+                          {isLoggingIn ? <Loader2 className="w-4 h-4 animate-spin text-[#09090b]" /> : <Sparkles className="w-4 h-4 text-[#09090b]" />}
                           <span>Autoryzuj dostęp do Dysku</span>
                         </button>
 
                         <button
                           onClick={() => setActiveTab('local')}
-                          className="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700/60 text-zinc-200 text-xs font-semibold cursor-pointer transition flex items-center justify-center gap-2"
+                          className="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-[#18181b] hover:bg-zinc-800 border border-[#27272a] text-zinc-200 text-xs font-semibold cursor-pointer transition flex items-center justify-center gap-2"
                         >
-                          <FolderOpen className="w-4 h-4 text-indigo-400" />
+                          <FolderOpen className="w-4 h-4 text-[#00e5cc]" />
                           <span>Wybierz pliki lokalnie</span>
                         </button>
                       </div>
                     </div>
                   ) : filteredFiles.length === 0 ? (
-                    <div className="py-12 text-center border border-dashed border-zinc-800 rounded-2xl p-8 space-y-3">
+                    <div className="py-12 text-center border border-dashed border-[#27272a] rounded-2xl p-8 space-y-3 bg-[#141417]">
                       <HardDrive className="w-8 h-8 mx-auto text-zinc-600" />
                       <p className="text-xs font-medium text-zinc-300">Zalogowano pomyślnie jako {user.displayName || user.email}!</p>
                       <p className="text-[11px] text-zinc-400 max-w-sm mx-auto">
@@ -643,7 +643,7 @@ export function GoogleDriveModal({ isOpen, onClose, onImportClips, existingClips
                       </p>
                       <button
                         onClick={() => setActiveTab('local')}
-                        className="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white font-bold rounded-xl text-xs cursor-pointer shadow-lg mt-2"
+                        className="px-4 py-2 bg-[#00e5cc] hover:bg-[#14f3db] text-[#09090b] font-extrabold rounded-xl text-xs cursor-pointer shadow-lg mt-2 transition-colors"
                       >
                         Przejdź do wyboru plików
                       </button>
@@ -665,12 +665,12 @@ export function GoogleDriveModal({ isOpen, onClose, onImportClips, existingClips
                             onClick={() => toggleSelect(file.id)}
                             className={`group p-3 rounded-xl border transition-all cursor-pointer flex flex-col justify-between gap-2.5 relative select-none ${
                               isSelected
-                                ? 'bg-indigo-950/40 border-indigo-500 shadow-md shadow-indigo-500/10'
-                                : 'bg-zinc-900/60 hover:bg-zinc-800/60 border-zinc-800 hover:border-zinc-700'
+                                ? 'bg-[#00e5cc]/10 border-[#00e5cc] shadow-md'
+                                : 'bg-[#141417] hover:bg-zinc-900 border-[#27272a] hover:border-zinc-600'
                             }`}
                           >
                             <div className="flex items-start gap-2.5 min-w-0">
-                              <div className="w-12 h-12 rounded-lg bg-zinc-800 border border-zinc-700/60 shrink-0 overflow-hidden relative flex items-center justify-center">
+                              <div className="w-12 h-12 rounded-lg bg-[#18181b] border border-[#27272a] shrink-0 overflow-hidden relative flex items-center justify-center">
                                 {file.thumbnailLink ? (
                                   <img
                                     src={file.thumbnailLink}
@@ -681,13 +681,13 @@ export function GoogleDriveModal({ isOpen, onClose, onImportClips, existingClips
                                     }}
                                   />
                                 ) : isVideo ? (
-                                  <Video className="w-5 h-5 text-indigo-400" />
+                                  <Video className="w-5 h-5 text-[#00e5cc]" />
                                 ) : (
                                   <ImageIcon className="w-5 h-5 text-emerald-400" />
                                 )}
 
                                 {isVideo && (
-                                  <div className="absolute bottom-0.5 right-0.5 px-1 rounded bg-black/80 text-[9px] font-mono text-white">
+                                  <div className="absolute bottom-0.5 right-0.5 px-1 rounded bg-black/80 text-[9px] font-mono text-white tabular-nums">
                                     {durationStr || 'WIDEO'}
                                   </div>
                                 )}
@@ -697,12 +697,12 @@ export function GoogleDriveModal({ isOpen, onClose, onImportClips, existingClips
                                 <h4 className="text-xs font-medium text-white truncate" title={file.name}>
                                   {file.name}
                                 </h4>
-                                <div className="flex items-center gap-1.5 text-[10.5px] text-zinc-400 mt-1 font-mono">
+                                <div className="flex items-center gap-1.5 text-[10.5px] text-zinc-400 mt-1 font-mono tabular-nums">
                                   <span>{formatFileSize(file.size)}</span>
                                   {resStr && (
                                     <>
                                       <span>•</span>
-                                      <span className="text-indigo-300">{resStr}</span>
+                                      <span className="text-[#00e5cc]">{resStr}</span>
                                     </>
                                   )}
                                 </div>
@@ -715,8 +715,8 @@ export function GoogleDriveModal({ isOpen, onClose, onImportClips, existingClips
 
                               <div className={`w-5 h-5 rounded-md border flex items-center justify-center shrink-0 transition-colors ${
                                 isSelected
-                                  ? 'bg-indigo-600 border-indigo-600 text-white'
-                                  : 'border-zinc-700 bg-zinc-900'
+                                  ? 'bg-[#00e5cc] border-[#00e5cc] text-[#09090b]'
+                                  : 'border-[#27272a] bg-[#18181b]'
                               }`}>
                                 {isSelected && <Check className="w-3.5 h-3.5 stroke-[3]" />}
                               </div>
@@ -735,8 +735,8 @@ export function GoogleDriveModal({ isOpen, onClose, onImportClips, existingClips
           {activeTab === 'url' && (
             <div className="max-w-xl mx-auto py-6 space-y-4">
               <div className="text-center space-y-1.5">
-                <div className="w-12 h-12 rounded-xl bg-indigo-600/20 border border-indigo-400/40 flex items-center justify-center mx-auto">
-                  <Link2 className="w-6 h-6 text-indigo-400" />
+                <div className="w-12 h-12 rounded-xl bg-[#00e5cc]/15 border border-[#00e5cc]/30 flex items-center justify-center mx-auto">
+                  <Link2 className="w-6 h-6 text-[#00e5cc]" />
                 </div>
                 <h3 className="text-sm font-bold text-white">Importuj wideo z adresu URL</h3>
                 <p className="text-xs text-zinc-400">
@@ -752,7 +752,7 @@ export function GoogleDriveModal({ isOpen, onClose, onImportClips, existingClips
                     placeholder="https://example.com/video.mp4"
                     value={customVideoUrl}
                     onChange={(e) => setCustomVideoUrl(e.target.value)}
-                    className="w-full bg-zinc-900 border border-zinc-800 focus:border-indigo-500 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-zinc-500 focus:outline-none"
+                    className="w-full bg-[#141417] border border-[#27272a] focus:border-[#00e5cc] rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-zinc-500 focus:outline-none"
                   />
                 </div>
 
@@ -763,16 +763,16 @@ export function GoogleDriveModal({ isOpen, onClose, onImportClips, existingClips
                     placeholder="np. Nagranie z drona 4K"
                     value={customVideoName}
                     onChange={(e) => setCustomVideoName(e.target.value)}
-                    className="w-full bg-zinc-900 border border-zinc-800 focus:border-indigo-500 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-zinc-500 focus:outline-none"
+                    className="w-full bg-[#141417] border border-[#27272a] focus:border-[#00e5cc] rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-zinc-500 focus:outline-none"
                   />
                 </div>
 
                 <button
                   onClick={handleUrlImport}
                   disabled={!customVideoUrl.trim() || loading}
-                  className="w-full btn-primary py-3 rounded-xl text-xs font-bold flex items-center justify-center gap-2 cursor-pointer disabled:opacity-40 mt-2 shadow-lg"
+                  className="w-full bg-[#00e5cc] hover:bg-[#14f3db] text-[#09090b] py-3 rounded-xl text-xs font-extrabold flex items-center justify-center gap-2 cursor-pointer disabled:opacity-40 mt-2 shadow-lg transition-colors"
                 >
-                  {loading ? <Loader2 className="w-4 h-4 animate-spin text-white" /> : <Sparkles className="w-4 h-4" />}
+                  {loading ? <Loader2 className="w-4 h-4 animate-spin text-[#09090b]" /> : <Sparkles className="w-4 h-4" />}
                   <span>Dodaj wideo do biblioteki</span>
                 </button>
               </div>
@@ -783,7 +783,7 @@ export function GoogleDriveModal({ isOpen, onClose, onImportClips, existingClips
 
         {/* Footer actions */}
         {activeTab === 'cloud' && user && files.length > 0 && (
-          <div className="p-4 border-t border-white/[0.08] bg-zinc-900/60 flex items-center justify-between gap-3">
+          <div className="p-4 border-t border-[#27272a] bg-[#141417] flex items-center justify-between gap-3">
             <div className="flex items-center gap-2">
               <button
                 onClick={selectAll}
@@ -792,15 +792,15 @@ export function GoogleDriveModal({ isOpen, onClose, onImportClips, existingClips
                 {selectedFileIds.size === filteredFiles.length && filteredFiles.length > 0 ? 'Odznacz wszystkie' : 'Zaznacz wszystkie'}
               </button>
               <span className="text-zinc-600">•</span>
-              <span className="text-xs text-zinc-400 font-mono">
-                Wybrano: <strong className="text-indigo-400">{selectedFileIds.size}</strong> z {filteredFiles.length}
+              <span className="text-xs text-zinc-400 font-mono tabular-nums">
+                Wybrano: <strong className="text-[#00e5cc]">{selectedFileIds.size}</strong> z {filteredFiles.length}
               </span>
             </div>
 
             <div className="flex items-center gap-2">
               <button
                 onClick={onClose}
-                className="px-3.5 py-2 rounded-xl text-xs text-zinc-400 hover:text-white hover:bg-zinc-800 transition-colors cursor-pointer"
+                className="px-3.5 py-2 rounded-lg bg-[#18181b] border border-[#27272a] text-xs text-zinc-300 hover:text-white hover:bg-zinc-800 transition-colors cursor-pointer"
               >
                 Anuluj
               </button>
@@ -808,7 +808,7 @@ export function GoogleDriveModal({ isOpen, onClose, onImportClips, existingClips
               <button
                 onClick={handleConfirmImport}
                 disabled={selectedFileIds.size === 0}
-                className="btn-primary px-5 py-2 rounded-xl text-xs font-semibold cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed shadow-md shadow-indigo-600/20"
+                className="bg-[#00e5cc] hover:bg-[#14f3db] text-[#09090b] px-5 py-2 rounded-lg text-xs font-extrabold cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed shadow-md tabular-nums transition-colors"
               >
                 Importuj do Projektu ({selectedFileIds.size})
               </button>

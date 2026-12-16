@@ -413,9 +413,9 @@ export function PreviewPlayer({
 
   const getTextStyleClass = (style: string) => {
     switch (style) {
-      case 'elegant': return 'font-serif-luxury tracking-wider';
+      case 'elegant': return 'font-serif tracking-wider';
       case 'minimalist': return 'font-mono uppercase tracking-widest font-light';
-      case 'cinematic': return 'font-serif-luxury font-bold drop-shadow-2xl';
+      case 'cinematic': return 'font-serif font-bold drop-shadow-2xl';
       default: return 'font-sans font-medium drop-shadow-md';
     }
   };
@@ -458,7 +458,7 @@ export function PreviewPlayer({
   return (
     <div 
       ref={containerRef} 
-      className={`flex flex-col bg-[#070707] h-full rounded-2xl overflow-hidden border border-[#262420] shadow-[0_20px_50px_rgba(0,0,0,0.8)] relative group ${
+      className={`flex flex-col bg-[#121214] h-full rounded-2xl overflow-hidden border border-[#27272a] shadow-[0_20px_50px_rgba(0,0,0,0.8)] relative group ${
         isCinemaMode ? 'fixed inset-0 z-50 rounded-none border-none' : ''
       }`}
     >
@@ -480,29 +480,29 @@ export function PreviewPlayer({
       </div>
 
       {/* Top Floating Control Bar (Color Grade LUT, CinemaScope, Scale Mode & Zoom) */}
-      <div className="absolute top-2 right-2 sm:top-3 sm:right-3 z-40 flex items-center gap-3 opacity-90 group-hover:opacity-100 transition-opacity bg-black/85 backdrop-blur-md px-3 py-1.5 rounded-xl border border-white/15 shadow-2xl max-w-[calc(100%-1rem)] flex-wrap">
+      <div className="absolute top-2 right-2 sm:top-3 sm:right-3 z-40 flex items-center gap-2 opacity-90 group-hover:opacity-100 transition-opacity bg-[#18181b]/90 backdrop-blur-md px-3 py-1.5 rounded-xl border border-[#27272a] shadow-2xl max-w-[calc(100%-1rem)] flex-wrap">
         
         {/* Cinematic Look / LUT Selector */}
         <div className="relative">
           <button
             onClick={() => setIsLutDropdownOpen(!isLutDropdownOpen)}
-            className={`px-2.5 py-1 rounded-lg text-xs font-semibold font-sans flex items-center gap-2 transition-all cursor-pointer ${
+            className={`px-2.5 py-1 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer whitespace-nowrap ${
               activeColorGrade !== 'none'
-                ? 'bg-gradient-to-r from-[#D4AF37] to-[#E5C158] text-black font-bold shadow-md'
-                : 'text-[#C5BBA6] hover:text-white bg-[#1A1813] border border-[#2B271E]'
+                ? 'bg-[#00e5cc] hover:bg-[#14f3db] text-[#09090b] font-bold shadow-md'
+                : 'text-zinc-300 hover:text-white bg-[#141417] border border-[#27272a]'
             }`}
             title="Wybierz profil kolorystyczny (LUT Cinema Look)"
           >
-            <Palette className="w-5 h-5" />
+            <Palette className="w-4 h-4" />
             <span className="hidden xs:inline">{currentGradeItem.name}</span>
           </button>
 
           {/* LUT Dropdown Menu */}
           {isLutDropdownOpen && (
-            <div className="absolute right-0 top-full mt-2 w-56 sm:w-64 bg-[#0E0D0A] border border-[#D4AF37]/40 rounded-xl shadow-2xl p-2 z-50 space-y-1 animate-in fade-in zoom-in-95 duration-150">
-              <div className="px-2 py-1 text-[9px] font-mono uppercase tracking-wider text-[#8C8370] border-b border-[#221F17] flex justify-between items-center">
+            <div className="absolute right-0 top-full mt-2 w-56 sm:w-64 bg-[#18181b] border border-[#27272a] rounded-xl shadow-2xl p-2 z-50 space-y-1 animate-in fade-in zoom-in-95 duration-150">
+              <div className="px-2 py-1 text-[9px] font-mono uppercase tracking-wider text-zinc-400 border-b border-[#27272a] flex justify-between items-center">
                 <span>Profile Kinowe (LUTs)</span>
-                <span className="text-[#D4AF37]">Haute Couture</span>
+                <span className="text-[#00e5cc]">Studio Pro</span>
               </div>
               {COLOR_GRADE_PRESETS.map(preset => {
                 const isSelected = activeColorGrade === preset.id;
@@ -512,22 +512,22 @@ export function PreviewPlayer({
                     onClick={() => handleSelectColorGrade(preset.id)}
                     className={`w-full text-left p-2 rounded-lg text-xs transition-colors flex items-center justify-between cursor-pointer ${
                       isSelected
-                        ? 'bg-[#2E2716] text-[#EADFC9] border border-[#D4AF37]/50'
-                        : 'text-[#AAA69D] hover:bg-[#1A1813] hover:text-white'
+                        ? 'bg-[#00e5cc]/15 text-[#00e5cc] border border-[#00e5cc]/40'
+                        : 'text-zinc-300 hover:bg-[#141417] hover:text-white'
                     }`}
                   >
                     <div className="flex items-center gap-2">
                       <span className="text-sm">{preset.icon}</span>
                       <div>
-                        <div className="font-serif font-bold text-white text-[11px] sm:text-xs">
+                        <div className="font-bold text-white text-[11px] sm:text-xs">
                           {preset.name}
                         </div>
-                        <div className="text-[9px] text-[#7A7260]">
+                        <div className="text-[9px] text-zinc-400">
                           {preset.subtitle}
                         </div>
                       </div>
                     </div>
-                    {isSelected && <Check className="w-5 h-5 text-[#D4AF37] shrink-0" />}
+                    {isSelected && <Check className="w-4 h-4 text-[#00e5cc] shrink-0" />}
                   </button>
                 );
               })}
@@ -538,35 +538,35 @@ export function PreviewPlayer({
         {/* CinemaScope 2.39:1 Letterbox Toggle */}
         <button
           onClick={handleToggleCinemascope}
-          className={`px-2.5 py-1 rounded-lg text-xs font-semibold font-sans flex items-center gap-2 transition-all cursor-pointer ${
+          className={`px-2.5 py-1 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer whitespace-nowrap tabular-nums ${
             isCinemascope
-              ? 'bg-[#2E2716] text-[#D4AF37] border border-[#D4AF37]/60 font-bold shadow-sm'
-              : 'text-[#AAA69D] hover:text-white bg-[#1A1813] border border-[#2B271E]'
+              ? 'bg-[#00e5cc]/15 text-[#00e5cc] border border-[#00e5cc]/50 font-bold shadow-sm'
+              : 'text-zinc-300 hover:text-white bg-[#141417] border border-[#27272a]'
           }`}
-          title="Przełącz format kinowy 2.39:1 (CinemaScope Paszport)"
+          title="Przełącz format kinowy 2.39:1 (CinemaScope)"
         >
-          <Film className="w-5 h-5 text-[#D4AF37]" />
+          <Film className="w-4 h-4 text-[#00e5cc]" />
           <span className="hidden sm:inline">2.39:1</span>
         </button>
 
-        <div className="h-4 w-px bg-white/20 mx-0.5" />
+        <div className="h-4 w-px bg-[#27272a] mx-0.5" />
 
         {/* Aspect Ratio / Autoscaling modes */}
         <button
           onClick={() => setScaleMode('fit')}
-          className={`px-2 py-1 rounded-lg text-xs font-semibold font-sans flex items-center gap-2 transition-colors cursor-pointer ${
-            scaleMode === 'fit' ? 'bg-[#D4AF37] text-black font-bold' : 'text-[#AAA69D] hover:text-white'
+          className={`px-2 py-1 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap ${
+            scaleMode === 'fit' ? 'bg-[#00e5cc] text-[#09090b] font-bold' : 'text-zinc-400 hover:text-white'
           }`}
           title="Autoskalowanie (Dopasuj do ekranu)"
         >
-          <Scaling className="w-5 h-5" />
+          <Scaling className="w-4 h-4" />
           <span className="hidden xs:inline">Auto</span>
         </button>
 
         <button
           onClick={() => setScaleMode('fill')}
-          className={`px-2 py-1 rounded-lg text-xs font-semibold font-sans flex items-center gap-2 transition-colors cursor-pointer ${
-            scaleMode === 'fill' ? 'bg-[#D4AF37] text-black font-bold' : 'text-[#AAA69D] hover:text-white'
+          className={`px-2 py-1 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap ${
+            scaleMode === 'fill' ? 'bg-[#00e5cc] text-[#09090b] font-bold' : 'text-zinc-400 hover:text-white'
           }`}
           title="Wypełnij kadr (Cover)"
         >
@@ -575,21 +575,21 @@ export function PreviewPlayer({
 
         <button
           onClick={() => setScaleMode(scaleMode === '16:9' ? '9:16' : '16:9')}
-          className={`px-2 py-1 rounded-lg text-xs font-semibold font-sans flex items-center gap-2 transition-colors cursor-pointer ${
-            scaleMode === '16:9' || scaleMode === '9:16' ? 'bg-[#1F1D17] text-[#D4AF37] border border-[#D4AF37]/40' : 'text-[#AAA69D] hover:text-white'
+          className={`px-2 py-1 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap tabular-nums ${
+            scaleMode === '16:9' || scaleMode === '9:16' ? 'bg-[#00e5cc]/15 text-[#00e5cc] border border-[#00e5cc]/40' : 'text-zinc-400 hover:text-white'
           }`}
           title="Przełącz format 16:9 / 9:16"
         >
-          {scaleMode === '9:16' ? <Smartphone className="w-5 h-5 text-[#D4AF37]" /> : <Monitor className="w-5 h-5 text-[#D4AF37]" />}
+          {scaleMode === '9:16' ? <Smartphone className="w-4 h-4 text-[#00e5cc]" /> : <Monitor className="w-4 h-4 text-[#00e5cc]" />}
           <span className="text-xs font-semibold">{scaleMode === '9:16' ? '9:16' : '16:9'}</span>
         </button>
 
-        <div className="h-4 w-px bg-white/20 mx-0.5" />
+        <div className="h-4 w-px bg-[#27272a] mx-0.5" />
 
         {/* Zoom */}
         <button
           onClick={() => setZoomLevel(prev => prev >= 150 ? 100 : prev + 25)}
-          className="px-1.5 py-1 text-xs font-mono font-semibold text-[#AAA69D] hover:text-white cursor-pointer"
+          className="px-1.5 py-1 text-xs font-mono font-semibold text-zinc-400 hover:text-white cursor-pointer tabular-nums"
           title="Powiększenie podglądu"
         >
           {zoomLevel}%
@@ -607,11 +607,11 @@ export function PreviewPlayer({
           {/* CinemaScope 2.39:1 Anamorphic Letterbox Overlays */}
           {isCinemascope && (
             <>
-              <div className="absolute top-0 left-0 right-0 h-[10.5%] bg-black/95 border-b border-[#D4AF37]/30 z-30 pointer-events-none flex items-center px-4 justify-between select-none">
-                <span className="text-[8px] font-mono tracking-widest text-[#D4AF37]/70 uppercase">CINEMASCOPE 2.39:1 • HAUTE COUTURE</span>
-                <span className="text-[8px] font-mono text-[#AAA69D]/50">35MM ANAMORPHIC</span>
+              <div className="absolute top-0 left-0 right-0 h-[10.5%] bg-black/95 border-b border-[#00e5cc]/30 z-30 pointer-events-none flex items-center px-4 justify-between select-none">
+                <span className="text-[8px] font-mono tracking-widest text-[#00e5cc]/80 uppercase">CINEMASCOPE 2.39:1 • STUDIO PRO</span>
+                <span className="text-[8px] font-mono text-zinc-400/60">35MM ANAMORPHIC</span>
               </div>
-              <div className="absolute bottom-0 left-0 right-0 h-[10.5%] bg-black/95 border-t border-[#D4AF37]/30 z-30 pointer-events-none select-none" />
+              <div className="absolute bottom-0 left-0 right-0 h-[10.5%] bg-black/95 border-t border-[#00e5cc]/30 z-30 pointer-events-none select-none" />
             </>
           )}
 
@@ -646,8 +646,8 @@ export function PreviewPlayer({
                     className={`max-w-full max-h-full w-full h-full ${getObjectFitClass()} pointer-events-none transition-transform duration-150 opacity-90`}
                     style={getFilterStyle(activeTimelineItem)}
                   />
-                  <div className="absolute bottom-4 left-4 bg-black/80 px-2.5 py-1 rounded-lg text-[11px] font-mono text-[#D4AF37] border border-[#D4AF37]/30 flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-[#D4AF37] animate-pulse" />
+                  <div className="absolute bottom-4 left-4 bg-[#18181b]/90 px-2.5 py-1 rounded-lg text-[11px] font-mono text-[#00e5cc] border border-[#00e5cc]/30 flex items-center gap-2">
+                    <span className="w-2 h-2 rounded-full bg-[#00e5cc] animate-pulse" />
                     <span>Wczytywanie wideo...</span>
                   </div>
                 </div>
@@ -662,24 +662,24 @@ export function PreviewPlayer({
               />
             )
           ) : (
-            <div className="text-[#666] text-xs font-mono flex flex-col items-center gap-3 p-6 text-center">
-              <span className="w-14 h-14 rounded-full border border-[#D4AF37]/30 bg-[#12110D] flex items-center justify-center text-[#D4AF37] shadow-[0_0_20px_rgba(212,175,55,0.15)]">
+            <div className="text-zinc-400 text-xs font-mono flex flex-col items-center gap-3 p-6 text-center">
+              <span className="w-14 h-14 rounded-full border border-[#00e5cc]/30 bg-[#141417] flex items-center justify-center text-[#00e5cc] shadow-[0_0_20px_rgba(0,229,204,0.15)]">
                 <Film className="w-6 h-6" />
               </span>
               <div className="space-y-1">
-                <p className="text-sm text-[#F2EFE8] font-medium font-serif-luxury">
+                <p className="text-sm text-white font-semibold">
                   {timelineItems.length === 0 ? "Brak materiałów na osi czasu" : "Głowica poza zakresem ujęć"}
                 </p>
-                <p className="text-[11px] text-[#888] max-w-xs">
+                <p className="text-[11px] text-zinc-500 max-w-xs">
                   {timelineItems.length === 0 
-                    ? "Przejdź do zakładki 'Materiały' lub użyj 'Szybkiego Montażu', aby dodać ujęcia." 
+                    ? "Przejdź do zakładki 'Media' lub użyj 'Szybkiego Scalania', aby dodać ujęcia." 
                     : "Ustaw suwak na początku klipu lub kliknij poniżej, aby skoczyć do pierwszego ujęcia."}
                 </p>
               </div>
               {timelineItems.length > 0 && (
                 <button
                   onClick={() => onSeek(firstClipStart)}
-                  className="mt-2 px-4 py-1.5 rounded-lg bg-[#1E1C17] border border-[#D4AF37]/40 text-[#D4AF37] hover:bg-[#D4AF37]/20 text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer shadow-md"
+                  className="mt-2 px-4 py-1.5 rounded-lg bg-[#18181b] border border-[#00e5cc]/40 text-[#00e5cc] hover:bg-[#00e5cc]/15 text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer shadow-md tabular-nums"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
                   <span>Skocz do pierwszego ujęcia ({formatTimecode(firstClipStart)})</span>
@@ -761,7 +761,7 @@ export function PreviewPlayer({
                       {activeTitleCard.text}
                     </h2>
                     {activeTitleCard.subtitle && (
-                      <p className="text-xs sm:text-sm text-indigo-400 mt-3 font-medium tracking-wider uppercase">
+                      <p className="text-xs sm:text-sm text-[#00e5cc] mt-3 font-medium tracking-wider uppercase">
                         {activeTitleCard.subtitle}
                       </p>
                     )}
@@ -789,18 +789,18 @@ export function PreviewPlayer({
               <div 
                 className={`relative overflow-hidden backdrop-blur-md transition-all duration-300 ${
                   activeDedication.style === 'romantic_script'
-                    ? 'bg-gradient-to-b from-rose-950/90 to-zinc-950/95 border border-rose-500/40 rounded-2xl p-4 sm:p-6 shadow-2xl'
+                    ? 'bg-gradient-to-b from-rose-950/90 to-[#141417]/95 border border-rose-500/40 rounded-2xl p-4 sm:p-6 shadow-2xl'
                     : activeDedication.style === 'cinematic_lower_third'
-                    ? 'bg-gradient-to-r from-black/20 via-black/90 to-black/20 border-y-2 border-indigo-500/80 rounded-none px-6 py-4 text-center'
+                    ? 'bg-gradient-to-r from-black/20 via-black/90 to-black/20 border-y-2 border-[#00e5cc]/80 rounded-none px-6 py-4 text-center'
                     : activeDedication.style === 'modern_clean'
-                    ? 'bg-zinc-950/90 border border-zinc-700 rounded-2xl p-4 sm:p-5 shadow-2xl'
-                    : 'bg-gradient-to-b from-zinc-900/95 via-zinc-950/95 to-zinc-900/95 border border-indigo-500/50 rounded-2xl p-4 sm:p-6 shadow-2xl'
+                    ? 'bg-[#141417]/90 border border-[#27272a] rounded-2xl p-4 sm:p-5 shadow-2xl'
+                    : 'bg-gradient-to-b from-[#18181b]/95 via-[#141417]/95 to-[#18181b]/95 border border-[#00e5cc]/50 rounded-2xl p-4 sm:p-6 shadow-2xl'
                 }`}
               >
                 <div className="text-center relative z-10 space-y-1.5 sm:space-y-2">
                   {/* Occasion Header */}
                   {activeDedication.title && (
-                    <div className="inline-flex items-center gap-2 px-3 py-0.5 rounded-full bg-indigo-500/15 border border-indigo-500/35 text-indigo-300 text-[10px] sm:text-xs font-semibold uppercase tracking-widest">
+                    <div className="inline-flex items-center gap-2 px-3 py-0.5 rounded-full bg-[#00e5cc]/15 border border-[#00e5cc]/35 text-[#00e5cc] text-[10px] sm:text-xs font-semibold uppercase tracking-widest">
                       <span>✦</span>
                       <span>{activeDedication.title}</span>
                       <span>✦</span>
@@ -814,7 +814,7 @@ export function PreviewPlayer({
 
                   {/* Author / Signature */}
                   {activeDedication.author && (
-                    <div className="pt-1 flex items-center justify-center gap-2 text-indigo-300 text-[11px] sm:text-xs font-mono font-medium tracking-wider">
+                    <div className="pt-1 flex items-center justify-center gap-2 text-[#00e5cc] text-[11px] sm:text-xs font-mono font-medium tracking-wider">
                       <span className="opacity-60">—</span>
                       <span>{activeDedication.author}</span>
                       <span className="opacity-60">—</span>
@@ -858,8 +858,8 @@ export function PreviewPlayer({
                 <span className="absolute top-1 left-2 text-[9px] font-mono text-amber-400/80 uppercase">
                   Action Safe (90%)
                 </span>
-                <div className="w-[88.8%] h-[88.8%] mx-auto mt-[3.1%] border border-indigo-400/50 relative">
-                  <span className="absolute top-1 left-2 text-[9px] font-mono text-indigo-400/80 uppercase">
+                <div className="w-[88.8%] h-[88.8%] mx-auto mt-[3.1%] border border-[#00e5cc]/50 relative">
+                  <span className="absolute top-1 left-2 text-[9px] font-mono text-[#00e5cc]/80 uppercase">
                     Title Safe (80%)
                   </span>
                   <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-4 h-4 border-t border-l border-white/40" />
@@ -872,11 +872,11 @@ export function PreviewPlayer({
         {/* Active Clip Name Badge */}
         {activeMedia && (
           <div className="absolute top-3 left-3 flex items-center gap-2 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity">
-            <span className="px-3 py-1.5 rounded-xl bg-black/80 backdrop-blur-md border border-white/10 text-[11px] font-medium text-white flex items-center gap-2 shadow-lg">
-              <Film className="w-3.5 h-3.5 text-indigo-400" />
+            <span className="px-3 py-1.5 rounded-xl bg-[#18181b]/90 backdrop-blur-md border border-[#27272a] text-[11px] font-medium text-white flex items-center gap-2 shadow-lg">
+              <Film className="w-3.5 h-3.5 text-[#00e5cc]" />
               <span className="truncate max-w-[220px]">{activeMedia.name}</span>
               {activeMedia.width && activeMedia.height && (
-                <span className="text-[10px] font-mono text-zinc-400">({activeMedia.width}x{activeMedia.height})</span>
+                <span className="text-[10px] font-mono text-zinc-400 tabular-nums">({activeMedia.width}×{activeMedia.height})</span>
               )}
             </span>
           </div>
@@ -886,9 +886,9 @@ export function PreviewPlayer({
         {isCinemaMode && onToggleCinemaMode && (
           <button 
             onClick={onToggleCinemaMode}
-            className="absolute top-4 right-4 z-50 px-3.5 py-2 rounded-xl bg-black/80 hover:bg-black border border-white/20 text-white text-xs font-semibold flex items-center gap-1.5 cursor-pointer shadow-2xl"
+            className="absolute top-4 right-4 z-50 px-3.5 py-2 rounded-xl bg-[#18181b]/90 hover:bg-[#18181b] border border-[#27272a] text-white text-xs font-semibold flex items-center gap-1.5 cursor-pointer shadow-2xl"
           >
-            <Minimize2 className="w-4 h-4 text-indigo-400" />
+            <Minimize2 className="w-4 h-4 text-[#00e5cc]" />
             <span>Wyjdź z Kina</span>
           </button>
         )}
@@ -896,25 +896,25 @@ export function PreviewPlayer({
       </div>
 
       {/* Transport Controls Bar */}
-      <div className="h-13 sm:h-14 bg-zinc-950 border-t border-zinc-800 flex items-center justify-between px-2 sm:px-4 shrink-0 select-none w-full max-w-full">
+      <div className="h-13 sm:h-14 bg-[#18181b] border-t border-[#27272a] flex items-center justify-between px-2 sm:px-4 shrink-0 select-none w-full max-w-full">
         
         {/* Left: Timecode & Step frames */}
         <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
-          <div className="font-mono text-[11px] sm:text-xs text-indigo-300 font-semibold bg-zinc-900 px-2 sm:px-3 py-1 sm:py-1.5 rounded-xl border border-zinc-800 shadow-inner">
+          <div className="font-mono text-[11px] sm:text-xs text-[#00e5cc] font-semibold bg-[#141417] px-2 sm:px-3 py-1 sm:py-1.5 rounded-xl border border-[#27272a] shadow-inner tabular-nums">
             {formatTimecode(currentTime)} <span className="text-zinc-500 hidden xs:inline">/ {formatTimecode(duration)}</span>
           </div>
 
           <div className="hidden sm:flex items-center gap-1">
             <button 
               onClick={() => stepFrames(-1)}
-              className="px-2 py-1 text-[10px] font-mono text-zinc-400 hover:text-white hover:bg-zinc-800 rounded-lg border border-transparent hover:border-zinc-700 transition-colors cursor-pointer"
+              className="px-2 py-1 text-[10px] font-mono text-zinc-400 hover:text-white hover:bg-[#27272a] rounded-lg border border-transparent hover:border-[#3f3f46] transition-colors cursor-pointer tabular-nums"
               title="-1 Klatka (1/30s)"
             >
               -1f
             </button>
             <button 
               onClick={() => stepFrames(1)}
-              className="px-2 py-1 text-[10px] font-mono text-zinc-400 hover:text-white hover:bg-zinc-800 rounded-lg border border-transparent hover:border-zinc-700 transition-colors cursor-pointer"
+              className="px-2 py-1 text-[10px] font-mono text-zinc-400 hover:text-white hover:bg-[#27272a] rounded-lg border border-transparent hover:border-[#3f3f46] transition-colors cursor-pointer tabular-nums"
               title="+1 Klatka (1/30s)"
             >
               +1f
@@ -935,7 +935,7 @@ export function PreviewPlayer({
           
           <button 
             onClick={onPlayPause}
-            className="w-9 h-9 sm:w-11 sm:h-11 flex items-center justify-center bg-indigo-600 hover:bg-indigo-500 text-white rounded-full transition-all transform hover:scale-105 shadow-lg shadow-indigo-600/30 cursor-pointer"
+            className="w-9 h-9 sm:w-11 sm:h-11 flex items-center justify-center bg-[#00e5cc] hover:bg-[#14f3db] text-[#09090b] rounded-full transition-all transform hover:scale-105 shadow-lg shadow-[#00e5cc]/30 cursor-pointer"
             title={playing ? "Wstrzymaj (Spacja)" : "Odtwórz (Spacja)"}
             aria-label={playing ? "Wstrzymaj" : "Odtwórz"}
           >
@@ -952,8 +952,8 @@ export function PreviewPlayer({
           </button>
 
           {/* Stereo VU Meter */}
-          <div className="hidden lg:flex items-center gap-1.5 px-2.5 py-1 bg-zinc-900 rounded-xl border border-zinc-800 shadow-inner select-none" title="Wskaźnik poziomu dźwięku (Peak VU Meter)">
-            <span className="text-[9px] font-mono text-indigo-400 font-semibold">VU</span>
+          <div className="hidden lg:flex items-center gap-1.5 px-2.5 py-1 bg-[#141417] rounded-xl border border-[#27272a] shadow-inner select-none" title="Wskaźnik poziomu dźwięku (Peak VU Meter)">
+            <span className="text-[9px] font-mono text-[#00e5cc] font-semibold">VU</span>
             <div className="flex flex-col gap-0.5">
               {/* Left Channel */}
               <div className="flex items-center gap-0.5">
@@ -964,8 +964,8 @@ export function PreviewPlayer({
                       key={`l_${i}`} 
                       className={`w-1.5 h-1.5 rounded-xs transition-colors duration-75 ${
                         active 
-                          ? (i === 6 ? 'bg-rose-500 shadow-[0_0_4px_#f43f5e]' : i >= 5 ? 'bg-amber-400' : 'bg-indigo-500') 
-                          : 'bg-zinc-800'
+                          ? (i === 6 ? 'bg-rose-500 shadow-[0_0_4px_#f43f5e]' : i >= 5 ? 'bg-amber-400' : 'bg-[#00e5cc]') 
+                          : 'bg-[#27272a]'
                       }`} 
                     />
                   );
@@ -980,8 +980,8 @@ export function PreviewPlayer({
                       key={`r_${i}`} 
                       className={`w-1.5 h-1.5 rounded-xs transition-colors duration-75 ${
                         active 
-                          ? (i === 6 ? 'bg-rose-500 shadow-[0_0_4px_#f43f5e]' : i >= 5 ? 'bg-amber-400' : 'bg-indigo-500') 
-                          : 'bg-zinc-800'
+                          ? (i === 6 ? 'bg-rose-500 shadow-[0_0_4px_#f43f5e]' : i >= 5 ? 'bg-amber-400' : 'bg-[#00e5cc]') 
+                          : 'bg-[#27272a]'
                       }`} 
                     />
                   );
@@ -1021,7 +1021,7 @@ export function PreviewPlayer({
             <button 
               onClick={onToggleCinemaMode}
               className={`p-1.5 sm:p-2 rounded-xl transition-colors cursor-pointer hidden sm:flex ${
-                isCinemaMode ? 'text-indigo-400 bg-indigo-500/20 border border-indigo-500/40' : 'text-zinc-400 hover:text-white'
+                isCinemaMode ? 'text-[#00e5cc] bg-[#00e5cc]/15 border border-[#00e5cc]/40' : 'text-zinc-400 hover:text-white'
               }`}
               title="Tryb Kinowy"
               aria-label="Tryb kinowy"

@@ -37,9 +37,9 @@ export function AudioVuMeter({ isPlaying, isMuted, className = '' }: AudioVuMete
   const rightPct = Math.round(levels.right * 100);
 
   return (
-    <div className={`flex items-center gap-1.5 bg-zinc-950 px-2 py-1.5 rounded-xl border border-zinc-800 text-[10px] font-mono select-none ${className}`} title="Miernik wysterowania dźwięku (VU Meter)">
+    <div className={`flex items-center gap-1.5 bg-[#141417] px-2 py-1.5 rounded-xl border border-[#27272a] text-[10px] font-mono select-none ${className}`} title="Miernik wysterowania dźwięku (VU Meter)">
       <div className="flex items-center gap-1 text-zinc-500 font-bold">
-        {isMuted ? <VolumeX className="w-3 h-3 text-rose-400" /> : <Volume2 className="w-3 h-3 text-indigo-400" />}
+        {isMuted ? <VolumeX className="w-3 h-3 text-rose-400" /> : <Volume2 className="w-3 h-3 text-[#00e5cc]" />}
         <span className="hidden sm:inline">VU</span>
       </div>
 

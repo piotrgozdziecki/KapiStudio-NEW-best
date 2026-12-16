@@ -112,6 +112,28 @@ const ai = new Proxy({} as GoogleGenAI, {
   }
 });
 
+let audioAiClient: GoogleGenAI | null = null;
+function getAudioAI(): GoogleGenAI {
+  if (!audioAiClient) {
+    audioAiClient = new GoogleGenAI({
+      apiKey: process.env.GEMINI_API_KEY || '',
+      apiVersion: 'v1beta',
+      httpOptions: {
+        headers: {
+          'User-Agent': 'aistudio-build',
+        }
+      }
+    });
+  }
+  return audioAiClient;
+}
+
+const audioAi = new Proxy({} as GoogleGenAI, {
+  get(_target, prop) {
+    return (getAudioAI() as any)[prop];
+  }
+});
+
 // Helper for retrying with exponential backoff on 429 (Rate Limit) or 503 (Unavailable / High Demand)
 async function retryWithBackoff<T>(fn: () => Promise<T>, retries = 2, delayMs = 1000): Promise<T> {
   try {
@@ -1553,6 +1575,132 @@ ${JSON.stringify(clips.map((c: any) => ({
       storyConcept: `Kinowa kronika wideo ułożona w naturalnej chronologii z płynnymi przejściami.`,
       musicSuggestion: "Akustyczny fortepian i orkiestra symfoniczna (75-90 BPM)",
       orderedSequence: fallbackSequence
+    });
+  }
+});
+
+// Transkrypcja mowy bezpośrednio ze ścieżki audio filmu/klipu (gemini-3.5-transcribe)
+app.post('/api/transcribe-audio', async (req, res) => {
+  try {
+    const { audioBase64, mimeType = 'audio/wav', language = 'pl-PL', durationSec = 10 } = req.body || {};
+
+    if (!audioBase64 || typeof audioBase64 !== 'string') {
+      return res.status(400).json({ error: 'Brak danych audio (audioBase64) do transkrypcji.' });
+    }
+
+    if (!process.env.GEMINI_API_KEY) {
+      return res.status(503).json({
+        error: 'Brak klucza GEMINI_API_KEY po stronie serwera. Skonfiguruj klucz w środowisku, aby transkrybować audio filmu.'
+      });
+    }
+
+    const langHintMap: Record<string, string> = {
+      'pl-PL': 'Polish',
+      'en-US': 'English',
+      'de-DE': 'German',
+      'es-ES': 'Spanish',
+      'fr-FR': 'French',
+      'uk-UA': 'Ukrainian'
+    };
+    const langName = langHintMap[language] || language || 'Polish';
+
+    const interaction = await audioAi.interactions.create({
+      model: 'gemini-3.5-transcribe',
+      input: [
+        {
+          type: 'audio',
+          data: audioBase64,
+          mime_type: mimeType
+        },
+        {
+          type: 'text',
+          text: `Transcribe the spoken dialogue in this audio accurately in ${langName}. Format short natural subtitle lines prefixed with [MM:SS] timestamps when possible. If there is only music or silence without speech, reply exactly with: [NO_SPEECH].`
+        }
+      ],
+      store: false
+    });
+
+    const rawText = (interaction.output_text || '').trim();
+    if (!rawText || rawText === '[NO_SPEECH]') {
+      return res.json({ transcript: '', segments: [] });
+    }
+
+    const safeDuration = Math.max(1, Number(durationSec) || 10);
+    const lines = rawText
+      .split(/\n+/)
+      .map((l: string) => l.trim())
+      .filter(Boolean);
+
+    const parsedTimed: Array<{ start: number; text: string }> = [];
+    const tsRegex = /^\[?(\d{1,2}):(\d{2})(?:[.,](\d{1,3}))?\]?\s*(?:[-–—]\s*\[?\d{1,2}:\d{2}(?:[.,]\d{1,3})?\]?\s*)?(.*)$/;
+
+    for (const line of lines) {
+      const m = line.match(tsRegex);
+      if (m && m[4]?.trim()) {
+        const mins = parseInt(m[1], 10);
+        const secs = parseInt(m[2], 10);
+        const ms = m[3] ? parseInt(m[3].padEnd(3, '0'), 10) / 1000 : 0;
+        parsedTimed.push({
+          start: Math.min(safeDuration - 0.5, mins * 60 + secs + ms),
+          text: m[4].trim()
+        });
+      }
+    }
+
+    let segments: Array<{ startTime: number; endTime: number; text: string }> = [];
+
+    if (parsedTimed.length > 0) {
+      segments = parsedTimed.map((entry, idx) => {
+        const nextStart = parsedTimed[idx + 1]?.start;
+        const endTime = nextStart && nextStart > entry.start + 0.3
+          ? Math.min(safeDuration, nextStart)
+          : Math.min(safeDuration, entry.start + Math.max(1.5, Math.min(5.0, entry.text.split(/\s+/).length * 0.45)));
+        return {
+          startTime: Number(entry.start.toFixed(2)),
+          endTime: Number(Math.max(entry.start + 0.6, endTime).toFixed(2)),
+          text: entry.text
+        };
+      });
+    } else {
+      // Split transcript into subtitle-sized chunks (max ~8 words each) proportionally across clip duration
+      const sentences = rawText
+        .replace(/\s+/g, ' ')
+        .split(/(?<=[.!?])\s+/)
+        .filter(Boolean);
+
+      const chunks: string[] = [];
+      for (const s of sentences) {
+        const words = s.split(/\s+/);
+        if (words.length <= 9) {
+          chunks.push(s);
+        } else {
+          for (let i = 0; i < words.length; i += 7) {
+            chunks.push(words.slice(i, i + 7).join(' '));
+          }
+        }
+      }
+
+      const totalWords = Math.max(1, chunks.reduce((acc, c) => acc + c.split(/\s+/).length, 0));
+      let cursor = 0;
+      segments = chunks.map((chunk) => {
+        const wCount = Math.max(1, chunk.split(/\s+/).length);
+        const span = Math.max(0.8, (wCount / totalWords) * safeDuration);
+        const startTime = Number(cursor.toFixed(2));
+        const endTime = Number(Math.min(safeDuration, cursor + span).toFixed(2));
+        cursor = Math.min(safeDuration, cursor + span);
+        return {
+          startTime,
+          endTime: Math.max(startTime + 0.6, endTime),
+          text: chunk
+        };
+      });
+    }
+
+    res.json({ transcript: rawText, segments });
+  } catch (err: any) {
+    console.error('[AI Transcribe Audio] Error:', err);
+    res.status(502).json({
+      error: err?.message || 'Nie udało się przetworzyć transkrypcji audio.'
     });
   }
 });

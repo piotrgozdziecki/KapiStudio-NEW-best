@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { 
   Film, 
   Layout, 
@@ -23,6 +23,7 @@ import {
   WifiOff,
   ChevronLeft,
   ChevronRight,
+  ChevronDown,
   ExternalLink,
   Edit2,
   CheckCircle2,
@@ -30,14 +31,15 @@ import {
   Play,
   Menu,
   X,
-  Truck
+  Type,
+  Zap,
+  Cpu
 } from 'lucide-react';
 import { useAuth } from '../../lib/firebase/AuthContext';
 import { PWAInstallButton } from '../common/PWAInstallButton';
 import { ConfirmModal } from '../common/ConfirmModal';
 import { useOnlineStatus } from '../../hooks/useOnlineStatus';
 import { GoogleDriveIcon } from '../GoogleDriveModal';
-import { Cpu, Zap } from 'lucide-react';
 
 function GoogleIcon({ className = "w-3.5 h-3.5" }: { className?: string }) {
   return (
@@ -116,12 +118,12 @@ function ModernAuthStatus({ isCollapsed = false }: { isCollapsed?: boolean }) {
       </button>
 
       {isMenuOpen && (
-        <div className="absolute bottom-full left-0 mb-2 w-56 bg-zinc-900/95 border border-zinc-800 rounded-2xl shadow-2xl p-2.5 z-50 flex flex-col backdrop-blur-xl animate-fadeIn">
-          <div className="px-2 py-2 border-b border-zinc-800/80 mb-1.5">
+        <div className="absolute bottom-full left-0 mb-2 w-56 bg-[#18181b] border border-[#27272a] rounded-2xl shadow-2xl p-2.5 z-50 flex flex-col backdrop-blur-xl animate-fadeIn">
+          <div className="px-2 py-2 border-b border-[#27272a] mb-1.5">
             <p className="text-xs text-white truncate font-medium">{user.displayName || 'Użytkownik'}</p>
             <p className="text-[11px] text-zinc-400 truncate">{user.email}</p>
-            <div className="flex items-center gap-1.5 mt-2 px-2 py-1 rounded-lg bg-zinc-800/80 border border-zinc-700/60 text-[10px] text-emerald-400">
-              <Cloud className="w-3 h-3 text-indigo-400" />
+            <div className="flex items-center gap-1.5 mt-2 px-2 py-1 rounded-lg bg-[#27272a]/80 border border-zinc-700/60 text-[10px] text-emerald-400">
+              <Cloud className="w-3 h-3 text-[#00e5cc]" />
               <span>Dysk Google: {hasDriveAccess ? 'Aktywny' : 'Brak uprawnień'}</span>
             </div>
           </div>
@@ -131,7 +133,7 @@ function ModernAuthStatus({ isCollapsed = false }: { isCollapsed?: boolean }) {
               setIsMenuOpen(false);
               login();
             }}
-            className="flex items-center gap-2 px-2.5 py-1.5 text-xs text-indigo-400 hover:bg-indigo-500/10 rounded-lg transition-colors w-full text-left cursor-pointer"
+            className="flex items-center gap-2 px-2.5 py-1.5 text-xs text-[#00e5cc] hover:bg-[#00e5cc]/10 rounded-lg transition-colors w-full text-left cursor-pointer"
           >
             <GoogleIcon className="w-3.5 h-3.5" />
             <span>Odśwież token Dysku</span>
@@ -180,6 +182,9 @@ interface StudioLayoutProps {
   onOpenVoiceRecorder?: () => void;
   onOpenTemplateGallery?: () => void;
   onOpenCommandPalette?: () => void;
+  onOpenAutoCaptions?: () => void;
+  onOpenBeatSync?: () => void;
+  onOpenSmartCut?: () => void;
   isDbConnected?: boolean;
 }
 
@@ -210,16 +215,47 @@ export function StudioLayout({
   onOpenVoiceRecorder, 
   onOpenTemplateGallery,
   onOpenCommandPalette,
+  onOpenAutoCaptions,
+  onOpenBeatSync,
+  onOpenSmartCut,
   isDbConnected = true 
 }: StudioLayoutProps) {
   
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(activeTab === 'montage');
   const [isMobileDrawerOpen, setIsMobileDrawerOpen] = useState(false);
+  const [isHeaderMenuOpen, setIsHeaderMenuOpen] = useState(false);
   const [isEditingName, setIsEditingName] = useState(false);
   const [tempName, setTempName] = useState(projectName);
   const [isResetConfirmOpen, setIsResetConfirmOpen] = useState(false);
+  const headerMenuRef = useRef<HTMLDivElement>(null);
   const { isOnline } = useOnlineStatus();
-  const { hasDriveAccess, login } = useAuth();
+  const { hasDriveAccess } = useAuth();
+
+  // Sync tempName when external projectName changes (e.g. cloud load or project reset)
+  useEffect(() => {
+    if (!isEditingName) {
+      setTempName(projectName);
+    }
+  }, [projectName, isEditingName]);
+
+  // Close header dropdown on outside click or Escape
+  useEffect(() => {
+    if (!isHeaderMenuOpen) return;
+    const handleClickOutside = (e: MouseEvent) => {
+      if (headerMenuRef.current && !headerMenuRef.current.contains(e.target as Node)) {
+        setIsHeaderMenuOpen(false);
+      }
+    };
+    const handleEscape = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setIsHeaderMenuOpen(false);
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    window.addEventListener('keydown', handleEscape);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      window.removeEventListener('keydown', handleEscape);
+    };
+  }, [isHeaderMenuOpen]);
 
   // Keyboard shortcut Ctrl+B or Cmd+B to collapse/expand sidebar
   useEffect(() => {
@@ -240,6 +276,8 @@ export function StudioLayout({
     setIsEditingName(false);
     if (tempName.trim() && onProjectNameChange) {
       onProjectNameChange(tempName.trim());
+    } else {
+      setTempName(projectName);
     }
   };
 
@@ -252,11 +290,11 @@ export function StudioLayout({
   ];
 
   return (
-    <div className="min-h-screen flex bg-[#09090b] text-[#f4f4f5] relative selection:bg-[#6366f1] selection:text-white overflow-x-hidden">
-      {/* Background ambient lighting in Linear/Raycast style */}
+    <div className="min-h-screen md:h-screen md:overflow-hidden flex bg-[#121214] text-[#f4f4f5] relative selection:bg-[#00e5cc] selection:text-[#09090b] overflow-x-hidden">
+      {/* Subtle CapCut Pro Dark ambient cyan glow */}
       <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
-        <div className="absolute top-0 left-1/3 w-[800px] h-[350px] bg-gradient-to-b from-indigo-500/10 via-purple-500/5 to-transparent blur-[140px]" />
-        <div className="absolute bottom-0 right-10 w-[500px] h-[400px] bg-emerald-500/5 blur-[160px]" />
+        <div className="absolute top-0 left-1/3 w-[800px] h-[320px] bg-gradient-to-b from-[#00e5cc]/8 via-cyan-500/4 to-transparent blur-[140px]" />
+        <div className="absolute bottom-0 right-10 w-[500px] h-[360px] bg-emerald-500/4 blur-[160px]" />
       </div>
 
       {/* Mobile Slide-Out Drawer Backdrop & Menu */}
@@ -266,11 +304,11 @@ export function StudioLayout({
             className="fixed inset-0 bg-black/80 backdrop-blur-sm"
             onClick={() => setIsMobileDrawerOpen(false)}
           />
-          <div className="relative w-4/5 max-w-xs bg-zinc-950 border-r border-zinc-800 h-full flex flex-col justify-between p-4 z-10 shadow-2xl">
-            <div className="flex items-center justify-between pb-4 border-b border-zinc-800">
+          <div className="relative w-4/5 max-w-xs bg-[#18181b] border-r border-[#27272a] h-full flex flex-col justify-between p-4 z-10 shadow-2xl">
+            <div className="flex items-center justify-between pb-4 border-b border-[#27272a]">
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-indigo-600 to-violet-500 flex items-center justify-center text-white shadow-lg">
-                  <Scissors className="w-4 h-4" />
+                <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-[#00e5cc] to-cyan-500 flex items-center justify-center text-[#09090b] shadow-lg shadow-[#00e5cc]/20">
+                  <Scissors className="w-4 h-4 stroke-[2.5]" />
                 </div>
                 <div>
                   <span className="text-sm font-bold text-white">KAPI-STUDIO</span>
@@ -279,7 +317,7 @@ export function StudioLayout({
               </div>
               <button
                 onClick={() => setIsMobileDrawerOpen(false)}
-                className="p-1.5 rounded-lg text-zinc-400 hover:text-white bg-zinc-900 border border-zinc-800"
+                className="p-1.5 rounded-lg text-zinc-400 hover:text-white bg-zinc-900 border border-[#27272a]"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -303,43 +341,79 @@ export function StudioLayout({
                       }}
                       className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium transition-all ${
                         isActive 
-                          ? 'bg-indigo-600 text-white font-semibold' 
-                          : 'text-zinc-400 hover:text-white hover:bg-zinc-900'
+                          ? 'bg-[#00e5cc] text-[#09090b] font-bold shadow-md shadow-[#00e5cc]/20' 
+                          : 'text-zinc-400 hover:text-white hover:bg-[#27272a]/70'
                       }`}
                     >
-                      <Icon className="w-4 h-4" />
+                      <Icon className={`w-4 h-4 ${isActive ? 'text-[#09090b]' : 'text-zinc-400'}`} />
                       <span>{item.label}</span>
                     </button>
                   );
                 })}
               </div>
 
-              <div className="space-y-1 pt-2 border-t border-zinc-800/80">
+              <div className="space-y-1 pt-2 border-t border-[#27272a]">
                 <span className="text-[10px] font-semibold text-zinc-500 uppercase tracking-wider block px-2">
                   Narzędzia Reżysera
                 </span>
-                {onOpenAiAssistant && (
-                  <button
-                    onClick={() => {
-                      setIsMobileDrawerOpen(false);
-                      onOpenAiAssistant();
-                    }}
-                    className="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs text-zinc-400 hover:text-white hover:bg-zinc-900"
-                  >
-                    <Sparkles className="w-4 h-4 text-indigo-400" />
-                    <span>Asystent Sekwencji</span>
-                  </button>
-                )}
                 {onOpenDirector && (
                   <button
                     onClick={() => {
                       setIsMobileDrawerOpen(false);
                       onOpenDirector();
                     }}
-                    className="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs text-zinc-400 hover:text-white hover:bg-zinc-900"
+                    className="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs text-zinc-300 hover:text-white hover:bg-[#27272a]/70"
                   >
-                    <Wand2 className="w-4 h-4 text-indigo-400" />
+                    <Wand2 className="w-4 h-4 text-[#00e5cc]" />
                     <span>Reżyseria & Montaż</span>
+                  </button>
+                )}
+                {onOpenAutoCaptions && (
+                  <button
+                    onClick={() => {
+                      setIsMobileDrawerOpen(false);
+                      onOpenAutoCaptions();
+                    }}
+                    className="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs text-zinc-300 hover:text-white hover:bg-[#27272a]/70"
+                  >
+                    <Type className="w-4 h-4 text-[#00e5cc]" />
+                    <span>Napisy & Transkrypcja</span>
+                  </button>
+                )}
+                {onOpenBeatSync && (
+                  <button
+                    onClick={() => {
+                      setIsMobileDrawerOpen(false);
+                      onOpenBeatSync();
+                    }}
+                    className="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs text-zinc-300 hover:text-white hover:bg-[#27272a]/70"
+                  >
+                    <Zap className="w-4 h-4 text-[#00e5cc]" />
+                    <span>Beat-Sync (Rytm)</span>
+                  </button>
+                )}
+                {onOpenSmartCut && (
+                  <button
+                    onClick={() => {
+                      setIsMobileDrawerOpen(false);
+                      onOpenSmartCut();
+                    }}
+                    className="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs text-zinc-300 hover:text-white hover:bg-[#27272a]/70"
+                  >
+                    <Scissors className="w-4 h-4 text-[#00e5cc]" />
+                    <span>Smart Cut (Usuń ciszę)</span>
+                  </button>
+                )}
+                {onOpenAiAssistant && (
+                  <button
+                    onClick={() => {
+                      setIsMobileDrawerOpen(false);
+                      onOpenAiAssistant();
+                    }}
+                    className="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs text-zinc-300 hover:text-white hover:bg-[#27272a]/70"
+                  >
+                    <Sparkles className="w-4 h-4 text-[#00e5cc]" />
+                    <span>Asystent Sekwencji</span>
                   </button>
                 )}
                 {onOpenVoiceRecorder && (
@@ -348,7 +422,7 @@ export function StudioLayout({
                       setIsMobileDrawerOpen(false);
                       onOpenVoiceRecorder();
                     }}
-                    className="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs text-zinc-400 hover:text-white hover:bg-zinc-900"
+                    className="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs text-zinc-300 hover:text-white hover:bg-[#27272a]/70"
                   >
                     <Mic className="w-4 h-4 text-emerald-400" />
                     <span>Dyktafon & Lektor</span>
@@ -360,9 +434,9 @@ export function StudioLayout({
                       setIsMobileDrawerOpen(false);
                       onOpenTemplateGallery();
                     }}
-                    className="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs text-zinc-400 hover:text-white hover:bg-zinc-900"
+                    className="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs text-zinc-300 hover:text-white hover:bg-[#27272a]/70"
                   >
-                    <Bookmark className="w-4 h-4 text-cyan-400" />
+                    <Bookmark className="w-4 h-4 text-[#00e5cc]" />
                     <span>Szablony Wideo</span>
                   </button>
                 )}
@@ -370,7 +444,7 @@ export function StudioLayout({
             </div>
 
             {/* Drawer Footer */}
-            <div className="pt-3 border-t border-zinc-800 space-y-2">
+            <div className="pt-3 border-t border-[#27272a] space-y-2">
               <PWAInstallButton isCompact={false} />
               <ModernAuthStatus isCollapsed={false} />
             </div>
@@ -380,22 +454,22 @@ export function StudioLayout({
 
       {/* Desktop Collapsible Sidebar (Hidden on Mobile) */}
       <aside 
-        className={`hidden md:flex relative z-30 shrink-0 h-screen sticky top-0 flex-col justify-between bg-[#0e0e12]/95 border-r border-zinc-800/80 backdrop-blur-2xl transition-all duration-300 ${
+        className={`hidden md:flex relative z-30 shrink-0 h-screen sticky top-0 flex-col justify-between bg-[#141417]/95 border-r border-[#27272a] backdrop-blur-2xl transition-all duration-300 ${
           isSidebarCollapsed ? 'w-16' : 'w-64'
         }`}
       >
         {/* Sidebar Header: Logo & Branding */}
-        <div className="p-3 border-b border-zinc-800/60">
+        <div className="p-3 border-b border-[#27272a]">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2.5 min-w-0">
-              <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-600 to-violet-500 flex items-center justify-center text-white shadow-lg shadow-indigo-500/20 shrink-0">
+              <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#00e5cc] to-cyan-500 flex items-center justify-center text-[#09090b] shadow-lg shadow-[#00e5cc]/20 shrink-0">
                 <Scissors className="w-4 h-4 stroke-[2.5]" />
               </div>
               {!isSidebarCollapsed && (
                 <div className="min-w-0">
                   <div className="flex items-center gap-1.5">
-                    <span className="text-sm font-bold tracking-tight text-white font-heading truncate">KAPI-STUDIO</span>
-                    <span className="px-1.5 py-0.5 rounded text-[9.5px] font-semibold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">PRO</span>
+                    <span className="text-sm font-bold tracking-tight text-white truncate">KAPI-STUDIO</span>
+                    <span className="px-1.5 py-0.5 rounded text-[9.5px] font-bold bg-[#00e5cc]/15 text-[#00e5cc] border border-[#00e5cc]/30">PRO</span>
                   </div>
                   <span className="text-[10.5px] text-zinc-400 block truncate">Studio Postprodukcji 4K</span>
                 </div>
@@ -404,7 +478,7 @@ export function StudioLayout({
 
             <button
               onClick={() => setIsSidebarCollapsed(!isSidebarCollapsed)}
-              className="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800/60 transition-colors cursor-pointer"
+              className="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-[#27272a] transition-colors cursor-pointer"
               title={isSidebarCollapsed ? 'Rozwiń pasek boczny (Ctrl+B)' : 'Zwiń pasek boczny (Ctrl+B)'}
             >
               {isSidebarCollapsed ? <ChevronRight className="w-4 h-4" /> : <ChevronLeft className="w-4 h-4" />}
@@ -431,12 +505,12 @@ export function StudioLayout({
                     onClick={() => onTabChange(item.id)}
                     className={`w-full flex items-center ${isSidebarCollapsed ? 'justify-center p-2.5' : 'justify-start gap-3 px-3 py-2.5'} rounded-xl transition-all cursor-pointer font-medium text-xs ${
                       isActive 
-                        ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-600/30 font-semibold' 
-                        : 'text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800/60'
+                        ? 'bg-[#00e5cc] text-[#09090b] shadow-lg shadow-[#00e5cc]/20 font-bold' 
+                        : 'text-zinc-400 hover:text-zinc-100 hover:bg-[#27272a]/70'
                     }`}
                     title={isSidebarCollapsed ? `${item.label} (${item.desc})` : undefined}
                   >
-                    <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-white' : 'text-zinc-400'}`} />
+                    <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-[#09090b]' : 'text-zinc-400'}`} />
                     {!isSidebarCollapsed && (
                       <span className="truncate">{item.label}</span>
                     )}
@@ -454,32 +528,65 @@ export function StudioLayout({
               </span>
             )}
             <div className="space-y-1">
-              {onOpenAiAssistant && (
-                <button
-                  onClick={onOpenAiAssistant}
-                  className={`w-full flex items-center ${isSidebarCollapsed ? 'justify-center p-2.5' : 'justify-start gap-3 px-3 py-2'} rounded-xl text-xs text-zinc-400 hover:text-white hover:bg-zinc-800/60 transition-colors cursor-pointer`}
-                  title="Asystent Sekwencji i Cięć"
-                >
-                  <Sparkles className="w-4 h-4 text-indigo-400 shrink-0" />
-                  {!isSidebarCollapsed && <span className="truncate">Asystent Sekwencji</span>}
-                </button>
-              )}
-
               {onOpenDirector && (
                 <button
                   onClick={onOpenDirector}
-                  className={`w-full flex items-center ${isSidebarCollapsed ? 'justify-center p-2.5' : 'justify-start gap-3 px-3 py-2'} rounded-xl text-xs text-zinc-400 hover:text-white hover:bg-zinc-800/60 transition-colors cursor-pointer`}
+                  className={`w-full flex items-center ${isSidebarCollapsed ? 'justify-center p-2.5' : 'justify-start gap-3 px-3 py-2'} rounded-xl text-xs text-zinc-400 hover:text-white hover:bg-[#27272a]/70 transition-colors cursor-pointer`}
                   title="Centrum Reżyserii & Smart Montage"
                 >
-                  <Wand2 className="w-4 h-4 text-indigo-400 shrink-0" />
+                  <Wand2 className="w-4 h-4 text-[#00e5cc] shrink-0" />
                   {!isSidebarCollapsed && <span className="truncate">Reżyseria & Montaż</span>}
+                </button>
+              )}
+
+              {onOpenAutoCaptions && (
+                <button
+                  onClick={onOpenAutoCaptions}
+                  className={`w-full flex items-center ${isSidebarCollapsed ? 'justify-center p-2.5' : 'justify-start gap-3 px-3 py-2'} rounded-xl text-xs text-zinc-400 hover:text-white hover:bg-[#27272a]/70 transition-colors cursor-pointer`}
+                  title="Automatyczne Napisy i Transkrypcja AI"
+                >
+                  <Type className="w-4 h-4 text-[#00e5cc] shrink-0" />
+                  {!isSidebarCollapsed && <span className="truncate">Napisy & AI Audio</span>}
+                </button>
+              )}
+
+              {onOpenBeatSync && (
+                <button
+                  onClick={onOpenBeatSync}
+                  className={`w-full flex items-center ${isSidebarCollapsed ? 'justify-center p-2.5' : 'justify-start gap-3 px-3 py-2'} rounded-xl text-xs text-zinc-400 hover:text-white hover:bg-[#27272a]/70 transition-colors cursor-pointer`}
+                  title="Beat-Sync: Montaż do rytmu muzyki"
+                >
+                  <Zap className="w-4 h-4 text-[#00e5cc] shrink-0" />
+                  {!isSidebarCollapsed && <span className="truncate">Beat-Sync</span>}
+                </button>
+              )}
+
+              {onOpenSmartCut && (
+                <button
+                  onClick={onOpenSmartCut}
+                  className={`w-full flex items-center ${isSidebarCollapsed ? 'justify-center p-2.5' : 'justify-start gap-3 px-3 py-2'} rounded-xl text-xs text-zinc-400 hover:text-white hover:bg-[#27272a]/70 transition-colors cursor-pointer`}
+                  title="Smart Cut: Usuwanie ciszy i przerw"
+                >
+                  <Scissors className="w-4 h-4 text-[#00e5cc] shrink-0" />
+                  {!isSidebarCollapsed && <span className="truncate">Smart Cut</span>}
+                </button>
+              )}
+
+              {onOpenAiAssistant && (
+                <button
+                  onClick={onOpenAiAssistant}
+                  className={`w-full flex items-center ${isSidebarCollapsed ? 'justify-center p-2.5' : 'justify-start gap-3 px-3 py-2'} rounded-xl text-xs text-zinc-400 hover:text-white hover:bg-[#27272a]/70 transition-colors cursor-pointer`}
+                  title="Asystent Sekwencji i Cięć"
+                >
+                  <Sparkles className="w-4 h-4 text-[#00e5cc] shrink-0" />
+                  {!isSidebarCollapsed && <span className="truncate">Asystent Sekwencji</span>}
                 </button>
               )}
 
               {onOpenVoiceRecorder && (
                 <button
                   onClick={onOpenVoiceRecorder}
-                  className={`w-full flex items-center ${isSidebarCollapsed ? 'justify-center p-2.5' : 'justify-start gap-3 px-3 py-2'} rounded-xl text-xs text-zinc-400 hover:text-white hover:bg-zinc-800/60 transition-colors cursor-pointer`}
+                  className={`w-full flex items-center ${isSidebarCollapsed ? 'justify-center p-2.5' : 'justify-start gap-3 px-3 py-2'} rounded-xl text-xs text-zinc-400 hover:text-white hover:bg-[#27272a]/70 transition-colors cursor-pointer`}
                   title="Nagraj Lektora lub Podkład Audio"
                 >
                   <Mic className="w-4 h-4 text-emerald-400 shrink-0" />
@@ -490,7 +597,7 @@ export function StudioLayout({
               {onOpenTemplateGallery && (
                 <button
                   onClick={onOpenTemplateGallery}
-                  className={`w-full flex items-center ${isSidebarCollapsed ? 'justify-center p-2.5' : 'justify-start gap-3 px-3 py-2'} rounded-xl text-xs text-zinc-400 hover:text-white hover:bg-zinc-800/60 transition-colors cursor-pointer`}
+                  className={`w-full flex items-center ${isSidebarCollapsed ? 'justify-center p-2.5' : 'justify-start gap-3 px-3 py-2'} rounded-xl text-xs text-zinc-400 hover:text-white hover:bg-[#27272a]/70 transition-colors cursor-pointer`}
                   title="Wybierz Gotowy Szablon Montażowy"
                 >
                   <Bookmark className="w-4 h-4 text-cyan-400 shrink-0" />
@@ -513,7 +620,7 @@ export function StudioLayout({
                 className={`w-full flex items-center ${isSidebarCollapsed ? 'justify-center p-2.5' : 'justify-start gap-2.5 px-3 py-2'} rounded-xl text-xs transition-colors cursor-pointer ${
                   hasDriveAccess 
                     ? 'text-emerald-400 hover:bg-emerald-500/10' 
-                    : 'text-zinc-400 hover:text-white hover:bg-zinc-800/60'
+                    : 'text-zinc-400 hover:text-white hover:bg-[#27272a]/70'
                 }`}
                 title="Google Drive: import i eksport wideo"
               >
@@ -528,14 +635,14 @@ export function StudioLayout({
 
               <button
                 onClick={() => onTabChange('settings')}
-                className={`w-full flex items-center ${isSidebarCollapsed ? 'justify-center p-2.5' : 'justify-start gap-2.5 px-3 py-2'} rounded-xl text-xs transition-colors cursor-pointer text-zinc-400 hover:text-white hover:bg-zinc-800/60`}
+                className={`w-full flex items-center ${isSidebarCollapsed ? 'justify-center p-2.5' : 'justify-start gap-2.5 px-3 py-2'} rounded-xl text-xs transition-colors cursor-pointer text-zinc-400 hover:text-white hover:bg-[#27272a]/70`}
                 title="Status bazy Firestore"
               >
-                <Cloud className={`w-4 h-4 shrink-0 ${isDbConnected ? 'text-indigo-400' : 'text-zinc-600'}`} />
+                <Cloud className={`w-4 h-4 shrink-0 ${isDbConnected ? 'text-[#00e5cc]' : 'text-zinc-600'}`} />
                 {!isSidebarCollapsed && (
                   <div className="flex items-center justify-between flex-1 min-w-0">
                     <span className="truncate">Chmura Firestore</span>
-                    <span className={`w-2 h-2 rounded-full ${isDbConnected ? 'bg-indigo-400 shadow-[0_0_8px_rgba(129,140,248,0.5)]' : 'bg-zinc-600'}`} />
+                    <span className={`w-2 h-2 rounded-full ${isDbConnected ? 'bg-[#00e5cc] shadow-[0_0_8px_rgba(0,229,204,0.5)]' : 'bg-zinc-600'}`} />
                   </div>
                 )}
               </button>
@@ -545,7 +652,7 @@ export function StudioLayout({
           {!isSidebarCollapsed ? (
             <div className="p-3 rounded-2xl bg-[#18181b] border border-[#27272a] shadow-xl backdrop-blur-xl flex items-center gap-3 relative overflow-hidden group">
               <div className="relative shrink-0">
-                <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-cyan-500/20 to-indigo-500/20 border border-cyan-500/40 flex items-center justify-center text-[#00e5cc] shadow-inner">
+                <div className="w-10 h-10 rounded-xl bg-[#00e5cc]/15 border border-[#00e5cc]/40 flex items-center justify-center text-[#00e5cc] shadow-inner">
                   <Cpu className="w-5 h-5 text-[#00e5cc]" />
                 </div>
                 <div className="absolute -bottom-1 -right-1 w-3.5 h-3.5 rounded-full bg-emerald-500 text-black flex items-center justify-center shadow">
@@ -573,7 +680,7 @@ export function StudioLayout({
         </div>
 
         {/* Sidebar Footer: User & PWA */}
-        <div className="p-3 border-t border-zinc-800/60 space-y-2">
+        <div className="p-3 border-t border-[#27272a] space-y-2">
           <PWAInstallButton isCompact={isSidebarCollapsed} />
           <ModernAuthStatus isCollapsed={isSidebarCollapsed} />
         </div>
@@ -582,40 +689,229 @@ export function StudioLayout({
       {/* Main Content Area */}
       <div className="flex-1 flex flex-col min-w-0 h-full overflow-hidden relative">
         {/* Top Header Bar */}
-        <header className="h-12 w-full border-b border-[#27272a] bg-[#18181b] px-3 sm:px-4 flex items-center justify-between shrink-0 z-40 gap-4 select-none">
-          {/* Left: Kapi-Studio Logo + Menu dropdown + Auto-Save Status */}
+        <header className="h-12 w-full border-b border-[#27272a] bg-[#18181b] px-3 sm:px-4 flex items-center justify-between shrink-0 z-40 gap-4 select-none relative">
+          {/* Left: Kapi-Studio Logo + Functional Menu Dropdown + Auto-Save Status */}
           <div className="flex items-center gap-3 sm:gap-4 min-w-0">
             <button
               onClick={() => setIsMobileDrawerOpen(true)}
-              className="md:hidden p-1.5 rounded-lg text-zinc-300 hover:text-white bg-zinc-900 border border-zinc-800 cursor-pointer"
+              className="md:hidden p-1.5 rounded-lg text-zinc-300 hover:text-white bg-zinc-900 border border-[#27272a] cursor-pointer"
               title="Otwórz menu"
             >
               <Menu className="w-5 h-5" />
             </button>
 
-            {/* Kapi-Studio Logo & Menu */}
-            <div className="flex items-center gap-3">
-              <div className="w-7 h-7 rounded-lg bg-gradient-to-tr from-cyan-500 to-indigo-600 flex items-center justify-center text-black font-extrabold shadow-sm">
-                <Scissors className="w-5 h-5 text-white" />
-              </div>
-              <span className="font-bold text-xs tracking-tight text-white hidden sm:inline font-sans">Kapi-Studio</span>
+            {/* Kapi-Studio Logo & Functional Desktop Header Menu Dropdown */}
+            <div className="flex items-center gap-3 relative" ref={headerMenuRef}>
+              <button
+                type="button"
+                onClick={() => onTabChange('project')}
+                className="flex items-center gap-2.5 cursor-pointer group"
+                title="Przejdź do przeglądu projektu"
+              >
+                <div className="w-7 h-7 rounded-lg bg-gradient-to-tr from-[#00e5cc] to-cyan-500 flex items-center justify-center text-[#09090b] font-extrabold shadow-sm">
+                  <Scissors className="w-4 h-4 stroke-[2.5]" />
+                </div>
+                <span className="font-bold text-xs tracking-tight text-white hidden sm:inline font-sans group-hover:text-[#00e5cc] transition-colors">
+                  Kapi-Studio
+                </span>
+              </button>
+
               <button 
-                onClick={() => setIsMobileDrawerOpen(prev => !prev)}
-                className="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#27272a] hover:bg-[#323238] text-xs font-semibold text-zinc-300 transition-colors cursor-pointer"
+                type="button"
+                onClick={() => setIsHeaderMenuOpen(prev => !prev)}
+                aria-expanded={isHeaderMenuOpen}
+                aria-haspopup="menu"
+                className={`hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap border ${
+                  isHeaderMenuOpen
+                    ? 'bg-[#00e5cc]/15 text-[#00e5cc] border-[#00e5cc]/40'
+                    : 'bg-[#27272a] hover:bg-[#323238] text-zinc-200 border-transparent'
+                }`}
               >
                 <span>Menu</span>
-                <span className="text-[10px] text-zinc-400">▾</span>
+                <ChevronDown className={`w-3.5 h-3.5 transition-transform ${isHeaderMenuOpen ? 'rotate-180 text-[#00e5cc]' : 'text-zinc-400'}`} />
               </button>
+
+              {/* Functional Header Dropdown Menu */}
+              {isHeaderMenuOpen && (
+                <div 
+                  role="menu"
+                  className="absolute top-full left-0 mt-2 w-72 bg-[#18181b] border border-[#27272a] rounded-2xl shadow-[0_24px_60px_rgba(0,0,0,0.85)] p-2 z-50 animate-fadeIn flex flex-col gap-1.5 backdrop-blur-xl"
+                >
+                  {/* Workspace Sections */}
+                  <div className="px-2 pt-1 pb-0.5 text-[10px] font-semibold uppercase tracking-wider text-zinc-500">
+                    Zakładki Studia
+                  </div>
+                  <div className="grid grid-cols-2 gap-1">
+                    {navItems.map((item) => {
+                      const Icon = item.icon;
+                      const isActive = activeTab === item.id;
+                      return (
+                        <button
+                          key={item.id}
+                          role="menuitem"
+                          onClick={() => {
+                            onTabChange(item.id);
+                            setIsHeaderMenuOpen(false);
+                          }}
+                          className={`flex items-center gap-2 px-2.5 py-2 rounded-xl text-xs font-medium transition-colors cursor-pointer text-left ${
+                            isActive
+                              ? 'bg-[#00e5cc] text-[#09090b] font-bold'
+                              : 'text-zinc-300 hover:text-white hover:bg-[#27272a]'
+                          }`}
+                        >
+                          <Icon className="w-3.5 h-3.5 shrink-0" />
+                          <span className="truncate">{item.label}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  <div className="h-px bg-[#27272a] my-0.5" />
+
+                  {/* Smart Tools */}
+                  <div className="px-2 pt-0.5 text-[10px] font-semibold uppercase tracking-wider text-zinc-500">
+                    Narzędzia i Automatyzacja
+                  </div>
+                  <div className="flex flex-col gap-0.5">
+                    {onOpenDirector && (
+                      <button
+                        role="menuitem"
+                        onClick={() => { setIsHeaderMenuOpen(false); onOpenDirector(); }}
+                        className="flex items-center justify-between px-2.5 py-1.5 rounded-xl text-xs text-zinc-200 hover:text-white hover:bg-[#27272a] transition-colors cursor-pointer"
+                      >
+                        <span className="flex items-center gap-2"><Wand2 className="w-3.5 h-3.5 text-[#00e5cc]" /> Reżyseria AI & Montaż</span>
+                      </button>
+                    )}
+                    {onOpenAutoCaptions && (
+                      <button
+                        role="menuitem"
+                        onClick={() => { setIsHeaderMenuOpen(false); onOpenAutoCaptions(); }}
+                        className="flex items-center justify-between px-2.5 py-1.5 rounded-xl text-xs text-zinc-200 hover:text-white hover:bg-[#27272a] transition-colors cursor-pointer"
+                      >
+                        <span className="flex items-center gap-2"><Type className="w-3.5 h-3.5 text-[#00e5cc]" /> Napisy & Transkrypcja</span>
+                      </button>
+                    )}
+                    {onOpenBeatSync && (
+                      <button
+                        role="menuitem"
+                        onClick={() => { setIsHeaderMenuOpen(false); onOpenBeatSync(); }}
+                        className="flex items-center justify-between px-2.5 py-1.5 rounded-xl text-xs text-zinc-200 hover:text-white hover:bg-[#27272a] transition-colors cursor-pointer"
+                      >
+                        <span className="flex items-center gap-2"><Zap className="w-3.5 h-3.5 text-[#00e5cc]" /> Beat-Sync (Rytm)</span>
+                      </button>
+                    )}
+                    {onOpenSmartCut && (
+                      <button
+                        role="menuitem"
+                        onClick={() => { setIsHeaderMenuOpen(false); onOpenSmartCut(); }}
+                        className="flex items-center justify-between px-2.5 py-1.5 rounded-xl text-xs text-zinc-200 hover:text-white hover:bg-[#27272a] transition-colors cursor-pointer"
+                      >
+                        <span className="flex items-center gap-2"><Scissors className="w-3.5 h-3.5 text-[#00e5cc]" /> Smart Cut (Usuń ciszę)</span>
+                      </button>
+                    )}
+                    {onOpenVoiceRecorder && (
+                      <button
+                        role="menuitem"
+                        onClick={() => { setIsHeaderMenuOpen(false); onOpenVoiceRecorder(); }}
+                        className="flex items-center justify-between px-2.5 py-1.5 rounded-xl text-xs text-zinc-200 hover:text-white hover:bg-[#27272a] transition-colors cursor-pointer"
+                      >
+                        <span className="flex items-center gap-2"><Mic className="w-3.5 h-3.5 text-emerald-400" /> Dyktafon & Lektor</span>
+                      </button>
+                    )}
+                    {onOpenTemplateGallery && (
+                      <button
+                        role="menuitem"
+                        onClick={() => { setIsHeaderMenuOpen(false); onOpenTemplateGallery(); }}
+                        className="flex items-center justify-between px-2.5 py-1.5 rounded-xl text-xs text-zinc-200 hover:text-white hover:bg-[#27272a] transition-colors cursor-pointer"
+                      >
+                        <span className="flex items-center gap-2"><Bookmark className="w-3.5 h-3.5 text-[#00e5cc]" /> Szablony Wideo</span>
+                      </button>
+                    )}
+                  </div>
+
+                  <div className="h-px bg-[#27272a] my-0.5" />
+
+                  {/* Project Actions */}
+                  <div className="flex flex-col gap-0.5">
+                    <button
+                      role="menuitem"
+                      onClick={() => { setIsHeaderMenuOpen(false); onSave(); }}
+                      className="flex items-center justify-between px-2.5 py-1.5 rounded-xl text-xs text-zinc-200 hover:text-white hover:bg-[#27272a] transition-colors cursor-pointer"
+                    >
+                      <span className="flex items-center gap-2"><Save className="w-3.5 h-3.5 text-[#00e5cc]" /> Zapisz Projekt</span>
+                      <span className="text-[10px] font-mono text-zinc-500">⌘S</span>
+                    </button>
+                    {onToggleHealthPanel && (
+                      <button
+                        role="menuitem"
+                        onClick={() => { setIsHeaderMenuOpen(false); onToggleHealthPanel(); }}
+                        className="flex items-center justify-between px-2.5 py-1.5 rounded-xl text-xs text-zinc-200 hover:text-white hover:bg-[#27272a] transition-colors cursor-pointer"
+                      >
+                        <span className="flex items-center gap-2"><Activity className="w-3.5 h-3.5 text-emerald-400" /> {isHealthPanelOpen ? 'Ukryj Diagnostykę' : 'Diagnostyka Projektu'}</span>
+                      </button>
+                    )}
+                    {onOpenCommandPalette && (
+                      <button
+                        role="menuitem"
+                        onClick={() => { setIsHeaderMenuOpen(false); onOpenCommandPalette(); }}
+                        className="flex items-center justify-between px-2.5 py-1.5 rounded-xl text-xs text-zinc-200 hover:text-white hover:bg-[#27272a] transition-colors cursor-pointer"
+                      >
+                        <span className="flex items-center gap-2"><Keyboard className="w-3.5 h-3.5 text-zinc-400" /> Paleta Poleceń</span>
+                        <span className="text-[10px] font-mono text-zinc-500">⌘K</span>
+                      </button>
+                    )}
+                    <button
+                      role="menuitem"
+                      onClick={() => { setIsHeaderMenuOpen(false); setIsSidebarCollapsed(prev => !prev); }}
+                      className="flex items-center justify-between px-2.5 py-1.5 rounded-xl text-xs text-zinc-200 hover:text-white hover:bg-[#27272a] transition-colors cursor-pointer"
+                    >
+                      <span className="flex items-center gap-2">
+                        {isSidebarCollapsed ? <ChevronRight className="w-3.5 h-3.5 text-zinc-400" /> : <ChevronLeft className="w-3.5 h-3.5 text-zinc-400" />}
+                        {isSidebarCollapsed ? 'Rozwiń pasek boczny' : 'Zwiń pasek boczny'}
+                      </span>
+                      <span className="text-[10px] font-mono text-zinc-500">⌘B</span>
+                    </button>
+                    {onResetProject && (
+                      <button
+                        role="menuitem"
+                        onClick={() => { setIsHeaderMenuOpen(false); setIsResetConfirmOpen(true); }}
+                        className="flex items-center gap-2 px-2.5 py-1.5 rounded-xl text-xs text-rose-400 hover:text-rose-300 hover:bg-rose-500/10 transition-colors cursor-pointer"
+                      >
+                        <RotateCcw className="w-3.5 h-3.5" />
+                        <span>Zresetuj Projekt</span>
+                      </button>
+                    )}
+                  </div>
+                </div>
+              )}
             </div>
 
             {/* Auto-Saved Status */}
             <div 
               className="hidden lg:flex items-center gap-2 text-xs text-zinc-400 font-sans"
-              title={autoSaveStatus === 'saved' ? 'Wszystkie zmiany zapisane w chmurze' : 'Zapisywanie...'}
+              title={
+                autoSaveStatus === 'saving' || isSaving
+                  ? 'Zapisywanie zmian...'
+                  : lastSavedAt
+                  ? `Ostatni zapis: ${lastSavedAt}`
+                  : hasUnsavedChanges
+                  ? `Automatyczny zapis za ${secondsUntilAutoSave}s`
+                  : 'Wszystkie zmiany zapisane'
+              }
             >
-              <span className="w-2 h-2 rounded-full bg-cyan-400 shadow-[0_0_8px_rgba(0,229,204,0.6)]" />
-              <span className="text-zinc-400 font-medium text-xs">
-                {autoSaveStatus === 'saving' ? 'Zapisywanie...' : 'Zapisano w chmurze'}
+              <span className={`w-2 h-2 rounded-full ${
+                autoSaveStatus === 'saving' || isSaving
+                  ? 'bg-amber-400 animate-pulse'
+                  : hasUnsavedChanges
+                  ? 'bg-zinc-400'
+                  : 'bg-[#00e5cc] shadow-[0_0_8px_rgba(0,229,204,0.6)]'
+              }`} />
+              <span className="text-zinc-400 font-medium text-xs whitespace-nowrap">
+                {autoSaveStatus === 'saving' || isSaving
+                  ? 'Zapisywanie...'
+                  : hasUnsavedChanges
+                  ? 'Niezapisane zmiany'
+                  : 'Zapisano w chmurze'}
               </span>
             </div>
           </div>
@@ -628,9 +924,15 @@ export function StudioLayout({
                 value={tempName}
                 onChange={(e) => setTempName(e.target.value)}
                 onBlur={handleFinishNameEdit}
-                onKeyDown={(e) => e.key === 'Enter' && handleFinishNameEdit()}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter') handleFinishNameEdit();
+                  if (e.key === 'Escape') {
+                    setTempName(projectName);
+                    setIsEditingName(false);
+                  }
+                }}
                 autoFocus
-                className="bg-[#27272a] border border-cyan-500 rounded-lg px-3 py-1 text-xs text-white focus:outline-none w-52 text-center font-semibold font-sans"
+                className="bg-[#27272a] border border-[#00e5cc] rounded-lg px-3 py-1 text-xs text-white focus:outline-none w-52 text-center font-semibold font-sans"
               />
             ) : (
               <div 
@@ -641,7 +943,7 @@ export function StudioLayout({
                 <h1 className="text-xs font-semibold text-zinc-200 truncate group-hover:text-white transition-colors font-sans">
                   {projectName || 'Nowy Projekt'}
                 </h1>
-                <Edit2 className="w-4 h-4 text-zinc-500 group-hover:text-zinc-300 transition-colors shrink-0" />
+                <Edit2 className="w-3.5 h-3.5 text-zinc-500 group-hover:text-zinc-300 transition-colors shrink-0" />
               </div>
             )}
           </div>
@@ -654,10 +956,10 @@ export function StudioLayout({
             {/* Shortcut Trigger (Cmd+K) */}
             <button
               onClick={onOpenCommandPalette}
-              className="hidden md:flex items-center gap-2 px-3 py-1.5 bg-[#27272a] hover:bg-[#323238] border border-[#3f3f46]/50 rounded-lg text-zinc-300 hover:text-white text-xs font-semibold font-sans transition-colors cursor-pointer"
+              className="hidden md:flex items-center gap-2 px-3 py-1.5 bg-[#27272a] hover:bg-[#323238] border border-[#3f3f46]/50 rounded-lg text-zinc-300 hover:text-white text-xs font-semibold font-sans transition-colors cursor-pointer whitespace-nowrap"
               title="Skróty i paleta poleceń (Cmd+K / Ctrl+K)"
             >
-              <Keyboard className="w-5 h-5 text-cyan-400" />
+              <Keyboard className="w-4 h-4 text-[#00e5cc]" />
               <span>Polecenia (⌘K)</span>
             </button>
 
@@ -669,7 +971,7 @@ export function StudioLayout({
                 className="p-1 rounded text-zinc-400 hover:text-white hover:bg-[#323238] disabled:opacity-30 cursor-pointer transition-colors"
                 title="Cofnij (Ctrl+Z)"
               >
-                <Undo2 className="w-5 h-5" />
+                <Undo2 className="w-4 h-4" />
               </button>
               <button
                 onClick={onRedo}
@@ -677,17 +979,17 @@ export function StudioLayout({
                 className="p-1 rounded text-zinc-400 hover:text-white hover:bg-[#323238] disabled:opacity-30 cursor-pointer transition-colors"
                 title="Ponów (Ctrl+Y)"
               >
-                <Redo2 className="w-5 h-5" />
+                <Redo2 className="w-4 h-4" />
               </button>
             </div>
 
-            {/* Studio Turquoise Export Button */}
+            {/* Studio Cyan Export Button */}
             <button
               onClick={() => onTabChange('export')}
-              className="bg-[#00e5cc] hover:bg-[#14f3db] text-black font-bold text-xs px-3.5 py-1.5 rounded-lg shadow-md shadow-cyan-950/40 active:scale-95 transition-all flex items-center gap-2 cursor-pointer font-sans"
+              className="bg-[#00e5cc] hover:bg-[#14f3db] text-[#09090b] font-bold text-xs px-3.5 py-1.5 rounded-lg shadow-md shadow-[#00e5cc]/20 active:scale-95 transition-all flex items-center gap-2 cursor-pointer font-sans whitespace-nowrap"
               title="Wyrenderuj i pobierz plik MP4 (GPU 4K WebCodecs)"
             >
-              <Download className="w-5 h-5 text-black stroke-[2.5]" />
+              <Download className="w-4 h-4 text-[#09090b] stroke-[2.5]" />
               <span className="font-bold">Eksport</span>
             </button>
           </div>
@@ -706,15 +1008,15 @@ export function StudioLayout({
 
         {/* Recovery available banner */}
         {recoveryAvailable && onRestoreRecovery && (
-          <div className="bg-indigo-950/40 border-b border-indigo-800/40 px-4 py-1.5 flex items-center justify-between text-xs text-indigo-200 backdrop-blur-md shrink-0 animate-fadeIn">
+          <div className="bg-[#00e5cc]/10 border-b border-[#00e5cc]/30 px-4 py-1.5 flex items-center justify-between text-xs text-cyan-100 backdrop-blur-md shrink-0 animate-fadeIn">
             <div className="flex items-center gap-2">
-              <Activity className="w-3.5 h-3.5 text-indigo-400 shrink-0" />
+              <Activity className="w-3.5 h-3.5 text-[#00e5cc] shrink-0" />
               <span>Wykryto niezapisaną wersję projektu. Czy chcesz ją przywrócić?</span>
             </div>
             <div className="flex items-center gap-2">
               <button
                 onClick={onRestoreRecovery}
-                className="px-2 py-0.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded text-xs font-medium transition-colors cursor-pointer"
+                className="px-2.5 py-0.5 bg-[#00e5cc] hover:bg-[#14f3db] text-[#09090b] rounded text-xs font-bold transition-colors cursor-pointer"
               >
                 Przywróć
               </button>
@@ -730,14 +1032,14 @@ export function StudioLayout({
           </div>
         )}
 
-        {/* Main Work Area without any page-level scrolling */}
-        <main className="flex-1 w-full h-full overflow-hidden p-0 relative flex flex-col pb-16 md:pb-0">
+        {/* Main Work Area */}
+        <main className="flex-1 w-full h-full min-h-0 overflow-hidden p-0 relative flex flex-col pb-16 md:pb-0">
           {children}
         </main>
       </div>
 
       {/* Mobile Bottom Navigation Bar (Fixed for Smartphones & Tablets with 48px+ touch targets) */}
-      <nav className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#09090b]/95 border-t border-zinc-800/80 backdrop-blur-2xl px-2 py-1 flex items-center justify-around pb-safe shadow-[0_-8px_24px_rgba(0,0,0,0.8)]">
+      <nav className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#121214]/95 border-t border-[#27272a] backdrop-blur-2xl px-2 py-1 flex items-center justify-around pb-safe shadow-[0_-8px_24px_rgba(0,0,0,0.8)]">
         {navItems.map((item) => {
           const Icon = item.icon;
           const isActive = activeTab === item.id;
@@ -747,11 +1049,11 @@ export function StudioLayout({
               onClick={() => onTabChange(item.id)}
               className={`flex flex-col items-center justify-center gap-0.5 py-1.5 px-3 rounded-xl transition-all cursor-pointer min-w-[56px] min-h-[48px] touch-manipulation active:scale-95 ${
                 isActive
-                  ? 'text-indigo-400 font-bold scale-105'
+                  ? 'text-[#00e5cc] font-bold scale-105'
                   : 'text-zinc-400 hover:text-zinc-200'
               }`}
             >
-              <div className={`p-1.5 rounded-xl transition-colors ${isActive ? 'bg-indigo-600/25 text-indigo-300 shadow-[0_0_12px_rgba(99,102,241,0.3)]' : ''}`}>
+              <div className={`p-1.5 rounded-xl transition-colors ${isActive ? 'bg-[#00e5cc]/15 text-[#00e5cc] shadow-[0_0_12px_rgba(0,229,204,0.25)]' : ''}`}>
                 <Icon className="w-4 h-4" />
               </div>
               <span className="text-[10px] tracking-tight font-medium">{item.label}</span>

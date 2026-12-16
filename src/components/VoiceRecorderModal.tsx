@@ -345,37 +345,37 @@ export function VoiceRecorderModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-xl p-4 animate-in fade-in">
-      <div className="w-full max-w-xl rounded-3xl glass-panel p-6 text-white shadow-2xl relative border border-white/15 max-h-[90vh] overflow-y-auto custom-scrollbar">
+      <div className="w-full max-w-xl rounded-2xl bg-[#18181b] border border-[#27272a] p-6 text-zinc-100 shadow-2xl relative max-h-[90vh] overflow-y-auto custom-scrollbar">
         <button
           onClick={onClose}
-          className="absolute top-5 right-5 w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-white/80 hover:text-white hover:bg-white/20 transition cursor-pointer z-10"
+          className="absolute top-5 right-5 w-8 h-8 rounded-lg bg-[#141417] border border-[#27272a] flex items-center justify-center text-zinc-400 hover:text-white hover:bg-zinc-800 transition cursor-pointer z-10"
         >
           <X className="w-4 h-4" />
         </button>
 
-        <div className="flex items-center gap-3.5 mb-4">
-          <div className="w-11 h-11 rounded-2xl bg-[#D4AF37]/20 border border-[#D4AF37]/40 flex items-center justify-center text-[#D4AF37] shrink-0">
+        <div className="flex items-center gap-3.5 mb-4 pr-8">
+          <div className="w-11 h-11 rounded-xl bg-[#00e5cc]/15 border border-[#00e5cc]/30 flex items-center justify-center text-[#00e5cc] shrink-0">
             {activeTab === 'mic' ? <Mic className="w-5 h-5" /> : <Upload className="w-5 h-5" />}
           </div>
           <div>
-            <h3 className="text-base font-bold text-white font-serif-luxury tracking-wide">
-              {activeTab === 'mic' ? 'Nagranie Własnego Głosu / Przysięgi' : 'Wgraj Własny Dźwięk / Muzykę MP3'}
+            <h3 className="text-base font-bold text-white tracking-tight">
+              {activeTab === 'mic' ? 'Nagranie Własnego Głosu / Lektora' : 'Wgraj Własny Dźwięk / Muzykę MP3'}
             </h3>
-            <p className="text-xs font-sans-modern opacity-75 mt-0.5">
+            <p className="text-xs text-zinc-400 mt-0.5">
               Twój własny dźwięk z pełną kontrolą czasu trwania, startu na osi czasu i głośności
             </p>
           </div>
         </div>
 
         {/* Tab Selector */}
-        <div className="flex rounded-2xl bg-black/40 p-1 border border-white/10 mb-4">
+        <div className="flex rounded-xl bg-[#141417] p-1 border border-[#27272a] mb-4 gap-1">
           <button
             onClick={() => {
               setActiveTab('upload');
               setTrackType('music');
             }}
-            className={`flex-1 py-1.5 px-3 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer ${
-              activeTab === 'upload' ? 'bg-[#D4AF37] text-black shadow-md' : 'text-white/70 hover:text-white'
+            className={`flex-1 py-2 px-3 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap ${
+              activeTab === 'upload' ? 'bg-[#00e5cc] text-[#09090b] shadow-md' : 'text-zinc-400 hover:text-white'
             }`}
           >
             <Upload className="w-3.5 h-3.5" />
@@ -386,8 +386,8 @@ export function VoiceRecorderModal({
               setActiveTab('mic');
               setTrackType('voiceover');
             }}
-            className={`flex-1 py-1.5 px-3 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer ${
-              activeTab === 'mic' ? 'bg-[#D4AF37] text-black shadow-md' : 'text-white/70 hover:text-white'
+            className={`flex-1 py-2 px-3 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap ${
+              activeTab === 'mic' ? 'bg-[#00e5cc] text-[#09090b] shadow-md' : 'text-zinc-400 hover:text-white'
             }`}
           >
             <Mic className="w-3.5 h-3.5" />
@@ -419,13 +419,13 @@ export function VoiceRecorderModal({
                   processAudioFile(file);
                 }
               }}
-              className={`p-5 rounded-2xl border-2 border-dashed transition-all text-center cursor-pointer space-y-1.5 ${
+              className={`p-5 rounded-xl border-2 border-dashed transition-all text-center cursor-pointer space-y-1.5 ${
                 isDragging
-                  ? 'border-[#D4AF37] bg-[#D4AF37]/15 scale-[1.01]'
-                  : 'border-white/20 hover:border-[#D4AF37] bg-black/40 hover:bg-[#D4AF37]/5'
+                  ? 'border-[#00e5cc] bg-[#00e5cc]/10 scale-[1.01]'
+                  : 'border-[#27272a] hover:border-[#00e5cc]/70 bg-[#141417] hover:bg-[#00e5cc]/5'
               }`}
             >
-              <Upload className="w-7 h-7 text-[#D4AF37] mx-auto" />
+              <Upload className="w-7 h-7 text-[#00e5cc] mx-auto" />
               <div className="text-xs font-bold text-white">
                 {isDecodingAudio 
                   ? 'Wczytywanie i analiza czasu trwania...' 
@@ -433,7 +433,7 @@ export function VoiceRecorderModal({
                   ? 'Upuść plik MP3 / audio tutaj!' 
                   : 'Kliknij lub przeciągnij i upuść plik dźwiękowy MP3 / WAV'}
               </div>
-              <p className="text-[11px] text-white/50">
+              <p className="text-[11px] text-zinc-400">
                 Obsługiwane formaty: MP3, WAV, M4A, AAC, OGG, FLAC
               </p>
               <input
@@ -446,15 +446,15 @@ export function VoiceRecorderModal({
             </div>
 
             {recordedBlob && (
-              <div className="p-3 rounded-xl bg-white/5 border border-white/10 flex items-center justify-between text-xs">
+              <div className="p-3 rounded-xl bg-[#141417] border border-[#27272a] flex items-center justify-between text-xs">
                 <div className="flex items-center gap-2.5 truncate">
-                  <div className="w-7 h-7 rounded-lg bg-[#D4AF37]/20 border border-[#D4AF37]/40 flex items-center justify-center shrink-0">
-                    <Music className="w-3.5 h-3.5 text-[#D4AF37]" />
+                  <div className="w-7 h-7 rounded-lg bg-[#00e5cc]/15 border border-[#00e5cc]/30 flex items-center justify-center shrink-0">
+                    <Music className="w-3.5 h-3.5 text-[#00e5cc]" />
                   </div>
                   <div className="truncate">
-                    <span className="font-mono text-white/95 font-bold block truncate">{customFileName || 'Audio'}</span>
-                    <span className="text-[10px] text-white/60 font-mono">
-                      Całkowity czas: <strong className="text-[#FDE047]">{formatSec(recordDuration)}</strong> ({recordDuration}s) • Rozmiar: {fileSizeMb} MB
+                    <span className="font-mono text-white font-bold block truncate">{customFileName || 'Audio'}</span>
+                    <span className="text-[10px] text-zinc-400 font-mono tabular-nums">
+                      Całkowity czas: <strong className="text-[#00e5cc]">{formatSec(recordDuration)}</strong> ({recordDuration}s) • Rozmiar: {fileSizeMb} MB
                     </span>
                   </div>
                 </div>
@@ -473,7 +473,7 @@ export function VoiceRecorderModal({
             <div className="relative">
               {isRecording && (
                 <div
-                  className="absolute inset-0 rounded-full bg-red-500/30 animate-ping pointer-events-none"
+                  className="absolute inset-0 rounded-full bg-rose-500/30 animate-ping pointer-events-none"
                   style={{ animationDuration: '1.5s' }}
                 />
               )}
@@ -481,8 +481,8 @@ export function VoiceRecorderModal({
                 onClick={isRecording ? stopRecording : startRecording}
                 className={`w-20 h-20 rounded-full flex flex-col items-center justify-center transition-all shadow-xl cursor-pointer ${
                   isRecording
-                    ? 'bg-red-600 hover:bg-red-700 text-white shadow-red-500/50 scale-105'
-                    : 'bg-[#D4AF37] hover:bg-[#FFE58F] text-black shadow-[#D4AF37]/30 hover:scale-105'
+                    ? 'bg-rose-600 hover:bg-rose-700 text-white shadow-rose-500/40 scale-105'
+                    : 'bg-[#00e5cc] hover:bg-[#14f3db] text-[#09090b] shadow-[#00e5cc]/25 hover:scale-105'
                 }`}
               >
                 {isRecording ? (
@@ -501,10 +501,10 @@ export function VoiceRecorderModal({
 
             {/* Timer and Meter */}
             <div className="text-center w-full max-w-xs">
-              <div className="text-xl font-mono font-bold tracking-wider text-white">
+              <div className="text-xl font-mono font-bold tracking-wider text-white tabular-nums">
                 {formatSec(recordDuration)}
               </div>
-              <p className="text-[11px] text-white/60 mt-0.5">
+              <p className="text-[11px] text-zinc-400 mt-0.5">
                 {isRecording
                   ? 'Trwa nagrywanie... Mów wyraźnie do mikrofonu'
                   : recordedBlob
@@ -514,9 +514,9 @@ export function VoiceRecorderModal({
 
               {/* Live Audio Meter */}
               {isRecording && (
-                <div className="w-full bg-white/10 h-1.5 rounded-full overflow-hidden mt-2">
+                <div className="w-full bg-zinc-800 h-1.5 rounded-full overflow-hidden mt-2">
                   <div
-                    className="h-full bg-gradient-to-r from-emerald-400 via-yellow-400 to-red-500 transition-all duration-75"
+                    className="h-full bg-gradient-to-r from-[#00e5cc] via-amber-400 to-rose-500 transition-all duration-75"
                     style={{ width: `${Math.max(5, audioLevel)}%` }}
                   />
                 </div>
@@ -524,8 +524,8 @@ export function VoiceRecorderModal({
             </div>
 
             {errorMessage && (
-              <div className="flex items-center gap-2 p-2.5 bg-red-500/20 border border-red-500/40 rounded-xl text-red-200 text-xs w-full">
-                <AlertCircle className="w-4 h-4 shrink-0 text-red-400" />
+              <div className="flex items-center gap-2 p-2.5 bg-rose-500/15 border border-rose-500/30 rounded-xl text-rose-200 text-xs w-full">
+                <AlertCircle className="w-4 h-4 shrink-0 text-rose-400" />
                 <span>{errorMessage}</span>
               </div>
             )}
@@ -536,18 +536,18 @@ export function VoiceRecorderModal({
         {recordedUrl && (
           <div className="space-y-3 mb-3">
             {/* Audio Mini Player */}
-            <div className="p-3 bg-white/5 border border-white/10 rounded-2xl flex items-center justify-between">
+            <div className="p-3 bg-[#141417] border border-[#27272a] rounded-xl flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <button
                   onClick={togglePreview}
-                  className="w-9 h-9 rounded-full bg-[#D4AF37] text-black flex items-center justify-center hover:bg-[#FFE58F] transition cursor-pointer shrink-0"
+                  className="w-9 h-9 rounded-full bg-[#00e5cc] text-[#09090b] flex items-center justify-center hover:bg-[#14f3db] transition cursor-pointer shrink-0"
                 >
                   {isPlayingPreview ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4 ml-0.5" />}
                 </button>
                 <div>
                   <span className="text-xs font-bold text-white block">Odsłuchaj fragment</span>
-                  <span className="text-[10px] text-white/60 font-mono">
-                    Zakres odtwarzania: <strong className="text-[#FDE047]">{formatSec(sourceStart)} - {formatSec(sourceEnd || recordDuration)}</strong> (czas trwania: {Math.max(1, Math.round((sourceEnd || recordDuration) - sourceStart))}s)
+                  <span className="text-[10px] text-zinc-400 font-mono tabular-nums">
+                    Zakres odtwarzania: <strong className="text-[#00e5cc]">{formatSec(sourceStart)} - {formatSec(sourceEnd || recordDuration)}</strong> (czas: {Math.max(1, Math.round((sourceEnd || recordDuration) - sourceStart))}s)
                   </span>
                 </div>
               </div>
@@ -562,7 +562,7 @@ export function VoiceRecorderModal({
                   setSourceStart(0);
                   setSourceEnd(0);
                 }}
-                className="text-[11px] text-white/60 hover:text-white flex items-center gap-1 p-1.5 rounded-lg hover:bg-white/10 transition cursor-pointer"
+                className="text-[11px] text-zinc-400 hover:text-white flex items-center gap-1 p-1.5 rounded-lg hover:bg-zinc-800 transition cursor-pointer"
               >
                 <RotateCcw className="w-3 h-3" />
                 <span>Zmień plik</span>
@@ -570,23 +570,23 @@ export function VoiceRecorderModal({
             </div>
 
             {/* Placement and Timing Controls (Timeline Start & Duration) */}
-            <div className="p-3.5 bg-black/40 rounded-2xl border border-white/10 space-y-3 text-xs">
+            <div className="p-3.5 bg-[#141417] rounded-xl border border-[#27272a] space-y-3 text-xs">
               {/* Row 1: Pozycja startu na osi czasu */}
               <div>
-                <div className="flex items-center justify-between mb-1.5">
-                  <label className="text-[10px] font-mono text-[#AAA] uppercase font-bold flex items-center gap-1.5">
-                    <Clock className="w-3 h-3 text-[#D4AF37]" /> Czas rozpoczęcia na osi czasu:
+                <div className="flex items-center justify-between mb-1.5 gap-2">
+                  <label className="text-[10px] font-mono text-zinc-400 uppercase font-bold flex items-center gap-1.5">
+                    <Clock className="w-3 h-3 text-[#00e5cc]" /> Czas rozpoczęcia na osi czasu:
                   </label>
-                  <span className="text-[10px] font-mono text-[#FDE047]">
+                  <span className="text-[10px] font-mono text-[#00e5cc] tabular-nums">
                     Start w: {timelineStartMode === 'start' ? '0:00 (Początek filmu)' : timelineStartMode === 'current' ? `${formatSec(Math.round(currentTime))} (Kursor)` : `${formatSec(customTimelineStart)} (${customTimelineStart}s)`}
                   </span>
                 </div>
-                <div className="grid grid-cols-3 gap-1 bg-[#141418] p-0.5 rounded-xl border border-white/10">
+                <div className="grid grid-cols-3 gap-1 bg-[#18181b] p-0.5 rounded-lg border border-[#27272a]">
                   <button
                     type="button"
                     onClick={() => setTimelineStartMode('start')}
-                    className={`py-1 px-2 rounded-lg text-[10px] font-bold transition cursor-pointer ${
-                      timelineStartMode === 'start' ? 'bg-[#D4AF37] text-black shadow' : 'text-[#888] hover:text-white'
+                    className={`py-1.5 px-2 rounded-md text-[10px] font-bold transition cursor-pointer ${
+                      timelineStartMode === 'start' ? 'bg-[#00e5cc] text-[#09090b] shadow' : 'text-zinc-400 hover:text-white'
                     }`}
                   >
                     Od początku (0:00)
@@ -594,8 +594,8 @@ export function VoiceRecorderModal({
                   <button
                     type="button"
                     onClick={() => setTimelineStartMode('current')}
-                    className={`py-1 px-2 rounded-lg text-[10px] font-bold transition cursor-pointer ${
-                      timelineStartMode === 'current' ? 'bg-[#D4AF37] text-black shadow' : 'text-[#888] hover:text-white'
+                    className={`py-1.5 px-2 rounded-md text-[10px] font-bold transition cursor-pointer tabular-nums ${
+                      timelineStartMode === 'current' ? 'bg-[#00e5cc] text-[#09090b] shadow' : 'text-zinc-400 hover:text-white'
                     }`}
                   >
                     W kursorze ({formatSec(Math.round(currentTime))})
@@ -603,8 +603,8 @@ export function VoiceRecorderModal({
                   <button
                     type="button"
                     onClick={() => setTimelineStartMode('custom')}
-                    className={`py-1 px-2 rounded-lg text-[10px] font-bold transition cursor-pointer ${
-                      timelineStartMode === 'custom' ? 'bg-[#D4AF37] text-black shadow' : 'text-[#888] hover:text-white'
+                    className={`py-1.5 px-2 rounded-md text-[10px] font-bold transition cursor-pointer ${
+                      timelineStartMode === 'custom' ? 'bg-[#00e5cc] text-[#09090b] shadow' : 'text-zinc-400 hover:text-white'
                     }`}
                   >
                     Własny start...
@@ -620,18 +620,18 @@ export function VoiceRecorderModal({
                       step={1}
                       value={customTimelineStart}
                       onChange={(e) => setCustomTimelineStart(Number(e.target.value))}
-                      className="flex-1 accent-[#D4AF37] h-1.5 rounded-lg cursor-pointer bg-white/20"
+                      className="flex-1 accent-[#00e5cc] h-1.5 rounded-lg cursor-pointer bg-zinc-700"
                     />
-                    <div className="flex items-center gap-1 shrink-0 font-mono text-xs">
+                    <div className="flex items-center gap-1 shrink-0 font-mono text-xs tabular-nums">
                       <input
                         type="number"
                         min={0}
                         max={3600}
                         value={customTimelineStart}
                         onChange={(e) => setCustomTimelineStart(Math.max(0, Number(e.target.value)))}
-                        className="w-16 bg-[#0E0E12] border border-white/20 rounded px-2 py-0.5 text-center text-[#FDE047] font-bold"
+                        className="w-16 bg-[#18181b] border border-[#27272a] rounded px-2 py-0.5 text-center text-[#00e5cc] font-bold tabular-nums focus:outline-none focus:border-[#00e5cc]"
                       />
-                      <span className="text-[10px] text-white/50">sekund</span>
+                      <span className="text-[10px] text-zinc-400">sekund</span>
                     </div>
                   </div>
                 )}
@@ -639,18 +639,18 @@ export function VoiceRecorderModal({
 
               {/* Row 2: Przycięcie utworu (Trimming / Zakres czasu) */}
               {recordDuration > 1 && (
-                <div className="pt-2 border-t border-white/10">
+                <div className="pt-2 border-t border-[#27272a]">
                   <div className="flex items-center justify-between mb-1">
-                    <label className="text-[10px] font-mono text-[#AAA] uppercase font-bold flex items-center gap-1.5">
-                      <Scissors className="w-3 h-3 text-[#D4AF37]" /> Zakres i przycięcie dźwięku:
+                    <label className="text-[10px] font-mono text-zinc-400 uppercase font-bold flex items-center gap-1.5">
+                      <Scissors className="w-3 h-3 text-[#00e5cc]" /> Zakres i przycięcie dźwięku:
                     </label>
-                    <span className="text-[10px] font-mono text-white/70">
+                    <span className="text-[10px] font-mono text-zinc-300 tabular-nums">
                       Użyj od <strong>{formatSec(sourceStart)}</strong> do <strong>{formatSec(sourceEnd || recordDuration)}</strong>
                     </span>
                   </div>
                   <div className="grid grid-cols-2 gap-3 pt-1">
                     <div>
-                      <span className="text-[10px] text-white/50 block mb-0.5">Początek w pliku (s):</span>
+                      <span className="text-[10px] text-zinc-400 block mb-0.5">Początek w pliku (s):</span>
                       <input
                         type="range"
                         min={0}
@@ -658,11 +658,11 @@ export function VoiceRecorderModal({
                         step={1}
                         value={sourceStart}
                         onChange={(e) => setSourceStart(Number(e.target.value))}
-                        className="w-full accent-[#D4AF37] h-1.5 rounded-lg cursor-pointer bg-white/20"
+                        className="w-full accent-[#00e5cc] h-1.5 rounded-lg cursor-pointer bg-zinc-700"
                       />
                     </div>
                     <div>
-                      <span className="text-[10px] text-white/50 block mb-0.5">Koniec w pliku (s):</span>
+                      <span className="text-[10px] text-zinc-400 block mb-0.5">Koniec w pliku (s):</span>
                       <input
                         type="range"
                         min={sourceStart + 1}
@@ -670,7 +670,7 @@ export function VoiceRecorderModal({
                         step={1}
                         value={sourceEnd || recordDuration}
                         onChange={(e) => setSourceEnd(Number(e.target.value))}
-                        className="w-full accent-[#D4AF37] h-1.5 rounded-lg cursor-pointer bg-white/20"
+                        className="w-full accent-[#00e5cc] h-1.5 rounded-lg cursor-pointer bg-zinc-700"
                       />
                     </div>
                   </div>
@@ -678,21 +678,21 @@ export function VoiceRecorderModal({
               )}
 
               {/* Row 3: Typ ścieżki & Głośność */}
-              <div className="pt-2 border-t border-white/10 grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div className="pt-2 border-t border-[#27272a] grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="text-[10px] font-mono text-[#AAA] uppercase block mb-1 font-bold">Rola ścieżki:</label>
-                  <div className="grid grid-cols-2 gap-1 bg-[#141418] p-0.5 rounded-xl border border-white/10">
+                  <label className="text-[10px] font-mono text-zinc-400 uppercase block mb-1 font-bold">Rola ścieżki:</label>
+                  <div className="grid grid-cols-2 gap-1 bg-[#18181b] p-0.5 rounded-lg border border-[#27272a]">
                     <button
                       type="button"
                       onClick={() => {
                         setTrackType('music');
                         setVolume(0.85);
                       }}
-                      className={`py-1 px-2 rounded-lg text-[10px] font-bold transition cursor-pointer ${
-                        trackType === 'music' ? 'bg-[#D4AF37] text-black shadow' : 'text-[#888] hover:text-white'
+                      className={`py-1.5 px-2 rounded-md text-[10px] font-bold transition cursor-pointer ${
+                        trackType === 'music' ? 'bg-[#00e5cc] text-[#09090b] shadow' : 'text-zinc-400 hover:text-white'
                       }`}
                     >
-                      🎵 Muzyka MP3
+                      Muzyka MP3
                     </button>
                     <button
                       type="button"
@@ -700,21 +700,21 @@ export function VoiceRecorderModal({
                         setTrackType('voiceover');
                         setVolume(1.2);
                       }}
-                      className={`py-1 px-2 rounded-lg text-[10px] font-bold transition cursor-pointer ${
-                        trackType === 'voiceover' ? 'bg-[#D4AF37] text-black shadow' : 'text-[#888] hover:text-white'
+                      className={`py-1.5 px-2 rounded-md text-[10px] font-bold transition cursor-pointer ${
+                        trackType === 'voiceover' ? 'bg-[#00e5cc] text-[#09090b] shadow' : 'text-zinc-400 hover:text-white'
                       }`}
                     >
-                      🎙️ Głos / Lektor
+                      Głos / Lektor
                     </button>
                   </div>
                 </div>
 
                 <div>
                   <div className="flex items-center justify-between mb-1">
-                    <label className="text-[10px] font-mono text-[#AAA] uppercase font-bold flex items-center gap-1">
-                      <Volume2 className="w-3 h-3 text-[#D4AF37]" /> Głośność:
+                    <label className="text-[10px] font-mono text-zinc-400 uppercase font-bold flex items-center gap-1">
+                      <Volume2 className="w-3 h-3 text-[#00e5cc]" /> Głośność:
                     </label>
-                    <span className="text-[10px] font-mono text-[#FDE047]">{Math.round(volume * 100)}%</span>
+                    <span className="text-[10px] font-mono text-[#00e5cc] tabular-nums">{Math.round(volume * 100)}%</span>
                   </div>
                   <input
                     type="range"
@@ -723,7 +723,7 @@ export function VoiceRecorderModal({
                     step={0.05}
                     value={volume}
                     onChange={(e) => setVolume(Number(e.target.value))}
-                    className="w-full accent-[#D4AF37] h-1.5 rounded-lg cursor-pointer bg-white/20"
+                    className="w-full accent-[#00e5cc] h-1.5 rounded-lg cursor-pointer bg-zinc-700"
                   />
                 </div>
               </div>
@@ -732,17 +732,17 @@ export function VoiceRecorderModal({
         )}
 
         {/* Action Buttons */}
-        <div className="flex items-center justify-end gap-3 pt-3 border-t border-white/10">
+        <div className="flex items-center justify-end gap-3 pt-3 border-t border-[#27272a]">
           <button
             onClick={onClose}
-            className="px-4 py-2 rounded-xl text-xs font-medium text-white/70 hover:text-white hover:bg-white/10 transition cursor-pointer"
+            className="px-4 py-2 rounded-lg bg-[#141417] border border-[#27272a] text-xs font-medium text-zinc-300 hover:text-white hover:bg-zinc-800 transition cursor-pointer"
           >
             Anuluj
           </button>
           <button
             onClick={handleSave}
             disabled={!recordedBlob || isRecording || isDecodingAudio}
-            className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#D4AF37] to-[#FDE047] text-black font-bold text-xs flex items-center gap-2 shadow-lg disabled:opacity-50 hover:brightness-110 active:scale-95 transition cursor-pointer"
+            className="px-5 py-2.5 rounded-lg bg-[#00e5cc] hover:bg-[#14f3db] text-[#09090b] font-extrabold text-xs flex items-center gap-2 shadow-lg disabled:opacity-50 transition cursor-pointer tabular-nums"
           >
             <Check className="w-4 h-4" />
             <span>Dodaj ścieżkę dźwiękową ({formatSec(Math.max(1, (sourceEnd || recordDuration) - sourceStart))})</span>
@@ -752,4 +752,5 @@ export function VoiceRecorderModal({
     </div>
   );
 }
+
 

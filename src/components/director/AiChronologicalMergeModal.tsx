@@ -92,22 +92,22 @@ interface AiChronologicalMergeModalProps {
 }
 
 const CATEGORY_LABELS: Record<string, { label: string; color: string; icon: string }> = {
-  intro: { label: 'Czołówka (Intro)', color: 'bg-amber-500/20 text-amber-300 border-amber-500/40', icon: '🎬' },
-  a_roll: { label: 'Główne Ujęcie (A-Roll)', color: 'bg-blue-500/20 text-blue-300 border-blue-500/40', icon: '🎥' },
+  intro: { label: 'Czołówka (Intro)', color: 'bg-[#00e5cc]/15 text-[#00e5cc] border-[#00e5cc]/30', icon: '🎬' },
+  a_roll: { label: 'Główne Ujęcie (A-Roll)', color: 'bg-sky-500/20 text-sky-300 border-sky-500/40', icon: '🎥' },
   b_roll: { label: 'Przebitka (B-Roll)', color: 'bg-teal-500/20 text-teal-300 border-teal-500/40', icon: '🎞️' },
-  interview: { label: 'Wywiad / Dialog', color: 'bg-purple-500/20 text-purple-300 border-purple-500/40', icon: '🎙️' },
+  interview: { label: 'Wywiad / Dialog', color: 'bg-cyan-500/20 text-cyan-300 border-cyan-500/40', icon: '🎙️' },
   action: { label: 'Dynamiczna Akcja', color: 'bg-rose-500/20 text-rose-300 border-rose-500/40', icon: '⚡' },
   scenery: { label: 'Krajobraz / Plener', color: 'bg-sky-500/20 text-sky-300 border-sky-500/40', icon: '🌄' },
-  drone: { label: 'Ujęcie z Drona', color: 'bg-indigo-500/20 text-indigo-300 border-indigo-500/40', icon: '🚁' },
-  macro: { label: 'Detal / Zbliżenie', color: 'bg-yellow-500/20 text-yellow-300 border-yellow-500/40', icon: '🔍' },
+  drone: { label: 'Ujęcie z Drona', color: 'bg-[#00e5cc]/15 text-[#00e5cc] border-[#00e5cc]/30', icon: '🚁' },
+  macro: { label: 'Detal / Zbliżenie', color: 'bg-amber-500/20 text-amber-300 border-amber-500/40', icon: '🔍' },
   climax: { label: 'Kulminacja', color: 'bg-orange-500/20 text-orange-300 border-orange-500/40', icon: '🔥' },
   outro: { label: 'Napisy Końcowe', color: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40', icon: '✨' },
-  opening: { label: 'Otwarcie', color: 'bg-amber-500/20 text-amber-300 border-amber-500/40', icon: '🎬' },
-  preparations: { label: 'Przygotowania', color: 'bg-amber-500/20 text-amber-300 border-amber-500/40', icon: '⚙️' },
+  opening: { label: 'Otwarcie', color: 'bg-[#00e5cc]/15 text-[#00e5cc] border-[#00e5cc]/30', icon: '🎬' },
+  preparations: { label: 'Przygotowania', color: 'bg-cyan-500/20 text-cyan-300 border-cyan-500/40', icon: '⚙️' },
   ceremony: { label: 'Uroczystość', color: 'bg-rose-500/20 text-rose-300 border-rose-500/40', icon: '🏆' },
   party: { label: 'Wydarzenie & Spotkanie', color: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40', icon: '🎉' },
-  ending: { label: 'Zakończenie', color: 'bg-indigo-500/20 text-indigo-300 border-indigo-500/40', icon: '✨' },
-  unassigned: { label: 'Pozostałe ujęcie', color: 'bg-stone-500/20 text-stone-300 border-stone-500/40', icon: '🎬' }
+  ending: { label: 'Zakończenie', color: 'bg-[#00e5cc]/15 text-[#00e5cc] border-[#00e5cc]/30', icon: '✨' },
+  unassigned: { label: 'Pozostałe ujęcie', color: 'bg-zinc-500/20 text-zinc-300 border-zinc-500/40', icon: '🎬' }
 };
 
 export function AiChronologicalMergeModal({
@@ -513,19 +513,19 @@ export function AiChronologicalMergeModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/85 backdrop-blur-md animate-fadeIn">
-      <div className="relative w-full max-w-5xl max-h-[94vh] flex flex-col bg-zinc-950 border border-zinc-800 rounded-3xl shadow-2xl overflow-hidden">
+      <div className="relative w-full max-w-5xl max-h-[94vh] flex flex-col bg-[#18181b] border border-[#27272a] rounded-3xl shadow-2xl overflow-hidden">
         
         {/* Header */}
-        <div className="px-5 py-4 border-b border-zinc-800 bg-zinc-900/60 backdrop-blur-md flex items-center justify-between shrink-0">
+        <div className="px-5 py-4 border-b border-[#27272a] bg-[#141417] flex items-center justify-between shrink-0">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-indigo-600/20 border border-indigo-500/30 flex items-center justify-center shadow-inner shrink-0">
-              <Sparkles className="w-5 h-5 text-indigo-400 animate-pulse" />
+            <div className="w-10 h-10 rounded-2xl bg-[#00e5cc]/15 border border-[#00e5cc]/30 flex items-center justify-center shadow-inner shrink-0">
+              <Sparkles className="w-5 h-5 text-[#00e5cc] animate-pulse" />
             </div>
             <div>
-              <h2 className="text-base sm:text-lg font-heading font-bold text-white flex items-center gap-2">
+              <h2 className="text-base sm:text-lg font-bold text-white flex items-center gap-2">
                 Scalanie Filmów • Precyzyjna Kompozycja i Mastering
               </h2>
-              <p className="text-xs text-zinc-400">
+              <p className="text-xs text-zinc-400 tabular-nums">
                 Łączenie {clips.length} zaznaczonych filmów, czołówka tytułowa, napisy i optymalizacja klatek
               </p>
             </div>
@@ -535,16 +535,16 @@ export function AiChronologicalMergeModal({
             <button
               onClick={handleStartAnalysis}
               disabled={isLoading}
-              className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-xs font-semibold text-zinc-200 transition-all cursor-pointer shadow-sm"
+              className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#1f1f23] hover:bg-[#27272a] border border-[#27272a] text-xs font-semibold text-zinc-200 transition-all cursor-pointer shadow-sm whitespace-nowrap"
               title="Przelicz ponownie chronologię i napisy"
             >
-              <RotateCw className={`w-3.5 h-3.5 ${isLoading ? 'animate-spin' : ''}`} />
+              <RotateCw className={`w-3.5 h-3.5 text-[#00e5cc] ${isLoading ? 'animate-spin' : ''}`} />
               <span className="hidden sm:inline">Przelicz sekwencję</span>
             </button>
 
             <button
               onClick={onClose}
-              className="p-2 rounded-xl bg-zinc-800 text-zinc-400 hover:text-white hover:bg-zinc-700 transition-colors cursor-pointer"
+              className="p-2 rounded-xl bg-[#1f1f23] text-zinc-400 hover:text-white hover:bg-[#27272a] transition-colors cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
@@ -555,7 +555,7 @@ export function AiChronologicalMergeModal({
         <div className="flex-1 overflow-y-auto custom-scrollbar p-4 sm:p-5 space-y-4">
           
           {/* Top Options Bar */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-3 p-3.5 rounded-2xl bg-zinc-900/40 border border-zinc-800/80">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-3 p-3.5 rounded-2xl bg-[#141417] border border-[#27272a]">
             <div>
               <label className="text-[11px] font-semibold text-zinc-400 uppercase tracking-wider block mb-1.5 font-mono">
                 Styl i tempo montażu
@@ -563,7 +563,7 @@ export function AiChronologicalMergeModal({
               <select
                 value={pacing}
                 onChange={(e: any) => setPacing(e.target.value)}
-                className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-white focus:border-indigo-500 focus:outline-none"
+                className="w-full bg-[#121214] border border-[#27272a] rounded-xl px-3 py-2 text-xs text-white focus:border-[#00e5cc] focus:outline-none"
               >
                 <option value="cinematic">Kinowy i płynny (klasyczny przepływ)</option>
                 <option value="dynamic">Dynamiczny teledysk (szybkie cięcia)</option>
@@ -578,7 +578,7 @@ export function AiChronologicalMergeModal({
               <select
                 value={captionStyle}
                 onChange={(e: any) => setCaptionStyle(e.target.value)}
-                className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-white focus:border-indigo-500 focus:outline-none"
+                className="w-full bg-[#121214] border border-[#27272a] rounded-xl px-3 py-2 text-xs text-white focus:border-[#00e5cc] focus:outline-none"
               >
                 <option value="cinematic_poetic">Poetycki i narracyjny</option>
                 <option value="elegant_classic">Klasyczny i elegancki</option>
@@ -595,23 +595,23 @@ export function AiChronologicalMergeModal({
                 value={coupleNames}
                 onChange={(e) => setCoupleNames(e.target.value)}
                 placeholder="np. KRONIKI 2026"
-                className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-white focus:border-indigo-500 focus:outline-none"
+                className="w-full bg-[#121214] border border-[#27272a] rounded-xl px-3 py-2 text-xs text-white focus:border-[#00e5cc] focus:outline-none"
               />
             </div>
           </div>
 
           {/* Wybrane Dodatki Reżyserskie Panel */}
-          <div className="p-4 rounded-2xl bg-zinc-900/60 border border-zinc-800 shadow-lg space-y-3">
+          <div className="p-4 rounded-2xl bg-[#141417] border border-[#27272a] shadow-lg space-y-3">
             <div 
               onClick={() => setIsEffectsPanelOpen(prev => !prev)}
-              className="flex items-center justify-between border-b border-zinc-800 pb-2 cursor-pointer select-none group"
+              className="flex items-center justify-between border-b border-[#27272a] pb-2 cursor-pointer select-none group"
             >
-              <div className="flex items-center gap-2">
-                <h3 className="text-xs font-bold uppercase tracking-wider text-indigo-400 flex items-center gap-2 font-mono">
-                  <Sparkles className="w-4 h-4 text-indigo-400" />
+              <div className="flex items-center gap-2 flex-wrap">
+                <h3 className="text-xs font-bold uppercase tracking-wider text-[#00e5cc] flex items-center gap-2 font-mono">
+                  <Sparkles className="w-4 h-4 text-[#00e5cc]" />
                   Dodatki i Efekty Montażowe (Aktywne w Scalonym Filmie)
                 </h3>
-                <span className="text-[10px] px-2 py-0.5 rounded-full bg-indigo-500/10 text-indigo-300 border border-indigo-500/20 font-mono">
+                <span className="text-[10px] px-2 py-0.5 rounded-full bg-[#00e5cc]/15 text-[#00e5cc] border border-[#00e5cc]/30 font-mono tabular-nums whitespace-nowrap">
                   {[
                     includeIntroTitleCard && 'Intro',
                     includeSceneTitles && 'Karty Scen',
@@ -628,7 +628,7 @@ export function AiChronologicalMergeModal({
                 </span>
                 <button
                   type="button"
-                  className="p-1 rounded-lg bg-zinc-800 text-zinc-400 group-hover:text-white transition-colors"
+                  className="p-1 rounded-lg bg-[#1f1f23] text-zinc-400 group-hover:text-white transition-colors"
                 >
                   {isEffectsPanelOpen ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
                 </button>
@@ -639,18 +639,18 @@ export function AiChronologicalMergeModal({
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 pt-1">
               {/* Dodatek 1: Plansza Intro (Kinowa / Studio) */}
               <div className={`p-3 rounded-xl border transition-all ${
-                includeIntroTitleCard ? 'bg-amber-500/10 border-amber-500/40' : 'bg-zinc-950/60 border-zinc-800/40 opacity-60'
+                includeIntroTitleCard ? 'bg-[#00e5cc]/10 border-[#00e5cc]/40' : 'bg-[#121214] border-[#27272a] opacity-65'
               }`}>
                 <label className="flex items-center justify-between cursor-pointer mb-2">
                   <span className="text-xs font-bold text-white flex items-center gap-1.5">
-                    <Tv className="w-3.5 h-3.5 text-amber-400" />
+                    <Tv className="w-3.5 h-3.5 text-[#00e5cc]" />
                     Wstępna karta (Intro)
                   </span>
                   <input
                     type="checkbox"
                     checked={includeIntroTitleCard}
                     onChange={(e) => setIncludeIntroTitleCard(e.target.checked)}
-                    className="accent-amber-500 w-4 h-4 rounded cursor-pointer"
+                    className="accent-[#00e5cc] w-4 h-4 rounded cursor-pointer"
                   />
                 </label>
                 {includeIntroTitleCard && (
@@ -660,21 +660,21 @@ export function AiChronologicalMergeModal({
                       value={introTitle}
                       onChange={(e) => setIntroTitle(e.target.value)}
                       placeholder="Główny tytuł filmu"
-                      className="w-full bg-zinc-950 border border-zinc-800 rounded-lg px-2 py-1 text-white font-medium focus:border-amber-500 outline-none"
+                      className="w-full bg-[#121214] border border-[#27272a] rounded-lg px-2 py-1 text-white font-medium focus:border-[#00e5cc] outline-none"
                     />
                     <input
                       type="text"
                       value={introSubtitle}
                       onChange={(e) => setIntroSubtitle(e.target.value)}
                       placeholder="Podtytuł / Realizacja"
-                      className="w-full bg-zinc-950 border border-zinc-800 rounded-lg px-2 py-1 text-zinc-400 focus:border-amber-500 outline-none"
+                      className="w-full bg-[#121214] border border-[#27272a] rounded-lg px-2 py-1 text-zinc-300 focus:border-[#00e5cc] outline-none"
                     />
                     <div className="flex items-center justify-between text-[10px] text-zinc-400">
                       <span>Styl planszy:</span>
                       <select
                         value={introStyle}
                         onChange={(e: any) => setIntroStyle(e.target.value)}
-                        className="bg-zinc-950 border border-zinc-800 rounded px-1.5 py-0.5 text-amber-300 font-mono text-[10px]"
+                        className="bg-[#121214] border border-[#27272a] rounded px-1.5 py-0.5 text-[#00e5cc] font-mono text-[10px] focus:border-[#00e5cc] outline-none"
                       >
                         <option value="cinematic">Kinowy Gold & Noir</option>
                         <option value="modern_bold">Nowoczesny Bold</option>
@@ -689,18 +689,18 @@ export function AiChronologicalMergeModal({
 
               {/* Dodatek 2: Karty Pomiędzy Filmami (Opisujące co się dzieje) */}
               <div className={`p-3 rounded-xl border transition-all ${
-                includeSceneTitles ? 'bg-amber-500/10 border-amber-500/40' : 'bg-zinc-950/60 border-zinc-800/40 opacity-60'
+                includeSceneTitles ? 'bg-[#00e5cc]/10 border-[#00e5cc]/40' : 'bg-[#121214] border-[#27272a] opacity-65'
               }`}>
                 <label className="flex items-center justify-between cursor-pointer mb-2">
                   <span className="text-xs font-bold text-white flex items-center gap-1.5">
-                    <Layers className="w-3.5 h-3.5 text-amber-400" />
+                    <Layers className="w-3.5 h-3.5 text-[#00e5cc]" />
                     Karty pomiędzy filmami (Sceny)
                   </span>
                   <input
                     type="checkbox"
                     checked={includeSceneTitles}
                     onChange={(e) => setIncludeSceneTitles(e.target.checked)}
-                    className="accent-amber-500 w-4 h-4 rounded cursor-pointer"
+                    className="accent-[#00e5cc] w-4 h-4 rounded cursor-pointer"
                   />
                 </label>
                 <p className="text-[11px] text-zinc-400 leading-relaxed">
@@ -710,18 +710,18 @@ export function AiChronologicalMergeModal({
 
               {/* Dodatek 3: Karta Końcowa (Napisy i Kredyty) */}
               <div className={`p-3 rounded-xl border transition-all ${
-                includeOutroTitleCard ? 'bg-amber-500/10 border-amber-500/40' : 'bg-zinc-950/60 border-zinc-800/40 opacity-60'
+                includeOutroTitleCard ? 'bg-[#00e5cc]/10 border-[#00e5cc]/40' : 'bg-[#121214] border-[#27272a] opacity-65'
               }`}>
                 <label className="flex items-center justify-between cursor-pointer mb-2">
                   <span className="text-xs font-bold text-white flex items-center gap-1.5">
-                    <Heart className="w-3.5 h-3.5 text-amber-400" />
+                    <Heart className="w-3.5 h-3.5 text-[#00e5cc]" />
                     Karta końcowa (Napisy / Kredyty)
                   </span>
                   <input
                     type="checkbox"
                     checked={includeOutroTitleCard}
                     onChange={(e) => setIncludeOutroTitleCard(e.target.checked)}
-                    className="accent-amber-500 w-4 h-4 rounded cursor-pointer"
+                    className="accent-[#00e5cc] w-4 h-4 rounded cursor-pointer"
                   />
                 </label>
                 {includeOutroTitleCard && (
@@ -731,27 +731,27 @@ export function AiChronologicalMergeModal({
                       value={outroTitle}
                       onChange={(e) => setOutroTitle(e.target.value)}
                       placeholder="Tytuł planszy końcowej"
-                      className="w-full bg-zinc-950 border border-zinc-800 rounded-lg px-2 py-1 text-white font-medium focus:border-amber-500 outline-none"
+                      className="w-full bg-[#121214] border border-[#27272a] rounded-lg px-2 py-1 text-white font-medium focus:border-[#00e5cc] outline-none"
                     />
                     <textarea
                       value={outroSubtitle}
                       onChange={(e) => setOutroSubtitle(e.target.value)}
                       placeholder="Napisy końcowe, podziękowania i kredyty..."
                       rows={2}
-                      className="w-full bg-zinc-950 border border-zinc-800 rounded-lg px-2 py-1 text-[10px] text-zinc-400 focus:border-amber-500 resize-none leading-tight outline-none"
+                      className="w-full bg-[#121214] border border-[#27272a] rounded-lg px-2 py-1 text-[10px] text-zinc-300 focus:border-[#00e5cc] resize-none leading-tight outline-none"
                     />
                   </div>
                 )}
               </div>
 
               {/* Dodatek 4: Dźwięk i audio (100% oryginalny czysty dźwięk) */}
-              <div className="p-3 rounded-xl border bg-zinc-900/60 border-zinc-800">
+              <div className="p-3 rounded-xl border bg-[#18181b] border-[#27272a]">
                 <div className="flex items-center justify-between mb-1.5">
                   <span className="text-xs font-bold text-white flex items-center gap-1.5">
-                    <Music className="w-3.5 h-3.5 text-amber-400" />
+                    <Music className="w-3.5 h-3.5 text-[#00e5cc]" />
                     Dźwięk & Audio
                   </span>
-                  <span className="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 font-semibold border border-emerald-500/30">
+                  <span className="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 font-semibold border border-emerald-500/30 whitespace-nowrap">
                     100% Czysty dźwięk
                   </span>
                 </div>
@@ -762,18 +762,18 @@ export function AiChronologicalMergeModal({
 
               {/* Dodatek 5: Napisy scen */}
               <div className={`p-3 rounded-xl border transition-all ${
-                includeSubtitles ? 'bg-amber-500/10 border-amber-500/40' : 'bg-zinc-950/60 border-zinc-800/40 opacity-60'
+                includeSubtitles ? 'bg-[#00e5cc]/10 border-[#00e5cc]/40' : 'bg-[#121214] border-[#27272a] opacity-65'
               }`}>
                 <label className="flex items-center justify-between cursor-pointer mb-2">
                   <span className="text-xs font-bold text-white flex items-center gap-1.5">
-                    <TypeIcon className="w-3.5 h-3.5 text-amber-400" />
+                    <TypeIcon className="w-3.5 h-3.5 text-[#00e5cc]" />
                     Kinowe napisy / podpisy scen
                   </span>
                   <input
                     type="checkbox"
                     checked={includeSubtitles}
                     onChange={(e) => setIncludeSubtitles(e.target.checked)}
-                    className="accent-amber-500 w-4 h-4 rounded cursor-pointer"
+                    className="accent-[#00e5cc] w-4 h-4 rounded cursor-pointer"
                   />
                 </label>
                 <p className="text-[11px] text-zinc-400 leading-relaxed">
@@ -783,18 +783,18 @@ export function AiChronologicalMergeModal({
 
               {/* Dodatek 6: Płynne przejścia */}
               <div className={`p-3 rounded-xl border transition-all ${
-                applyTransitions ? 'bg-amber-500/10 border-amber-500/40' : 'bg-zinc-950/60 border-zinc-800/40 opacity-60'
+                applyTransitions ? 'bg-[#00e5cc]/10 border-[#00e5cc]/40' : 'bg-[#121214] border-[#27272a] opacity-65'
               }`}>
                 <label className="flex items-center justify-between cursor-pointer mb-2">
                   <span className="text-xs font-bold text-white flex items-center gap-1.5">
-                    <Sliders className="w-3.5 h-3.5 text-amber-400" />
+                    <Sliders className="w-3.5 h-3.5 text-[#00e5cc]" />
                     Płynne przejścia (Crossfade)
                   </span>
                   <input
                     type="checkbox"
                     checked={applyTransitions}
                     onChange={(e) => setApplyTransitions(e.target.checked)}
-                    className="accent-amber-500 w-4 h-4 rounded cursor-pointer"
+                    className="accent-[#00e5cc] w-4 h-4 rounded cursor-pointer"
                   />
                 </label>
                 <p className="text-[11px] text-zinc-400 leading-relaxed">
@@ -804,18 +804,18 @@ export function AiChronologicalMergeModal({
 
               {/* Dodatek 7: Smart Trim */}
               <div className={`p-3 rounded-xl border transition-all ${
-                applySmartTrim ? 'bg-amber-500/10 border-amber-500/40' : 'bg-zinc-950/60 border-zinc-800/40 opacity-60'
+                applySmartTrim ? 'bg-[#00e5cc]/10 border-[#00e5cc]/40' : 'bg-[#121214] border-[#27272a] opacity-65'
               }`}>
                 <label className="flex items-center justify-between cursor-pointer mb-2">
                   <span className="text-xs font-bold text-white flex items-center gap-1.5">
-                    <Scissors className="w-3.5 h-3.5 text-amber-400" />
+                    <Scissors className="w-3.5 h-3.5 text-[#00e5cc]" />
                     Inteligentne cięcie (Smart Trim)
                   </span>
                   <input
                     type="checkbox"
                     checked={applySmartTrim}
                     onChange={(e) => setApplySmartTrim(e.target.checked)}
-                    className="accent-amber-500 w-4 h-4 rounded cursor-pointer"
+                    className="accent-[#00e5cc] w-4 h-4 rounded cursor-pointer"
                   />
                 </label>
                 <p className="text-[11px] text-zinc-400 leading-relaxed">
@@ -824,17 +824,17 @@ export function AiChronologicalMergeModal({
               </div>
 
               {/* Dodatek 8: Kolorystyka i Grading */}
-              <div className="p-3 rounded-xl border bg-zinc-900/60 border-zinc-800">
+              <div className="p-3 rounded-xl border bg-[#18181b] border-[#27272a]">
                 <div className="flex items-center justify-between mb-2">
                   <span className="text-xs font-bold text-white flex items-center gap-1.5">
-                    <Palette className="w-3.5 h-3.5 text-amber-400" />
+                    <Palette className="w-3.5 h-3.5 text-[#00e5cc]" />
                     Profil barwny filmu (LUT)
                   </span>
                 </div>
                 <select
                   value={colorGrade}
                   onChange={(e: any) => setColorGrade(e.target.value)}
-                  className="w-full bg-zinc-950 border border-zinc-800 rounded-lg px-2 py-1 text-xs text-amber-300 focus:border-amber-500 cursor-pointer"
+                  className="w-full bg-[#121214] border border-[#27272a] rounded-lg px-2 py-1 text-xs text-[#00e5cc] focus:border-[#00e5cc] cursor-pointer outline-none"
                 >
                   <option value="golden_hour">Złota Godzina (Ciepłe, złociste światło)</option>
                   <option value="cinematic">Kinowy Kontrast (Deep Cinema Noir)</option>
@@ -847,18 +847,18 @@ export function AiChronologicalMergeModal({
 
               {/* Dodatek 9: Rozdziały filmu */}
               <div className={`p-3 rounded-xl border transition-all ${
-                generateChapters ? 'bg-amber-500/10 border-amber-500/40' : 'bg-zinc-950/60 border-zinc-800/40 opacity-60'
+                generateChapters ? 'bg-[#00e5cc]/10 border-[#00e5cc]/40' : 'bg-[#121214] border-[#27272a] opacity-65'
               }`}>
                 <label className="flex items-center justify-between cursor-pointer mb-2">
                   <span className="text-xs font-bold text-white flex items-center gap-1.5">
-                    <Bookmark className="w-3.5 h-3.5 text-amber-400" />
+                    <Bookmark className="w-3.5 h-3.5 text-[#00e5cc]" />
                     Rozdziały filmu (Chapters)
                   </span>
                   <input
                     type="checkbox"
                     checked={generateChapters}
                     onChange={(e) => setGenerateChapters(e.target.checked)}
-                    className="accent-amber-500 w-4 h-4 rounded cursor-pointer"
+                    className="accent-[#00e5cc] w-4 h-4 rounded cursor-pointer"
                   />
                 </label>
                 <p className="text-[11px] text-zinc-400 leading-relaxed">
@@ -871,12 +871,12 @@ export function AiChronologicalMergeModal({
 
           {/* Story Concept Banner */}
           {storyConcept && (
-            <div className="p-3.5 rounded-2xl bg-gradient-to-r from-amber-500/10 via-zinc-900/90 to-indigo-500/10 border border-amber-500/30 flex items-start gap-3 shadow-md">
-              <div className="p-2 rounded-xl bg-amber-500/20 text-amber-300 shrink-0 mt-0.5 border border-amber-500/30">
+            <div className="p-3.5 rounded-2xl bg-[#141417] border border-[#00e5cc]/30 flex items-start gap-3 shadow-md">
+              <div className="p-2 rounded-xl bg-[#00e5cc]/15 text-[#00e5cc] shrink-0 mt-0.5 border border-[#00e5cc]/30">
                 <Heart className="w-4 h-4" />
               </div>
               <div className="space-y-1">
-                <h4 className="text-xs font-bold text-amber-300 uppercase tracking-wider font-mono">
+                <h4 className="text-xs font-bold text-[#00e5cc] uppercase tracking-wider font-mono">
                   Koncept Reżyserski Scalania
                 </h4>
                 <p className="text-xs text-zinc-200 leading-relaxed">
@@ -884,8 +884,8 @@ export function AiChronologicalMergeModal({
                 </p>
                 {musicSuggestion && (
                   <p className="text-[11px] text-zinc-400 flex items-center gap-1.5 pt-0.5">
-                    <Music className="w-3 h-3 text-amber-400" />
-                    <span>Sugerowana oprawa muzyczna: <strong className="text-amber-200">{musicSuggestion}</strong></span>
+                    <Music className="w-3 h-3 text-[#00e5cc]" />
+                    <span>Sugerowana oprawa muzyczna: <strong className="text-[#00e5cc]">{musicSuggestion}</strong></span>
                   </p>
                 )}
               </div>
@@ -893,52 +893,52 @@ export function AiChronologicalMergeModal({
           )}
 
           {/* Tabs for Sequence / Quick Captions */}
-          <div className="flex items-center justify-between border-b border-zinc-800 pb-2">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#27272a] pb-2">
             <div className="flex items-center gap-2">
               <button
                 onClick={() => setActiveTab('sequence')}
-                className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold tracking-wide transition-all cursor-pointer ${
+                className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold tracking-wide transition-all cursor-pointer whitespace-nowrap ${
                   activeTab === 'sequence' 
-                    ? 'bg-zinc-800 text-amber-300 border border-amber-500/40 shadow-sm' 
-                    : 'text-zinc-400 hover:text-white hover:bg-zinc-800/60'
+                    ? 'bg-[#00e5cc] text-[#09090b] font-bold shadow-sm' 
+                    : 'text-zinc-400 hover:text-white hover:bg-[#1f1f23]'
                 }`}
               >
-                🎬 Oś Chronologiczna & Cięcia ({sequencedItems.length} ujęć)
+                Oś Chronologiczna & Cięcia ({sequencedItems.length} ujęć)
               </button>
               <button
                 onClick={() => setActiveTab('captions')}
-                className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold tracking-wide transition-all cursor-pointer ${
+                className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold tracking-wide transition-all cursor-pointer whitespace-nowrap ${
                   activeTab === 'captions' 
-                    ? 'bg-zinc-800 text-amber-300 border border-amber-500/40 shadow-sm' 
-                    : 'text-zinc-400 hover:text-white hover:bg-zinc-800/60'
+                    ? 'bg-[#00e5cc] text-[#09090b] font-bold shadow-sm' 
+                    : 'text-zinc-400 hover:text-white hover:bg-[#1f1f23]'
                 }`}
               >
-                🏷️ Generator Podpisów & Tagi
+                Generator Podpisów & Tagi
               </button>
             </div>
 
-            <div className="text-xs text-zinc-400 flex items-center gap-2 font-mono">
-              <Clock className="w-3.5 h-3.5 text-amber-400" />
-              <span>Łączny czas z dodatkami: <strong className="text-zinc-200">{Math.floor(totalDuration / 60)}m {Math.round(totalDuration % 60)}s</strong></span>
+            <div className="text-xs text-zinc-400 flex items-center gap-2 font-mono tabular-nums">
+              <Clock className="w-3.5 h-3.5 text-[#00e5cc]" />
+              <span>Łączny czas z dodatkami: <strong className="text-zinc-100">{Math.floor(totalDuration / 60)}m {Math.round(totalDuration % 60)}s</strong></span>
             </div>
           </div>
 
           {/* Loading state */}
           {isLoading ? (
             <div className="py-16 flex flex-col items-center justify-center gap-3">
-              <div className="w-12 h-12 rounded-full border-2 border-[#D4AF37] border-t-transparent animate-spin" />
-              <p className="text-sm font-semibold text-[#FDE047]">
+              <div className="w-12 h-12 rounded-full border-2 border-[#00e5cc] border-t-transparent animate-spin" />
+              <p className="text-sm font-semibold text-[#00e5cc]">
                 Reżyser analizuje ujęcia, układa chronologię i przygotowuje dodatki...
               </p>
-              <p className="text-xs text-[#8C7E64]">
+              <p className="text-xs text-zinc-400">
                 Rozpoznawanie etapów uroczystości, optymalizacja cięć i generowanie podpisów
               </p>
             </div>
           ) : activeTab === 'captions' ? (
             <div className="space-y-4">
-              <div className="p-4 rounded-2xl bg-zinc-900/60 border border-zinc-800 flex items-center justify-between">
+              <div className="p-4 rounded-2xl bg-[#141417] border border-[#27272a] flex flex-wrap items-center justify-between gap-3">
                 <div>
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-[#FDE047] font-mono">
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-[#00e5cc] font-mono">
                     Generator Podpisów Scen & Tagi Biblioteki
                   </h4>
                   <p className="text-xs text-zinc-400 mt-0.5">
@@ -949,7 +949,7 @@ export function AiChronologicalMergeModal({
                   type="button"
                   onClick={handleApplyCaptions}
                   disabled={sequencedItems.length === 0}
-                  className="px-3.5 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-black font-bold text-xs flex items-center gap-1.5 transition-colors cursor-pointer shadow-sm"
+                  className="px-3.5 py-1.5 rounded-xl bg-[#00e5cc] hover:bg-[#14f3db] text-[#09090b] font-bold text-xs flex items-center gap-1.5 transition-colors cursor-pointer shadow-sm whitespace-nowrap"
                 >
                   <TypeIcon className="w-3.5 h-3.5" />
                   <span>Zapisz w bibliotece</span>
@@ -962,10 +962,10 @@ export function AiChronologicalMergeModal({
                   return (
                     <div 
                       key={item.clipId} 
-                      className="p-3.5 rounded-2xl bg-zinc-900/80 border border-zinc-800 hover:border-zinc-700 space-y-2.5 transition-all shadow-sm"
+                      className="p-3.5 rounded-2xl bg-[#141417] border border-[#27272a] hover:border-[#00e5cc]/40 space-y-2.5 transition-all shadow-sm"
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-[11px] font-mono font-bold text-[#FDE047]">
+                        <span className="text-[11px] font-mono tabular-nums font-bold text-[#00e5cc]">
                           #{index + 1} {item.clip.name}
                         </span>
                         <span className={`text-[9px] font-semibold px-2 py-0.5 rounded-full border ${catInfo.color}`}>
@@ -979,7 +979,7 @@ export function AiChronologicalMergeModal({
                           type="text"
                           value={item.smartTitle}
                           onChange={(e) => handleUpdateItem(item.clipId, { smartTitle: e.target.value })}
-                          className="w-full bg-zinc-950 border border-zinc-800 rounded-lg px-2.5 py-1 text-xs text-zinc-100 font-semibold focus:border-indigo-500 focus:outline-none"
+                          className="w-full bg-[#121214] border border-[#27272a] rounded-lg px-2.5 py-1 text-xs text-zinc-100 font-semibold focus:border-[#00e5cc] focus:outline-none"
                         />
                       </div>
 
@@ -989,7 +989,7 @@ export function AiChronologicalMergeModal({
                           type="text"
                           value={item.subtitleCaption}
                           onChange={(e) => handleUpdateItem(item.clipId, { subtitleCaption: e.target.value })}
-                          className="w-full bg-zinc-950 border border-zinc-800 rounded-lg px-2.5 py-1 text-xs text-amber-200 italic focus:border-amber-500 focus:outline-none"
+                          className="w-full bg-[#121214] border border-[#27272a] rounded-lg px-2.5 py-1 text-xs text-cyan-200 italic focus:border-[#00e5cc] focus:outline-none"
                         />
                       </div>
                     </div>
@@ -1010,8 +1010,8 @@ export function AiChronologicalMergeModal({
                     key={item.clipId}
                     className={`p-3.5 rounded-2xl border transition-all ${
                       item.includeInTimeline 
-                        ? 'bg-zinc-900/90 border-zinc-800 hover:border-amber-500/40 shadow-lg' 
-                        : 'bg-zinc-950/60 border-zinc-800/40 opacity-50'
+                        ? 'bg-[#141417] border-[#27272a] hover:border-[#00e5cc]/40 shadow-lg' 
+                        : 'bg-[#121214] border-[#27272a]/50 opacity-50'
                     }`}
                   >
                     <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
@@ -1022,18 +1022,18 @@ export function AiChronologicalMergeModal({
                           <button
                             onClick={() => handleMoveOrder(index, 'up')}
                             disabled={index === 0}
-                            className="p-1 rounded-md hover:bg-zinc-800 text-zinc-400 hover:text-white disabled:opacity-20 cursor-pointer"
+                            className="p-1 rounded-md hover:bg-[#1f1f23] text-zinc-400 hover:text-white disabled:opacity-20 cursor-pointer"
                             title="Przesuń wcześniej"
                           >
                             <ChevronUp className="w-3.5 h-3.5" />
                           </button>
-                          <span className="w-6 h-6 rounded-md bg-zinc-800 border border-zinc-700/80 flex items-center justify-center text-[11px] font-bold text-amber-300 font-mono shadow-inner">
+                          <span className="w-6 h-6 rounded-md bg-[#1f1f23] border border-[#27272a] flex items-center justify-center text-[11px] font-bold text-[#00e5cc] font-mono tabular-nums shadow-inner">
                             {index + 1}
                           </span>
                           <button
                             onClick={() => handleMoveOrder(index, 'down')}
                             disabled={index === sequencedItems.length - 1}
-                            className="p-1 rounded-md hover:bg-zinc-800 text-zinc-400 hover:text-white disabled:opacity-20 cursor-pointer"
+                            className="p-1 rounded-md hover:bg-[#1f1f23] text-zinc-400 hover:text-white disabled:opacity-20 cursor-pointer"
                             title="Przesuń później"
                           >
                             <ChevronDown className="w-3.5 h-3.5" />
@@ -1041,13 +1041,13 @@ export function AiChronologicalMergeModal({
                         </div>
 
                         {/* Thumbnail / Video icon */}
-                        <div className="w-20 h-14 rounded-xl bg-zinc-950 border border-zinc-800 overflow-hidden relative shrink-0 flex items-center justify-center shadow-inner">
+                        <div className="w-20 h-14 rounded-xl bg-[#121214] border border-[#27272a] overflow-hidden relative shrink-0 flex items-center justify-center shadow-inner">
                           {item.clip.thumbnailUrl ? (
                             <img src={item.clip.thumbnailUrl} alt={item.clip.name} className="w-full h-full object-cover" />
                           ) : (
                             <FileVideo className="w-6 h-6 text-zinc-500" />
                           )}
-                          <span className="absolute bottom-1 right-1 bg-black/80 px-1 py-0.5 rounded text-[9px] font-mono text-white">
+                          <span className="absolute bottom-1 right-1 bg-black/80 px-1 py-0.5 rounded text-[9px] font-mono tabular-nums text-white">
                             {Math.round(duration)}s
                           </span>
                         </div>
@@ -1059,16 +1059,16 @@ export function AiChronologicalMergeModal({
                               {catInfo.icon} {catInfo.label}
                             </span>
                             {item.emotion && (
-                              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-400 border border-blue-500/30">
-                                🎭 {item.emotion}
+                              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-sky-500/10 text-sky-400 border border-sky-500/30">
+                                {item.emotion}
                               </span>
                             )}
                             {item.timeOfDay && (
-                              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-orange-500/10 text-orange-400 border border-orange-500/30">
-                                ☀️ {item.timeOfDay}
+                              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-cyan-500/10 text-cyan-300 border border-cyan-500/30">
+                                {item.timeOfDay}
                               </span>
                             )}
-                            <span className="text-[10px] text-zinc-400 font-mono">
+                            <span className="text-[10px] text-zinc-400 font-mono truncate">
                               Oryginał: {item.clip.name}
                             </span>
                           </div>
@@ -1078,18 +1078,18 @@ export function AiChronologicalMergeModal({
                             type="text"
                             value={item.smartTitle}
                             onChange={(e) => handleUpdateItem(item.clipId, { smartTitle: e.target.value })}
-                            className="w-full bg-zinc-950 border border-zinc-800 rounded-lg px-2.5 py-1 text-xs text-zinc-100 font-semibold focus:border-indigo-500 focus:outline-none"
+                            className="w-full bg-[#121214] border border-[#27272a] rounded-lg px-2.5 py-1 text-xs text-zinc-100 font-semibold focus:border-[#00e5cc] focus:outline-none"
                             placeholder="Tytuł ujęcia..."
                           />
 
                           {/* Editable Subtitle Caption */}
                           <div className="flex items-center gap-1.5 text-xs text-zinc-400">
-                            <span className="text-[10px] uppercase font-bold text-amber-400/90 shrink-0">Podpis:</span>
+                            <span className="text-[10px] uppercase font-bold text-[#00e5cc] shrink-0">Podpis:</span>
                             <input
                               type="text"
                               value={item.subtitleCaption}
                               onChange={(e) => handleUpdateItem(item.clipId, { subtitleCaption: e.target.value })}
-                              className="w-full bg-zinc-950 border border-zinc-800/80 rounded-md px-2 py-0.5 text-[11px] text-amber-200 italic focus:border-amber-500 focus:outline-none"
+                              className="w-full bg-[#121214] border border-[#27272a] rounded-md px-2 py-0.5 text-[11px] text-cyan-200 italic focus:border-[#00e5cc] focus:outline-none"
                               placeholder="Podpis narracyjny..."
                             />
                           </div>
@@ -1097,18 +1097,18 @@ export function AiChronologicalMergeModal({
                       </div>
 
                       {/* Right: Trimming, Transitions & Toggle */}
-                      <div className="flex flex-wrap lg:flex-col items-center sm:items-end justify-between sm:justify-end gap-2 shrink-0 border-t lg:border-t-0 border-zinc-800 pt-2 lg:pt-0 w-full lg:w-auto">
+                      <div className="flex flex-wrap lg:flex-col items-center sm:items-end justify-between sm:justify-end gap-2 shrink-0 border-t lg:border-t-0 border-[#27272a] pt-2 lg:pt-0 w-full lg:w-auto">
                         <div className="flex items-center gap-2 text-xs">
-                          <div className="flex items-center gap-1 bg-zinc-950 px-2 py-1 rounded-md border border-zinc-800 text-[11px]">
-                            <Scissors className="w-3 h-3 text-amber-400" />
+                          <div className="flex items-center gap-1 bg-[#121214] px-2 py-1 rounded-md border border-[#27272a] text-[11px]">
+                            <Scissors className="w-3 h-3 text-[#00e5cc]" />
                             <span className="text-zinc-400">Cięcie:</span>
-                            <span className="font-mono text-amber-300">{start.toFixed(1)}s - {end.toFixed(1)}s</span>
+                            <span className="font-mono tabular-nums text-[#00e5cc]">{start.toFixed(1)}s - {end.toFixed(1)}s</span>
                           </div>
 
                           <select
                             value={item.transition}
                             onChange={(e) => handleUpdateItem(item.clipId, { transition: e.target.value })}
-                            className="bg-zinc-950 border border-zinc-800 rounded-md px-2 py-1 text-[11px] text-zinc-300 focus:border-indigo-500"
+                            className="bg-[#121214] border border-[#27272a] rounded-md px-2 py-1 text-[11px] text-zinc-300 focus:border-[#00e5cc] outline-none"
                           >
                             <option value="dissolve">Przenikanie (Dissolve)</option>
                             <option value="cut">Cięcie proste (Cut)</option>
@@ -1125,7 +1125,7 @@ export function AiChronologicalMergeModal({
                                 title: item.smartTitle,
                                 caption: item.subtitleCaption
                               })}
-                              className="p-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-amber-300 text-xs flex items-center gap-1 cursor-pointer transition-colors"
+                              className="p-1.5 rounded-lg bg-[#1f1f23] hover:bg-[#27272a] text-[#00e5cc] text-xs flex items-center gap-1 cursor-pointer transition-colors whitespace-nowrap"
                               title="Odtwórz podgląd z podpisem"
                             >
                               <Play className="w-3 h-3" />
@@ -1133,12 +1133,12 @@ export function AiChronologicalMergeModal({
                             </button>
                           )}
 
-                          <label className="flex items-center gap-1.5 text-xs text-zinc-300 cursor-pointer bg-zinc-950 px-2.5 py-1 rounded-lg border border-zinc-800 hover:border-zinc-700">
+                          <label className="flex items-center gap-1.5 text-xs text-zinc-300 cursor-pointer bg-[#121214] px-2.5 py-1 rounded-lg border border-[#27272a] hover:border-zinc-600 whitespace-nowrap">
                             <input
                               type="checkbox"
                               checked={item.includeInTimeline}
                               onChange={(e) => handleUpdateItem(item.clipId, { includeInTimeline: e.target.checked })}
-                              className="accent-amber-500 rounded"
+                              className="accent-[#00e5cc] rounded"
                             />
                             <span>Dołącz do filmu</span>
                           </label>
@@ -1155,12 +1155,12 @@ export function AiChronologicalMergeModal({
         </div>
 
         {/* Footer Actions */}
-        <div className="px-5 py-4 border-t border-zinc-800 bg-zinc-950/90 backdrop-blur-md flex flex-wrap items-center justify-between gap-3 shrink-0">
+        <div className="px-5 py-4 border-t border-[#27272a] bg-[#141417] flex flex-wrap items-center justify-between gap-3 shrink-0">
           <div className="flex items-center gap-2">
             <button
               onClick={handleApplyCaptions}
               disabled={isLoading || sequencedItems.length === 0}
-              className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-zinc-900 border border-zinc-700/80 text-xs font-bold text-[#FDE047] hover:bg-zinc-800 hover:border-amber-400/50 transition-all cursor-pointer shadow-sm"
+              className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#1f1f23] border border-[#27272a] text-xs font-bold text-[#00e5cc] hover:bg-[#27272a] hover:border-[#00e5cc]/50 transition-all cursor-pointer shadow-sm whitespace-nowrap"
               title="Zaktualizuj nazwy, kategorie i podpisy w bibliotece ujęć"
             >
               <TypeIcon className="w-3.5 h-3.5" />
@@ -1172,20 +1172,20 @@ export function AiChronologicalMergeModal({
             <button
               onClick={() => handleApplyAllDirectorOptionsAtOnce('montage')}
               disabled={isLoading || sequencedItems.length === 0}
-              className="bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-500 hover:brightness-110 text-zinc-950 px-6 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider flex items-center gap-2 cursor-pointer shadow-[0_4px_24px_rgba(245,158,11,0.35)] transition-all hover:scale-105 active:scale-95"
+              className="bg-[#00e5cc] hover:bg-[#14f3db] text-[#09090b] px-6 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider flex items-center gap-2 cursor-pointer shadow-lg shadow-[#00e5cc]/20 transition-all active:scale-95 whitespace-nowrap"
               title="Wszystkie opcje reżyserskie naraz: wstępna karta, chronologia, karty scen, napisy, podziękowania i muzyka"
             >
-              <Sparkles className="w-4 h-4 fill-zinc-950" />
+              <Sparkles className="w-4 h-4" />
               <span>REŻYSER MASTER: SCAL I PODPISZ (WSZYSTKO W 1 KLIKNIĘCIU)</span>
             </button>
 
             <button
               onClick={handleMergeAndExportDirectly}
               disabled={isLoading || sequencedItems.length === 0}
-              className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-amber-500/50 text-xs font-bold text-amber-300 cursor-pointer transition-all shadow-md active:scale-95"
+              className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#1f1f23] hover:bg-[#27272a] border border-[#00e5cc]/40 text-xs font-bold text-[#00e5cc] cursor-pointer transition-all shadow-md active:scale-95 whitespace-nowrap"
               title="Scal wszystkie ujęcia z wybranymi dodatkami i przejdź bezpośrednio do okna eksportu"
             >
-              <Play className="w-4 h-4 text-amber-400 fill-amber-400" />
+              <Play className="w-4 h-4 text-[#00e5cc] fill-[#00e5cc]" />
               <span>Scal & Eksportuj</span>
             </button>
           </div>
@@ -1196,10 +1196,10 @@ export function AiChronologicalMergeModal({
       {/* Mini Video Preview Modal with Caption Overlay */}
       {previewClip && (
         <div className="fixed inset-0 z-60 flex items-center justify-center p-4 bg-black/90 animate-fadeIn">
-          <div className="relative w-full max-w-2xl bg-[#110E09] border border-[#D4AF37]/50 rounded-2xl overflow-hidden shadow-2xl">
-            <div className="p-3 border-b border-[#2A2214] flex items-center justify-between bg-[#19150E]">
-              <span className="text-xs font-bold text-[#FDE047]">{previewClip.title}</span>
-              <button onClick={() => setPreviewClip(null)} className="p-1 text-[#8C7E64] hover:text-white cursor-pointer">
+          <div className="relative w-full max-w-2xl bg-[#18181b] border border-[#27272a] rounded-2xl overflow-hidden shadow-2xl">
+            <div className="p-3 border-b border-[#27272a] flex items-center justify-between bg-[#141417]">
+              <span className="text-xs font-bold text-[#00e5cc]">{previewClip.title}</span>
+              <button onClick={() => setPreviewClip(null)} className="p-1 text-zinc-400 hover:text-white cursor-pointer">
                 <X className="w-4 h-4" />
               </button>
             </div>
@@ -1214,7 +1214,7 @@ export function AiChronologicalMergeModal({
               
               {/* Caption Overlay */}
               <div className="absolute bottom-6 inset-x-6 text-center pointer-events-none">
-                <span className="bg-black/75 backdrop-blur-sm border border-white/10 px-4 py-1.5 rounded-lg text-xs md:text-sm font-serif-luxury text-white italic drop-shadow-md inline-block max-w-lg">
+                <span className="bg-black/75 backdrop-blur-sm border border-white/10 px-4 py-1.5 rounded-lg text-xs md:text-sm font-medium text-white italic drop-shadow-md inline-block max-w-lg">
                   "{previewClip.caption}"
                 </span>
               </div>

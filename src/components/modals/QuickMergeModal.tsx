@@ -162,39 +162,39 @@ export function QuickMergeModal({
 
   return (
     <div className="fixed inset-0 z-[115] flex items-center justify-center bg-black/85 backdrop-blur-md p-3 sm:p-6 animate-in fade-in duration-200">
-      <div className="w-full max-w-4xl bg-[#0e111a] border border-[#23293b] rounded-2xl shadow-2xl flex flex-col max-h-[92vh] overflow-hidden text-slate-100">
+      <div className="w-full max-w-4xl bg-[#18181b] border border-[#27272a] rounded-2xl shadow-2xl flex flex-col max-h-[92vh] overflow-hidden text-zinc-100">
         
         {/* Header */}
-        <div className="px-6 py-4 border-b border-[#23293b] flex items-center justify-between bg-[#131724]">
+        <div className="px-6 py-4 border-b border-[#27272a] flex items-center justify-between bg-[#141417]">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400">
+            <div className="w-10 h-10 rounded-xl bg-[#00e5cc]/15 border border-[#00e5cc]/30 flex items-center justify-center text-[#00e5cc]">
               <Layers className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="text-base sm:text-lg font-bold text-white tracking-wide font-cinematic">
+              <h2 className="text-base sm:text-lg font-bold text-white tracking-wide">
                 Szybkie Scalanie Filmów (Quick Merge)
               </h2>
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-zinc-400">
                 Połącz wybrane ujęcia w jedną płynną sekwencję z kartą czołówki i napisów końcowych
               </p>
             </div>
           </div>
           <button 
             onClick={onClose}
-            className="w-8 h-8 rounded-lg flex items-center justify-center text-slate-400 hover:text-white hover:bg-white/10 transition"
+            className="w-8 h-8 rounded-lg flex items-center justify-center text-zinc-400 hover:text-white hover:bg-white/10 transition cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Content Body */}
-        <div className="flex-1 overflow-y-auto p-6 space-y-6">
+        <div className="flex-1 overflow-y-auto p-6 space-y-6 tabular-nums">
 
           {/* 1. INTRO TITLE CARD BUMPER */}
           <div className={`p-4 rounded-xl border transition-all ${
             hasIntroCard 
-              ? 'bg-[#141828] border-amber-500/30 shadow-lg shadow-amber-500/5' 
-              : 'bg-[#121520] border-white/5 opacity-70'
+              ? 'bg-[#141417] border-[#00e5cc]/40 shadow-lg' 
+              : 'bg-[#141417] border-[#27272a] opacity-70'
           }`}>
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
@@ -202,19 +202,19 @@ export function QuickMergeModal({
                   type="checkbox"
                   checked={hasIntroCard}
                   onChange={(e) => setHasIntroCard(e.target.checked)}
-                  className="w-5 h-5 accent-amber-500 rounded cursor-pointer"
+                  className="w-5 h-5 accent-[#00e5cc] rounded cursor-pointer"
                 />
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="text-xs font-bold uppercase tracking-wider text-amber-400">
+                    <span className="text-xs font-bold uppercase tracking-wider text-[#00e5cc]">
                       Karta Przed Filmem (Intro / Czołówka)
                     </span>
-                    <span className="text-[10px] text-slate-400 bg-white/5 px-2 py-0.5 rounded border border-white/5 font-mono">
+                    <span className="text-[10px] text-zinc-400 bg-white/5 px-2 py-0.5 rounded border border-white/5 font-mono">
                       {introCard.duration}s • {introCard.style}
                     </span>
                   </div>
                   <p className="text-sm font-semibold text-white mt-0.5">
-                    "{introCard.text}" {introCard.subtitle ? `— ${introCard.subtitle}` : ''}
+                    &quot;{introCard.text}&quot; {introCard.subtitle ? `— ${introCard.subtitle}` : ''}
                   </p>
                 </div>
               </div>
@@ -222,7 +222,7 @@ export function QuickMergeModal({
               <button
                 type="button"
                 onClick={() => setIsEditingIntro(true)}
-                className="px-3 py-1.5 rounded-lg border border-amber-500/40 text-xs font-medium text-amber-300 hover:bg-amber-500/10 transition flex items-center gap-1.5 cursor-pointer"
+                className="px-3 py-1.5 rounded-lg border border-[#00e5cc]/40 text-xs font-medium text-[#00e5cc] hover:bg-[#00e5cc]/10 transition flex items-center gap-1.5 cursor-pointer"
               >
                 <Sliders className="w-3.5 h-3.5" />
                 Dostosuj czołówkę
@@ -234,10 +234,10 @@ export function QuickMergeModal({
           <div className="space-y-3">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <span className="text-xs font-bold text-slate-300 uppercase tracking-wider">
+                <span className="text-xs font-bold text-zinc-300 uppercase tracking-wider">
                   Kolejność Ujęć ({selectedClips.length})
                 </span>
-                <span className="text-xs font-mono text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/20">
+                <span className="text-xs font-mono text-[#00e5cc] bg-[#00e5cc]/10 px-2 py-0.5 rounded border border-[#00e5cc]/25">
                   Czas klipów: {formatSec(totalClipsDuration)}
                 </span>
               </div>
@@ -245,16 +245,16 @@ export function QuickMergeModal({
               <button
                 type="button"
                 onClick={handleSortChronological}
-                className="px-2.5 py-1 rounded-lg border border-white/10 text-xs text-slate-300 hover:text-white hover:bg-white/5 transition flex items-center gap-1.5 cursor-pointer"
+                className="px-2.5 py-1 rounded-lg border border-[#27272a] text-xs text-zinc-300 hover:text-white hover:bg-white/5 transition flex items-center gap-1.5 cursor-pointer"
                 title="Sortuj według daty nagrania"
               >
-                <Clock className="w-3.5 h-3.5 text-amber-400" />
+                <Clock className="w-3.5 h-3.5 text-[#00e5cc]" />
                 Sortuj chronologicznie
               </button>
             </div>
 
             {selectedClips.length === 0 ? (
-              <div className="p-8 text-center bg-[#141825] rounded-xl border border-dashed border-white/10 text-slate-400 text-xs">
+              <div className="p-8 text-center bg-[#141417] rounded-xl border border-dashed border-[#27272a] text-zinc-400 text-xs">
                 Brak wybranych ujęć. Wybierz klipy z biblioteki mediów.
               </div>
             ) : (
@@ -262,18 +262,18 @@ export function QuickMergeModal({
                 {selectedClips.map((clip, idx) => (
                   <div
                     key={`${clip.id}_${idx}`}
-                    className="flex items-center justify-between p-2.5 bg-[#141825] rounded-xl border border-white/5 hover:border-slate-600 transition"
+                    className="flex items-center justify-between p-2.5 bg-[#141417] rounded-xl border border-[#27272a] hover:border-zinc-600 transition"
                   >
                     <div className="flex items-center gap-3 min-w-0">
-                      <span className="w-6 h-6 rounded-lg bg-[#1f2638] text-amber-400 text-xs font-mono font-bold flex items-center justify-center shrink-0">
+                      <span className="w-6 h-6 rounded-lg bg-[#27272a] text-[#00e5cc] text-xs font-mono font-bold flex items-center justify-center shrink-0">
                         {idx + 1}
                       </span>
                       
-                      <div className="w-14 h-9 rounded-md bg-black/60 overflow-hidden shrink-0 border border-white/10 flex items-center justify-center">
+                      <div className="w-14 h-9 rounded-md bg-black/60 overflow-hidden shrink-0 border border-[#27272a] flex items-center justify-center">
                         {clip.thumbnailUrl ? (
                           <img src={clip.thumbnailUrl} alt={clip.name} className="w-full h-full object-cover" />
                         ) : (
-                          <Film className="w-4 h-4 text-slate-500" />
+                          <Film className="w-4 h-4 text-zinc-500" />
                         )}
                       </div>
 
@@ -281,7 +281,7 @@ export function QuickMergeModal({
                         <p className="text-xs font-semibold text-white truncate max-w-xs sm:max-w-md">
                           {clip.name}
                         </p>
-                        <div className="flex items-center gap-2 text-[10px] text-slate-400 mt-0.5">
+                        <div className="flex items-center gap-2 text-[10px] text-zinc-400 mt-0.5">
                           <span>{formatSec(clip.duration)}</span>
                           <span>•</span>
                           <span>{clip.width}x{clip.height}</span>
@@ -296,7 +296,7 @@ export function QuickMergeModal({
                         type="button"
                         disabled={idx === 0}
                         onClick={() => handleMoveUp(idx)}
-                        className="w-7 h-7 rounded flex items-center justify-center text-slate-400 hover:text-white hover:bg-white/10 disabled:opacity-30 disabled:hover:bg-transparent transition cursor-pointer"
+                        className="w-7 h-7 rounded flex items-center justify-center text-zinc-400 hover:text-white hover:bg-white/10 disabled:opacity-30 disabled:hover:bg-transparent transition cursor-pointer"
                         title="Przesuń wyżej"
                       >
                         <MoveUp className="w-3.5 h-3.5" />
@@ -305,7 +305,7 @@ export function QuickMergeModal({
                         type="button"
                         disabled={idx === selectedClips.length - 1}
                         onClick={() => handleMoveDown(idx)}
-                        className="w-7 h-7 rounded flex items-center justify-center text-slate-400 hover:text-white hover:bg-white/10 disabled:opacity-30 disabled:hover:bg-transparent transition cursor-pointer"
+                        className="w-7 h-7 rounded flex items-center justify-center text-zinc-400 hover:text-white hover:bg-white/10 disabled:opacity-30 disabled:hover:bg-transparent transition cursor-pointer"
                         title="Przesuń niżej"
                       >
                         <MoveDown className="w-3.5 h-3.5" />
@@ -313,7 +313,7 @@ export function QuickMergeModal({
                       <button
                         type="button"
                         onClick={() => handleRemove(idx)}
-                        className="w-7 h-7 rounded flex items-center justify-center text-red-400 hover:bg-red-500/10 transition cursor-pointer ml-1"
+                        className="w-7 h-7 rounded flex items-center justify-center text-rose-400 hover:bg-rose-500/10 transition cursor-pointer ml-1"
                         title="Usuń z sekwencji"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
@@ -326,8 +326,8 @@ export function QuickMergeModal({
           </div>
 
           {/* 3. TRANSITION SELECTION */}
-          <div className="p-4 bg-[#141825] rounded-xl border border-white/5 space-y-3">
-            <label className="block text-xs font-bold text-slate-300 uppercase tracking-wider">
+          <div className="p-4 bg-[#141417] rounded-xl border border-[#27272a] space-y-3">
+            <label className="block text-xs font-bold text-zinc-300 uppercase tracking-wider">
               Przejście między ujęciami
             </label>
             <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
@@ -344,8 +344,8 @@ export function QuickMergeModal({
                   onClick={() => setTransition(t.id as TransitionType)}
                   className={`px-3 py-2 rounded-lg text-xs font-semibold border transition text-center cursor-pointer ${
                     transition === t.id
-                      ? 'border-amber-500 bg-amber-500/15 text-amber-300'
-                      : 'border-white/5 bg-[#10131d] text-slate-400 hover:text-white hover:border-slate-600'
+                      ? 'border-[#00e5cc] bg-[#00e5cc]/15 text-[#00e5cc]'
+                      : 'border-[#27272a] bg-[#18181b] text-zinc-400 hover:text-white hover:border-zinc-600'
                   }`}
                 >
                   {t.label}
@@ -357,8 +357,8 @@ export function QuickMergeModal({
           {/* 4. OUTRO TITLE CARD BUMPER */}
           <div className={`p-4 rounded-xl border transition-all ${
             hasOutroCard 
-              ? 'bg-[#141828] border-amber-500/30 shadow-lg shadow-amber-500/5' 
-              : 'bg-[#121520] border-white/5 opacity-70'
+              ? 'bg-[#141417] border-[#00e5cc]/40 shadow-lg' 
+              : 'bg-[#141417] border-[#27272a] opacity-70'
           }`}>
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
@@ -366,19 +366,19 @@ export function QuickMergeModal({
                   type="checkbox"
                   checked={hasOutroCard}
                   onChange={(e) => setHasOutroCard(e.target.checked)}
-                  className="w-5 h-5 accent-amber-500 rounded cursor-pointer"
+                  className="w-5 h-5 accent-[#00e5cc] rounded cursor-pointer"
                 />
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="text-xs font-bold uppercase tracking-wider text-amber-400">
+                    <span className="text-xs font-bold uppercase tracking-wider text-[#00e5cc]">
                       Karta Po Filmie (Outro / Napisy Końcowe)
                     </span>
-                    <span className="text-[10px] text-slate-400 bg-white/5 px-2 py-0.5 rounded border border-white/5 font-mono">
+                    <span className="text-[10px] text-zinc-400 bg-white/5 px-2 py-0.5 rounded border border-white/5 font-mono">
                       {outroCard.duration}s • {outroCard.style}
                     </span>
                   </div>
                   <p className="text-sm font-semibold text-white mt-0.5">
-                    "{outroCard.text}" {outroCard.subtitle ? `— ${outroCard.subtitle}` : ''}
+                    &quot;{outroCard.text}&quot; {outroCard.subtitle ? `— ${outroCard.subtitle}` : ''}
                   </p>
                 </div>
               </div>
@@ -386,7 +386,7 @@ export function QuickMergeModal({
               <button
                 type="button"
                 onClick={() => setIsEditingOutro(true)}
-                className="px-3 py-1.5 rounded-lg border border-amber-500/40 text-xs font-medium text-amber-300 hover:bg-amber-500/10 transition flex items-center gap-1.5 cursor-pointer"
+                className="px-3 py-1.5 rounded-lg border border-[#00e5cc]/40 text-xs font-medium text-[#00e5cc] hover:bg-[#00e5cc]/10 transition flex items-center gap-1.5 cursor-pointer"
               >
                 <Sliders className="w-3.5 h-3.5" />
                 Dostosuj napisy
@@ -397,10 +397,10 @@ export function QuickMergeModal({
         </div>
 
         {/* Footer actions */}
-        <div className="px-6 py-4 border-t border-[#23293b] flex flex-col sm:flex-row items-center justify-between gap-4 bg-[#131724]">
-          <div className="flex items-center gap-3 text-xs text-slate-300">
+        <div className="px-6 py-4 border-t border-[#27272a] flex flex-col sm:flex-row items-center justify-between gap-4 bg-[#141417]">
+          <div className="flex items-center gap-3 text-xs text-zinc-300">
             <span>Łączny czas po scaleniu:</span>
-            <span className="font-mono font-bold text-amber-400 text-sm bg-amber-500/10 px-2.5 py-1 rounded-lg border border-amber-500/20">
+            <span className="font-mono font-bold text-[#00e5cc] text-sm bg-[#00e5cc]/10 px-2.5 py-1 rounded-lg border border-[#00e5cc]/25 tabular-nums">
               {formatSec(totalRuntime)}
             </span>
           </div>
@@ -409,7 +409,7 @@ export function QuickMergeModal({
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 rounded-xl border border-white/10 text-xs font-semibold text-slate-300 hover:bg-white/5 transition cursor-pointer"
+              className="px-4 py-2 rounded-xl border border-[#27272a] text-xs font-semibold text-zinc-300 hover:bg-white/5 transition cursor-pointer"
             >
               Anuluj
             </button>
@@ -418,7 +418,7 @@ export function QuickMergeModal({
               type="button"
               onClick={handleConfirmMerge}
               disabled={selectedClips.length === 0}
-              className="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 disabled:opacity-40 text-slate-950 font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-amber-500/20 transition cursor-pointer"
+              className="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-[#00e5cc] hover:bg-[#14f3db] disabled:opacity-40 text-[#09090b] font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-[#00e5cc]/20 transition cursor-pointer"
             >
               <Check className="w-4 h-4" />
               Scal i Wstaw do Osi Montażowej

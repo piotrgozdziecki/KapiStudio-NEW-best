@@ -303,35 +303,34 @@ export function AiMontageSummaryPanel({
   };
 
   return (
-    <div className="w-full bg-zinc-950/90 border border-zinc-800 rounded-3xl p-5 sm:p-7 shadow-2xl relative overflow-hidden backdrop-blur-xl animate-fadeIn space-y-6">
-      {/* Ambient lighting */}
-      <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none -mr-20 -mt-20" />
-      <div className="absolute bottom-0 left-0 w-96 h-96 bg-purple-500/5 rounded-full blur-3xl pointer-events-none -ml-20 -mb-20" />
+    <div className="w-full bg-[#18181b] border border-[#27272a] rounded-2xl p-5 sm:p-6 shadow-2xl relative overflow-hidden animate-fadeIn space-y-5">
+      {/* Subtle cyan top accent glow */}
+      <div className="absolute top-0 right-0 w-80 h-80 bg-[#00e5cc]/[0.06] rounded-full blur-3xl pointer-events-none -mr-20 -mt-20" />
 
       {/* Header bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-zinc-800 pb-4 relative z-10">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#27272a] pb-4 relative z-10">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
-            <span className="flex h-2.5 w-2.5 relative">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-indigo-400 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-indigo-500"></span>
+            <span className="flex h-2 w-2 relative">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#00e5cc] opacity-75"></span>
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-[#00e5cc]"></span>
             </span>
-            <span className="text-[11px] font-extrabold uppercase tracking-widest text-indigo-400 font-mono">
+            <span className="text-[11px] font-bold uppercase tracking-widest text-[#00e5cc] font-mono">
               AUDYT PRZEDEKSPORTOWY • PRE-FLIGHT MASTER
             </span>
           </div>
-          <h2 className="text-xl sm:text-2xl font-bold text-white font-heading tracking-tight flex items-center gap-2.5">
-            <Film className="w-5 h-5 text-indigo-400" />
+          <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight flex items-center gap-2.5">
+            <Film className="w-5 h-5 text-[#00e5cc]" />
             Panel Podsumowujący: Montaż Studio
           </h2>
-          <p className="text-xs text-zinc-400">
+          <p className="text-xs text-zinc-400 tabular-nums">
             Kompletny scenariusz produkcji ({totalClipsCount} ujęć, {formatTime(totalDurationSec)}) ze sprzętową akceleracją GPU.
           </p>
         </div>
 
-        {/* Status Pill */}
-        <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-200 text-xs font-bold font-mono self-start sm:self-auto shadow-sm">
-          <ShieldCheck className="w-4 h-4 text-emerald-400" />
+        {/* Status Badge */}
+        <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-[#141417] border border-[#27272a] text-zinc-200 text-xs font-semibold font-mono self-start sm:self-auto whitespace-nowrap">
+          <ShieldCheck className="w-4 h-4 text-[#00e5cc]" />
           <span>GOTOWY DO RENDEROWANIA MASTER</span>
         </div>
       </div>
@@ -352,10 +351,10 @@ export function AiMontageSummaryPanel({
       )}
 
       {/* Real-time Render Estimation Cards */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 relative z-10">
-        <div className="p-3.5 rounded-2xl bg-zinc-900/80 border border-zinc-800 space-y-1">
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 relative z-10 tabular-nums">
+        <div className="p-3.5 rounded-xl bg-[#141417] border border-[#27272a] space-y-1">
           <div className="flex items-center gap-1.5 text-[10.5px] font-mono text-zinc-400">
-            <Clock className="w-3.5 h-3.5 text-indigo-400" />
+            <Clock className="w-3.5 h-3.5 text-[#00e5cc]" />
             <span>Czas Renderu:</span>
           </div>
           <div className="text-base font-bold text-white font-mono">
@@ -366,7 +365,7 @@ export function AiMontageSummaryPanel({
           </span>
         </div>
 
-        <div className="p-3.5 rounded-2xl bg-zinc-900/80 border border-zinc-800 space-y-1">
+        <div className="p-3.5 rounded-xl bg-[#141417] border border-[#27272a] space-y-1">
           <div className="flex items-center gap-1.5 text-[10.5px] font-mono text-zinc-400">
             <HardDrive className="w-3.5 h-3.5 text-emerald-400" />
             <span>Szacowany Rozmiar:</span>
@@ -379,12 +378,12 @@ export function AiMontageSummaryPanel({
           </span>
         </div>
 
-        <div className="p-3.5 rounded-2xl bg-zinc-900/80 border border-zinc-800 space-y-1">
+        <div className="p-3.5 rounded-xl bg-[#141417] border border-[#27272a] space-y-1">
           <div className="flex items-center gap-1.5 text-[10.5px] font-mono text-zinc-400">
-            <Cpu className="w-3.5 h-3.5 text-purple-400" />
+            <Cpu className="w-3.5 h-3.5 text-[#00e5cc]" />
             <span>Klatki Łącznie:</span>
           </div>
-          <div className="text-base font-bold text-purple-300 font-mono">
+          <div className="text-base font-bold text-zinc-100 font-mono">
             {metrics.totalFrames.toLocaleString()} klatek
           </div>
           <span className="text-[10px] text-zinc-500 font-mono block">
@@ -392,12 +391,12 @@ export function AiMontageSummaryPanel({
           </span>
         </div>
 
-        <div className="p-3.5 rounded-2xl bg-zinc-900/80 border border-zinc-800 space-y-1">
+        <div className="p-3.5 rounded-xl bg-[#141417] border border-[#27272a] space-y-1">
           <div className="flex items-center gap-1.5 text-[10.5px] font-mono text-zinc-400">
-            <Layers className="w-3.5 h-3.5 text-cyan-400" />
+            <Layers className="w-3.5 h-3.5 text-[#00e5cc]" />
             <span>Enkoder:</span>
           </div>
-          <div className="text-base font-bold text-cyan-300 font-mono truncate">
+          <div className="text-base font-bold text-[#00e5cc] font-mono truncate">
             {videoCodec === 'auto' ? 'WebCodecs GPU' : videoCodec}
           </div>
           <span className="text-[10px] text-zinc-500 font-mono block truncate">
@@ -407,8 +406,8 @@ export function AiMontageSummaryPanel({
       </div>
 
       {/* Soundwave & Feature Highlights */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 border-t border-zinc-800 text-[11px] font-mono relative z-10">
-        <div className="flex items-center gap-2 text-indigo-400">
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 border-t border-[#27272a] text-[11px] font-mono relative z-10">
+        <div className="flex items-center gap-2 text-[#00e5cc]">
           <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
           <span>Akceleracja WebCodecs</span>
         </div>
@@ -416,7 +415,7 @@ export function AiMontageSummaryPanel({
           <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
           <span>Automatyczny Crossfade</span>
         </div>
-        <div className="flex items-center gap-2 text-cyan-400">
+        <div className="flex items-center gap-2 text-[#00e5cc]">
           <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
           <span>Ducking mowy (-18dB)</span>
         </div>
@@ -428,36 +427,36 @@ export function AiMontageSummaryPanel({
 
       {/* GPU STATUS BANNER */}
       {gpuStatusMsg && (
-        <div className="p-3.5 rounded-2xl bg-zinc-900 border border-indigo-500/50 text-xs font-mono text-indigo-300 flex items-center gap-2.5 animate-pulse relative z-10">
-          <Zap className="w-4 h-4 text-indigo-400 animate-spin" />
+        <div className="p-3.5 rounded-xl bg-[#141417] border border-[#00e5cc]/40 text-xs font-mono text-[#00e5cc] flex items-center gap-2.5 animate-pulse relative z-10">
+          <Zap className="w-4 h-4 text-[#00e5cc] animate-spin" />
           <span>{gpuStatusMsg}</span>
         </div>
       )}
 
       {/* MASTER ACTION BUTTON */}
-      <div className="pt-2 relative z-10">
+      <div className="pt-1 relative z-10">
         <button
           onClick={handleConfirmWithGpuOptimization}
           disabled={isExporting || isOptimizingGpu || totalClipsCount === 0}
-          className="group relative w-full py-4 px-8 rounded-2xl btn-primary hover:brightness-110 active:scale-[0.99] text-white font-bold text-sm sm:text-base tracking-wider uppercase transition-all shadow-xl shadow-indigo-600/30 disabled:opacity-50 cursor-pointer overflow-hidden flex items-center justify-center gap-3"
+          className="group relative w-full py-3.5 px-6 rounded-xl bg-[#00e5cc] hover:bg-[#14f3db] active:scale-[0.99] text-[#09090b] font-extrabold text-sm sm:text-base tracking-wide uppercase transition-all shadow-lg shadow-[#00e5cc]/20 disabled:opacity-50 cursor-pointer overflow-hidden flex items-center justify-center gap-3"
         >
           {isOptimizingGpu ? (
             <>
-              <Zap className="w-5 h-5 text-white animate-spin" />
+              <Zap className="w-5 h-5 text-[#09090b] animate-spin" />
               <span>OPTYMALIZACJA POTOKU GPU W TOKU...</span>
             </>
           ) : isExporting ? (
             <>
-              <Film className="w-5 h-5 text-white animate-pulse" />
+              <Film className="w-5 h-5 text-[#09090b] animate-pulse" />
               <span>RENDEROWANIE W TOKU...</span>
             </>
           ) : (
             <>
-              <div className="w-7 h-7 rounded-full bg-white/20 flex items-center justify-center">
-                <Play className="w-4 h-4 fill-white text-white" />
+              <div className="w-7 h-7 rounded-full bg-black/15 flex items-center justify-center">
+                <Play className="w-4 h-4 fill-[#09090b] text-[#09090b]" />
               </div>
               <span>POTWIERDŹ RENDEROWANIE (OPTYMALIZACJA GPU & EXPORT)</span>
-              <div className="hidden sm:flex items-center gap-1 text-[11px] font-mono px-2.5 py-1 rounded-full bg-white/20 border border-white/20 font-bold">
+              <div className="hidden sm:flex items-center gap-1 text-[11px] font-mono px-2.5 py-0.5 rounded-md bg-black/15 border border-black/15 font-bold">
                 <Cpu className="w-3 h-3" /> MASTER 4K/1080P
               </div>
             </>
@@ -477,13 +476,13 @@ export function AiMontageSummaryPanel({
             </button>
 
             <div className="flex items-center gap-2">
-              <Film className="w-4 h-4 text-indigo-400" />
+              <Film className="w-4 h-4 text-[#00e5cc]" />
               <h3 className="text-base font-bold text-white">
                 Podgląd Klatki Kluczowej: {lightboxKeyframe.name}
               </h3>
             </div>
 
-            <div className="relative aspect-video w-full rounded-2xl overflow-hidden border border-zinc-800 bg-black">
+            <div className="relative aspect-video w-full rounded-xl overflow-hidden border border-[#27272a] bg-black">
               {lightboxKeyframe.keyframeUrl ? (
                 <img
                   src={lightboxKeyframe.keyframeUrl}
@@ -495,25 +494,25 @@ export function AiMontageSummaryPanel({
                   Brak wygenerowanej miniatury dla tego rozdziału
                 </div>
               )}
-              <div className="absolute bottom-3 left-3 px-3 py-1 rounded-lg bg-black/80 backdrop-blur-md border border-white/20 text-xs font-mono text-white">
+              <div className="absolute bottom-3 left-3 px-3 py-1 rounded-lg bg-black/80 backdrop-blur-md border border-white/20 text-xs font-mono text-white tabular-nums">
                 Oś czasu: {formatTime(lightboxKeyframe.startTime)} – {formatTime(lightboxKeyframe.endTime)} ({formatTime(lightboxKeyframe.duration)})
               </div>
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs font-mono">
-              <div className="p-2.5 rounded-xl bg-zinc-950 border border-zinc-800">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs font-mono tabular-nums">
+              <div className="p-2.5 rounded-xl bg-[#141417] border border-[#27272a]">
                 <span className="text-zinc-500 block text-[10px]">Liczba ujęć:</span>
                 <span className="font-bold text-white">{lightboxKeyframe.clipCount} ujęć</span>
               </div>
-              <div className="p-2.5 rounded-xl bg-zinc-950 border border-zinc-800">
+              <div className="p-2.5 rounded-xl bg-[#141417] border border-[#27272a]">
                 <span className="text-zinc-500 block text-[10px]">Kategoria:</span>
-                <span className="font-bold text-indigo-300">{lightboxKeyframe.emotion}</span>
+                <span className="font-bold text-[#00e5cc]">{lightboxKeyframe.emotion}</span>
               </div>
-              <div className="p-2.5 rounded-xl bg-zinc-950 border border-zinc-800">
+              <div className="p-2.5 rounded-xl bg-[#141417] border border-[#27272a]">
                 <span className="text-zinc-500 block text-[10px]">Pora Dnia:</span>
-                <span className="font-bold text-cyan-300">{lightboxKeyframe.timeOfDay}</span>
+                <span className="font-bold text-zinc-200">{lightboxKeyframe.timeOfDay}</span>
               </div>
-              <div className="p-2.5 rounded-xl bg-zinc-950 border border-zinc-800">
+              <div className="p-2.5 rounded-xl bg-[#141417] border border-[#27272a]">
                 <span className="text-zinc-500 block text-[10px]">Przejście:</span>
                 <span className="font-bold text-white">{lightboxKeyframe.transition}</span>
               </div>

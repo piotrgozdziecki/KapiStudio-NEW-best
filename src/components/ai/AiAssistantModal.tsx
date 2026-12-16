@@ -730,24 +730,24 @@ export function AiAssistantModal({
 
   return (
     <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/85 backdrop-blur-md p-4 animate-in fade-in">
-      <div className="w-full max-w-3xl bg-[#0F0E0B] border border-[#2D2619] rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+      <div className="w-full max-w-3xl bg-[#18181b] border border-[#27272a] rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh] text-zinc-100">
         
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-[#241E13] bg-[#14120D]">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-[#27272a] bg-[#141417]">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#2D220E] via-[#1A140A] to-[#120E06] border border-[#D4AF37]/40 flex items-center justify-center text-[#D4AF37] shadow-[0_0_15px_rgba(212,175,55,0.2)]">
-              <Sparkles className="w-5 h-5 text-[#FDE047]" />
+            <div className="w-10 h-10 rounded-xl bg-[#00e5cc]/15 border border-[#00e5cc]/30 flex items-center justify-center text-[#00e5cc]">
+              <Sparkles className="w-5 h-5" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h2 className="font-cinematic font-bold text-base tracking-wide text-white">
+                <h2 className="font-bold text-base tracking-tight text-white">
                   Inteligentny Asystent Montażu & Reżyserii
                 </h2>
-                <span className="text-[10px] uppercase font-mono tracking-wider px-2 py-0.5 rounded-full bg-[#2A210C] text-[#FDE047] border border-[#D4AF37]/40">
-                  Kapi-studio Pro
+                <span className="text-[10px] uppercase font-mono font-bold tracking-wider px-2 py-0.5 rounded-full bg-[#00e5cc]/15 text-[#00e5cc] border border-[#00e5cc]/30">
+                  Kapi-Studio Pro
                 </span>
               </div>
-              <p className="text-xs text-[#A89C82] mt-0.5">
+              <p className="text-xs text-zinc-400 mt-0.5">
                 Struktura narracyjna, selekcja najlepszych ujęć, synchronizacja z muzyką i optymalizacja tempa
               </p>
             </div>
@@ -755,7 +755,7 @@ export function AiAssistantModal({
 
           <button 
             onClick={onClose} 
-            className="p-2 rounded-xl text-[#8C7E68] hover:text-white hover:bg-[#1E1911] transition-colors cursor-pointer"
+            className="p-2 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800 transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -763,24 +763,24 @@ export function AiAssistantModal({
 
         {/* Category Navigation Tabs */}
         {!proposedState && (
-          <div className="px-6 py-3 bg-[#110E09] border-b border-[#201A10] flex items-center justify-between gap-2 overflow-x-auto no-scrollbar">
+          <div className="px-6 py-3 bg-[#141417] border-b border-[#27272a] flex items-center justify-between gap-2 overflow-x-auto no-scrollbar">
             {[
-              { id: 'narrative', label: '🎬 Reżyseria & Narracja', count: 4 },
-              { id: 'timing', label: '⏱️ Długość & Formaty', count: 4 },
-              { id: 'audio_color', label: '🎛️ Dźwięk, Rytm & Kolor', count: 4 },
-              { id: 'titles', label: '📜 Czołówka & Rozdziały', count: 2 }
+              { id: 'narrative', label: 'Reżyseria & Narracja', count: 4 },
+              { id: 'timing', label: 'Długość & Formaty', count: 4 },
+              { id: 'audio_color', label: 'Dźwięk, Rytm & Kolor', count: 4 },
+              { id: 'titles', label: 'Czołówka & Rozdziały', count: 2 }
             ].map(tab => (
               <button
                 key={tab.id}
                 onClick={() => setActiveCategory(tab.id as AssistantCategory)}
-                className={`px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-all cursor-pointer flex items-center gap-2 ${
+                className={`px-3.5 py-2 rounded-lg text-xs font-semibold whitespace-nowrap transition-all cursor-pointer flex items-center gap-2 ${
                   activeCategory === tab.id
-                    ? 'bg-gradient-to-r from-[#2F2410] to-[#1E170A] text-[#FDE047] border border-[#D4AF37]/50 shadow-[0_0_12px_rgba(212,175,55,0.2)]'
-                    : 'text-[#8C7E68] hover:text-[#EAE3D2] hover:bg-[#18130B]'
+                    ? 'bg-[#00e5cc]/15 text-[#00e5cc] border border-[#00e5cc]/40'
+                    : 'text-zinc-400 hover:text-white hover:bg-[#18181b] border border-transparent'
                 }`}
               >
                 <span>{tab.label}</span>
-                <span className="text-[10px] opacity-70 font-mono">({tab.count})</span>
+                <span className="text-[10px] opacity-75 font-mono tabular-nums">({tab.count})</span>
               </button>
             ))}
           </div>
@@ -793,9 +793,9 @@ export function AiAssistantModal({
             <>
               {/* Optional Quick Configuration for Film Titles */}
               {activeCategory === 'titles' && (
-                <div className="p-4 rounded-2xl bg-[#17130B] border border-[#3A2E19] grid grid-cols-1 sm:grid-cols-2 gap-3 mb-2">
+                <div className="p-4 rounded-xl bg-[#141417] border border-[#27272a] grid grid-cols-1 sm:grid-cols-2 gap-3 mb-2">
                   <div>
-                    <label className="text-[11px] font-semibold text-[#D4AF37] block mb-1">
+                    <label className="text-[11px] font-semibold text-[#00e5cc] block mb-1">
                       Tytuł Główny Filmu / Projektu:
                     </label>
                     <input
@@ -803,11 +803,11 @@ export function AiAssistantModal({
                       value={filmTitle}
                       onChange={(e) => setFilmTitle(e.target.value)}
                       placeholder="np. KINOWY PROJEKT"
-                      className="w-full px-3 py-2 bg-[#0E0C08] border border-[#332816] rounded-xl text-white text-xs focus:outline-none focus:border-[#D4AF37]"
+                      className="w-full px-3 py-2 bg-[#18181b] border border-[#27272a] rounded-lg text-white text-xs focus:outline-none focus:border-[#00e5cc]"
                     />
                   </div>
                   <div>
-                    <label className="text-[11px] font-semibold text-[#D4AF37] block mb-1">
+                    <label className="text-[11px] font-semibold text-[#00e5cc] block mb-1">
                       Podtytuł / Autor:
                     </label>
                     <input
@@ -815,7 +815,7 @@ export function AiAssistantModal({
                       value={filmSubtitle}
                       onChange={(e) => setFilmSubtitle(e.target.value)}
                       placeholder="np. Wersja Reżyserska • 2026"
-                      className="w-full px-3 py-2 bg-[#0E0C08] border border-[#332816] rounded-xl text-white text-xs focus:outline-none focus:border-[#D4AF37]"
+                      className="w-full px-3 py-2 bg-[#18181b] border border-[#27272a] rounded-lg text-white text-xs focus:outline-none focus:border-[#00e5cc]"
                     />
                   </div>
                 </div>
@@ -830,24 +830,24 @@ export function AiAssistantModal({
                       key={tool.id}
                       onClick={() => handleExecuteTool(tool.id)}
                       disabled={isProcessing}
-                      className="p-4 bg-[#14110A] hover:bg-[#1E190F] border border-[#2B2214] hover:border-[#D4AF37]/60 rounded-2xl text-left transition-all group cursor-pointer flex flex-col justify-between gap-3 shadow-sm hover:shadow-[0_8px_25px_rgba(0,0,0,0.6)]"
+                      className="p-4 bg-[#141417] hover:bg-zinc-900 border border-[#27272a] hover:border-[#00e5cc]/60 rounded-xl text-left transition-all group cursor-pointer flex flex-col justify-between gap-3 shadow-sm"
                     >
                       <div className="space-y-1.5">
                         <div className="flex items-center justify-between gap-2">
-                          <div className="flex items-center gap-2 text-white font-bold group-hover:text-[#FDE047] transition-colors">
-                            <Icon className="w-4 h-4 text-[#D4AF37] shrink-0" />
+                          <div className="flex items-center gap-2 text-white font-bold group-hover:text-[#00e5cc] transition-colors min-w-0">
+                            <Icon className="w-4 h-4 text-[#00e5cc] shrink-0" />
                             <span className="truncate">{tool.title}</span>
                           </div>
-                          <span className="text-[9.5px] font-mono px-2 py-0.5 rounded bg-[#201A0D] text-[#D4AF37] border border-[#D4AF37]/30 shrink-0">
+                          <span className="text-[9.5px] font-mono px-2 py-0.5 rounded bg-[#00e5cc]/10 text-[#00e5cc] border border-[#00e5cc]/30 shrink-0">
                             {tool.badge}
                           </span>
                         </div>
-                        <p className="text-[11px] text-[#8C7E68] line-clamp-2 leading-relaxed">
+                        <p className="text-[11px] text-zinc-400 line-clamp-2 leading-relaxed">
                           {tool.desc}
                         </p>
                       </div>
 
-                      <div className="flex items-center gap-1 text-[10px] text-[#D4AF37] font-semibold opacity-0 group-hover:opacity-100 transition-opacity">
+                      <div className="flex items-center gap-1 text-[10px] text-[#00e5cc] font-semibold opacity-0 group-hover:opacity-100 transition-opacity">
                         <span>Uruchom asystenta</span>
                         <ArrowRight className="w-3 h-3" />
                       </div>
@@ -857,39 +857,39 @@ export function AiAssistantModal({
               </div>
 
               {isProcessing && (
-                <div className="flex items-center justify-center gap-3 p-6 bg-[#16120B] border border-[#D4AF37]/40 rounded-2xl text-[#FDE047] animate-pulse">
-                  <Loader2 className="w-5 h-5 animate-spin text-[#D4AF37]" />
+                <div className="flex items-center justify-center gap-3 p-6 bg-[#141417] border border-[#00e5cc]/40 rounded-xl text-[#00e5cc] animate-pulse">
+                  <Loader2 className="w-5 h-5 animate-spin text-[#00e5cc]" />
                   <span className="font-semibold text-xs">Przeliczanie sekwencji montażowej...</span>
                 </div>
               )}
             </>
           ) : (
             <div className="space-y-4 animate-in fade-in">
-              <div className="p-4 bg-[#1A150C] border border-[#D4AF37]/50 rounded-2xl space-y-2">
-                <div className="flex items-center gap-2 text-[#FDE047] font-bold text-sm">
+              <div className="p-4 bg-[#141417] border border-[#00e5cc]/40 rounded-xl space-y-2">
+                <div className="flex items-center gap-2 text-[#00e5cc] font-bold text-sm">
                   <Check className="w-4 h-4 text-emerald-400" />
                   <span>Propozycja Modyfikacji Osi Czasu Gotowa</span>
                 </div>
-                <p className="text-xs text-[#A89C82] leading-relaxed">
+                <p className="text-xs text-zinc-300 leading-relaxed">
                   Asystent przygotował zoptymalizowany układ ujęć. Po zatwierdzeniu zmiany zostaną natychmiast naniesione na Twoją oś czasu. Oryginalne pliki wideo pozostają w 100% nienaruszone.
                 </p>
               </div>
 
-              <div className="p-4 bg-[#14110A] rounded-2xl border border-[#2B2214] space-y-2.5">
-                <h4 className="font-cinematic text-[11px] uppercase tracking-wider text-[#D4AF37] font-bold">
+              <div className="p-4 bg-[#141417] rounded-xl border border-[#27272a] space-y-2.5">
+                <h4 className="text-[11px] uppercase tracking-wider text-[#00e5cc] font-bold">
                   Raport ze zmian na osi czasu:
                 </h4>
-                <ul className="space-y-2 text-[#EAE3D2] text-xs">
+                <ul className="space-y-2 text-zinc-200 text-xs">
                   {proposalSummary.map((line, idx) => (
                     <li key={idx} className="flex items-start gap-2">
-                      <span className="text-[#D4AF37] font-bold">✓</span>
+                      <span className="text-[#00e5cc] font-bold">✓</span>
                       <span>{line}</span>
                     </li>
                   ))}
                 </ul>
               </div>
 
-              <div className="flex items-center justify-between text-[11px] text-[#8C7E68] font-mono px-1">
+              <div className="flex items-center justify-between text-[11px] text-zinc-400 font-mono px-1 tabular-nums">
                 <span>Ujęcia na osi: {proposedState.timelineItems.length}</span>
                 <span>Rozdziały: {proposedState.chapters.length}</span>
                 <span>Zastosowany LUT: {proposedState.settings?.colorGrade || 'Brak'}</span>
@@ -900,21 +900,21 @@ export function AiAssistantModal({
         </div>
 
         {/* Footer Actions */}
-        <div className="px-6 py-4 bg-[#120F0A] border-t border-[#241E13] flex items-center justify-between">
+        <div className="px-6 py-4 bg-[#141417] border-t border-[#27272a] flex items-center justify-between">
           {proposedState ? (
             <>
               <button 
                 onClick={() => { setProposedState(null); setSelectedTool(null); }}
-                className="px-4 py-2.5 rounded-xl border border-[#332816] text-[#A89C82] hover:text-white hover:bg-[#1A140C] text-xs font-medium cursor-pointer transition-all"
+                className="px-4 py-2.5 rounded-lg bg-[#18181b] border border-[#27272a] text-zinc-300 hover:text-white hover:bg-zinc-800 text-xs font-medium cursor-pointer transition-all"
               >
                 Wróć do wyboru narzędzia
               </button>
 
               <button 
                 onClick={handleConfirm}
-                className="luxury-btn-primary px-6 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider flex items-center gap-2 cursor-pointer shadow-lg hover:scale-[1.02]"
+                className="bg-[#00e5cc] hover:bg-[#14f3db] text-[#09090b] px-6 py-2.5 rounded-lg text-xs font-extrabold uppercase tracking-wider flex items-center gap-2 cursor-pointer shadow-lg transition-all"
               >
-                <Check className="w-4 h-4 text-black stroke-[3]" />
+                <Check className="w-4 h-4 text-[#09090b] stroke-[3]" />
                 <span>Zatwierdź i Zastosuj do Osi Czasu</span>
               </button>
             </>
@@ -922,7 +922,7 @@ export function AiAssistantModal({
             <div className="flex justify-end w-full">
               <button 
                 onClick={onClose}
-                className="px-5 py-2.5 bg-[#1C170E] text-[#A89C82] hover:text-white rounded-xl text-xs font-medium cursor-pointer border border-[#2D2416] transition-all"
+                className="px-5 py-2.5 bg-[#18181b] text-zinc-300 hover:text-white hover:bg-zinc-800 rounded-lg text-xs font-medium cursor-pointer border border-[#27272a] transition-all"
               >
                 Zamknij
               </button>

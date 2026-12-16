@@ -54,7 +54,9 @@ import {
   Lock,
   Unlock,
   MoreHorizontal,
-  Bookmark
+  Bookmark,
+  Ban,
+  X
 } from 'lucide-react';
 import type { ProjectState, TimelineItem, MediaClip, FitMode, TransitionType, TitleCard, AudioTrackItem } from '../../types/project';
 import { urlRegistry } from '../../core/media/urlRegistry';
@@ -366,14 +368,14 @@ const TimelineItemCard = memo(function TimelineItemCard({
         onSelect(item.id, item.timelineStart);
       }}
       style={{ width: `${widthPct}%` }}
-      className={`h-full border-r border-zinc-800/80 p-2 flex flex-col justify-between overflow-hidden transition-all relative cursor-grab active:cursor-grabbing select-none ${
+      className={`h-full border-r border-[#27272a] p-2 flex flex-col justify-between overflow-hidden transition-all relative cursor-grab active:cursor-grabbing select-none ${
         isDraggingThis ? 'opacity-40 scale-95 shadow-inner' : ''
       } ${
-        isTargetingThis ? 'border-l-4 border-l-indigo-500' : ''
+        isTargetingThis ? 'border-l-4 border-l-[#00e5cc]' : ''
       } ${
         isSelected 
-          ? 'bg-zinc-800/90 border-t-2 border-t-indigo-500 shadow-xl shadow-indigo-950/40 z-10' 
-          : 'bg-zinc-900/90 hover:bg-zinc-850'
+          ? 'bg-[#222226] border-t-2 border-t-[#00e5cc] shadow-[0_0_16px_rgba(0,229,204,0.16)] z-10' 
+          : 'bg-[#18181b] hover:bg-[#1f1f23]'
       }`}
     >
       {/* Background Filmstrip / Cached Thumbnail Preview with smooth gradient overlay */}
@@ -386,7 +388,6 @@ const TimelineItemCard = memo(function TimelineItemCard({
               style={{ backgroundImage: `url(${tUrl})` }}
             />
           ))}
-          {/* Subtle gradient vignette for text readability */}
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/70" />
         </div>
       ) : (
@@ -396,11 +397,11 @@ const TimelineItemCard = memo(function TimelineItemCard({
       )}
 
       {/* Header in Clip */}
-      <div className="relative z-10 flex items-center justify-between text-[11px] font-mono drop-shadow-sm">
-        <span className="font-bold text-zinc-100 px-1.5 py-0.5 rounded bg-black/70 backdrop-blur-md border border-white/10">
+      <div className="relative z-10 flex items-center justify-between text-[11px] font-mono tabular-nums drop-shadow-sm">
+        <span className="font-bold text-zinc-100 px-1.5 py-0.5 rounded bg-black/75 backdrop-blur-md border border-white/10">
           #{idx + 1}
         </span>
-        <span className="text-[10px] text-indigo-300 font-bold px-1.5 py-0.5 rounded bg-black/70 backdrop-blur-md border border-indigo-500/20">
+        <span className="text-[10px] text-[#00e5cc] font-bold px-1.5 py-0.5 rounded bg-black/75 backdrop-blur-md border border-[#00e5cc]/30">
           {item.duration.toFixed(1)}s
         </span>
       </div>
@@ -411,9 +412,9 @@ const TimelineItemCard = memo(function TimelineItemCard({
       </div>
 
       {/* Timeline In/Out boundaries */}
-      <div className="relative z-10 text-[9px] text-zinc-400 font-mono flex justify-between drop-shadow-sm px-0.5">
-        <span className="bg-black/50 px-1 rounded border border-white/5">{formatTimeSimple(item.timelineStart)}</span>
-        <span className="bg-black/50 px-1 rounded border border-white/5">{formatTimeSimple(item.timelineStart + item.duration)}</span>
+      <div className="relative z-10 text-[9px] text-zinc-400 font-mono tabular-nums flex justify-between drop-shadow-sm px-0.5">
+        <span className="bg-black/60 px-1 rounded border border-white/5">{formatTimeSimple(item.timelineStart)}</span>
+        <span className="bg-black/60 px-1 rounded border border-white/5">{formatTimeSimple(item.timelineStart + item.duration)}</span>
       </div>
     </div>
   );
@@ -468,40 +469,28 @@ export function MontageView({
   const [fitStyle, setFitStyle] = useState<'fit' | 'fill' | 'blur'>('fit');
   const [timelineZoom, setTimelineZoom] = useState<number>(100); // 50% to 300%
   const [isFullscreen, setIsFullscreen] = useState(false);
+  const [isPlayerMenuOpen, setIsPlayerMenuOpen] = useState(false);
+  const [showSubtitlesPreview, setShowSubtitlesPreview] = useState(true);
+  const [showHudOverlay, setShowHudOverlay] = useState(true);
 
   // Proxy Playback & Adaptive Resource Engine (ETAP 2) - Bazowo WYŁĄCZONY
   const [useProxyPreview, setUseProxyPreview] = useState<boolean>(false);
   const [systemMetrics, setSystemMetrics] = useState<SystemMetrics>(adaptiveResourceManager.getMetrics());
   const [isGeneratingAllProxies, setIsGeneratingAllProxies] = useState<boolean>(false);
 
-  // CapCut Pro Resource Tabs and Filter State
-  const [resourceTab, setResourceTab] = useState<'media' | 'audio' | 'text' | 'stickers' | 'effects' | 'transitions' | 'filters' | 'adjustment'>('filters');
-  const [filterCategory, setFilterCategory] = useState<string>('featured');
-  const [filterSearchQuery, setFilterSearchQuery] = useState<string>('');
-  const [inspectorMainTab, setInspectorMainTab] = useState<'video' | 'speed' | 'animation' | 'adjust' | 'ai_stylize'>('video');
-  const [inspectorSubTab, setInspectorSubTab] = useState<'basic' | 'remove_bg' | 'mask' | 'retouch'>('basic');
-  const [enhanceImage, setEnhanceImage] = useState<boolean>(true);
-  const [enhanceLevel, setEnhanceLevel] = useState<string>('UHD');
-  const [reduceNoise, setReduceNoise] = useState<boolean>(true);
-  const [reduceNoiseLevel, setReduceNoiseLevel] = useState<string>('Weak');
-  const [opticalFlow, setOpticalFlow] = useState<boolean>(false);
-  const [aiExpand, setAiExpand] = useState<boolean>(false);
-  const [aiRemove, setAiRemove] = useState<boolean>(false);
-
-  // Studio Efektów Piękna & Color Grading (Beauty Polish, Skin Glow, Cinematic LUTs)
+  // Studio Efektów Piękna & Color Grading
   const [beautyGrade, setBeautyGrade] = useState<BeautyGradeSettings>({
-    enabled: true,
-    preset: 'beauty_glow',
-    skinGlow: 45,
-    brightness: 105,
-    contrast: 104,
-    saturation: 112,
-    warmth: 8,
-    vignette: 18,
-    sharpness: 20
+    enabled: false,
+    preset: 'none',
+    skinGlow: 0,
+    brightness: 100,
+    contrast: 100,
+    saturation: 100,
+    warmth: 0,
+    vignette: 0,
+    sharpness: 0
   });
   const [isBeautyStudioOpen, setIsBeautyStudioOpen] = useState<boolean>(false);
-  const [inspectorTab, setInspectorTab] = useState<'trim' | 'transform' | 'speed' | 'color' | 'audio' | 'title'>('trim');
 
   const beautyFilterStyle = useMemo(() => {
     if (!beautyGrade.enabled) return 'none';
@@ -525,7 +514,7 @@ export function MontageView({
     if (presetKey === 'none') {
       toast.showInfo('Wyłączono filtry barwne (Oryginalny obraz).');
     } else {
-      toast.showSuccess(`✨ Zastosowano styl: ${preset.name}`);
+      toast.showSuccess(`Zastosowano styl: ${preset.name}`);
     }
   }, [toast]);
 
@@ -543,6 +532,7 @@ export function MontageView({
 
   // DOM Refs
   const playerContainerRef = useRef<HTMLDivElement>(null);
+  const playerMenuRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const blurCanvasRef = useRef<HTMLCanvasElement>(null);
   const timelineTrackRef = useRef<HTMLDivElement>(null);
@@ -551,6 +541,24 @@ export function MontageView({
   const audioPoolRef = useRef<Map<string, HTMLAudioElement>>(new Map());
   const offscreenAudioHostRef = useRef<HTMLDivElement>(null);
   const lastActiveClipIdRef = useRef<string | null>(null);
+
+  useEffect(() => {
+    if (!isPlayerMenuOpen) return;
+    const handleOutside = (e: MouseEvent) => {
+      if (playerMenuRef.current && !playerMenuRef.current.contains(e.target as Node)) {
+        setIsPlayerMenuOpen(false);
+      }
+    };
+    const handleEsc = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setIsPlayerMenuOpen(false);
+    };
+    document.addEventListener('mousedown', handleOutside);
+    window.addEventListener('keydown', handleEsc);
+    return () => {
+      document.removeEventListener('mousedown', handleOutside);
+      window.removeEventListener('keydown', handleEsc);
+    };
+  }, [isPlayerMenuOpen]);
 
   // Target FPS
   const targetFps = project.settings?.targetFps || 30;
@@ -768,6 +776,37 @@ export function MontageView({
     }
     return null;
   }, [currentTime, activeTimelineItem]);
+
+  const activeTextLayers = useMemo(() => {
+    return (project.textLayers || []).filter(
+      (tl) => currentTime >= tl.timelineStart && currentTime < tl.timelineStart + tl.duration
+    );
+  }, [project.textLayers, currentTime]);
+
+  const combinedMediaFilter = useMemo(() => {
+    const parts: string[] = [];
+    if (beautyFilterStyle !== 'none') parts.push(beautyFilterStyle);
+    const adj = activeTimelineItem?.colorAdjustments;
+    if (adj) {
+      const b = 1 + ((adj.brightness || 0) + (adj.exposure || 0) * 0.5) / 100;
+      const c = 1 + (adj.contrast || 0) / 100;
+      const s = 1 + (adj.saturation || 0) / 100;
+      if (Math.abs(b - 1) > 0.01) parts.push(`brightness(${Math.max(0.2, b).toFixed(2)})`);
+      if (Math.abs(c - 1) > 0.01) parts.push(`contrast(${Math.max(0.2, c).toFixed(2)})`);
+      if (Math.abs(s - 1) > 0.01) parts.push(`saturate(${Math.max(0, s).toFixed(2)})`);
+      if (adj.temperature > 0) parts.push(`sepia(${((adj.temperature / 100) * 0.25).toFixed(2)})`);
+      if (adj.temperature < 0) parts.push(`hue-rotate(${((adj.temperature / 100) * 18).toFixed(1)}deg)`);
+    }
+    return parts.length > 0 ? parts.join(' ') : 'none';
+  }, [beautyFilterStyle, activeTimelineItem?.colorAdjustments]);
+
+  const activeMediaTransform = useMemo(() => {
+    const scale = activeTimelineItem?.scale ?? 1;
+    const rot = activeTimelineItem?.rotation ?? 0;
+    return `scale(${scale}) rotate(${rot}deg)`;
+  }, [activeTimelineItem?.scale, activeTimelineItem?.rotation]);
+
+  const effectiveFitMode = activeTimelineItem?.fitMode || fitStyle;
 
   // Playback Loop via rAF
   useEffect(() => {
@@ -1086,6 +1125,28 @@ export function MontageView({
     }
   };
 
+  const handleDuplicateSelectedClip = useCallback(() => {
+    if (!selectedItem || !onUpdateTimelineItems) {
+      toast.showWarning('Zaznacz ujęcie do sklonowania.');
+      return;
+    }
+    const currentIndex = sortedItems.findIndex(i => i.id === selectedItem.id);
+    const cloned: TimelineItem = {
+      ...selectedItem,
+      id: `t_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`
+    };
+    const updated = [...sortedItems];
+    updated.splice(currentIndex + 1, 0, cloned);
+    let runningTime = 0;
+    const normalized = updated.map(item => {
+      const recalculated = { ...item, timelineStart: runningTime };
+      runningTime += item.duration;
+      return recalculated;
+    });
+    onUpdateTimelineItems(normalized);
+    toast.showSuccess('Zduplikowano ujęcie na osi czasu.');
+  }, [selectedItem, sortedItems, onUpdateTimelineItems, toast]);
+
   // Fullscreen toggle
   const toggleFullscreen = () => {
     if (!playerContainerRef.current) return;
@@ -1274,15 +1335,131 @@ export function MontageView({
           }`}
         >
           {/* Player Header */}
-          <div className="h-7 px-3 border-b border-[#27272a] bg-[#141416] flex items-center justify-between shrink-0 text-xs font-semibold text-zinc-300">
-            <span>Player</span>
-            <div className="flex items-center gap-1.5 text-zinc-500 hover:text-zinc-300 cursor-pointer text-sm">
-              <span>≡</span>
+          <div className="h-7 px-3 border-b border-[#27272a] bg-[#141417] flex items-center justify-between shrink-0 text-xs font-semibold text-zinc-300 relative">
+            <div className="flex items-center gap-2">
+              <span>Podgląd</span>
+              <span className="text-[10px] font-mono tabular-nums text-[#00e5cc] bg-[#00e5cc]/10 px-1.5 py-0.5 rounded border border-[#00e5cc]/30">
+                {aspectMode}
+              </span>
+            </div>
+            <div ref={playerMenuRef} className="relative">
+              <button
+                type="button"
+                onClick={() => setIsPlayerMenuOpen((prev) => !prev)}
+                className={`px-2 py-0.5 rounded border text-xs flex items-center gap-1 transition-colors cursor-pointer ${
+                  isPlayerMenuOpen
+                    ? 'bg-[#27272a] border-[#00e5cc]/60 text-[#00e5cc]'
+                    : 'border-transparent text-zinc-400 hover:text-white hover:bg-[#222226]'
+                }`}
+                title="Opcje okna podglądu"
+                aria-label="Opcje okna podglądu"
+              >
+                <MoreHorizontal className="w-4 h-4" />
+              </button>
+
+              {isPlayerMenuOpen && (
+                <div className="absolute right-0 top-7 w-60 bg-[#18181b] border border-[#27272a] rounded-xl shadow-2xl p-2 z-50 space-y-2 text-xs">
+                  <div>
+                    <div className="text-[10px] font-mono uppercase text-zinc-500 px-1.5 pb-1">Proporcje kadru</div>
+                    <div className="grid grid-cols-4 gap-1">
+                      {(['16:9', '9:16', '4:3', '1:1'] as const).map((mode) => (
+                        <button
+                          key={mode}
+                          type="button"
+                          onClick={() => {
+                            setAspectMode(mode);
+                            setIsPlayerMenuOpen(false);
+                          }}
+                          className={`py-1 rounded font-mono text-[11px] cursor-pointer transition-colors ${
+                            aspectMode === mode
+                              ? 'bg-[#00e5cc] text-[#09090b] font-bold'
+                              : 'bg-[#222226] text-zinc-300 hover:text-white'
+                          }`}
+                        >
+                          {mode}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="border-t border-[#27272a] pt-2">
+                    <div className="text-[10px] font-mono uppercase text-zinc-500 px-1.5 pb-1">Tryb dopasowania</div>
+                    <div className="grid grid-cols-3 gap-1">
+                      {[
+                        { id: 'fit', label: 'Dopasuj' },
+                        { id: 'blur', label: 'Rozmycie' },
+                        { id: 'fill', label: 'Wypełnij' }
+                      ].map((m) => (
+                        <button
+                          key={m.id}
+                          type="button"
+                          onClick={() => {
+                            setFitStyle(m.id as 'fit' | 'blur' | 'fill');
+                            setIsPlayerMenuOpen(false);
+                          }}
+                          className={`py-1 rounded text-[11px] cursor-pointer transition-colors ${
+                            fitStyle === m.id
+                              ? 'bg-[#00e5cc] text-[#09090b] font-bold'
+                              : 'bg-[#222226] text-zinc-300 hover:text-white'
+                          }`}
+                        >
+                          {m.label}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="border-t border-[#27272a] pt-2 space-y-1">
+                    <button
+                      type="button"
+                      onClick={() => setShowSubtitlesPreview((prev) => !prev)}
+                      className="w-full flex items-center justify-between px-2 py-1.5 rounded-lg hover:bg-[#222226] text-zinc-200 cursor-pointer transition-colors"
+                    >
+                      <span>Napisy na podglądzie</span>
+                      <span className={`text-[10px] font-mono font-bold ${showSubtitlesPreview ? 'text-[#00e5cc]' : 'text-zinc-500'}`}>
+                        {showSubtitlesPreview ? 'WŁ' : 'WYŁ'}
+                      </span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setShowHudOverlay((prev) => !prev)}
+                      className="w-full flex items-center justify-between px-2 py-1.5 rounded-lg hover:bg-[#222226] text-zinc-200 cursor-pointer transition-colors"
+                    >
+                      <span>Nakładka FPS & Klatka</span>
+                      <span className={`text-[10px] font-mono font-bold ${showHudOverlay ? 'text-[#00e5cc]' : 'text-zinc-500'}`}>
+                        {showHudOverlay ? 'WŁ' : 'WYŁ'}
+                      </span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setIsPlayerMenuOpen(false);
+                        toggleFullscreen();
+                      }}
+                      className="w-full flex items-center justify-between px-2 py-1.5 rounded-lg hover:bg-[#222226] text-zinc-200 cursor-pointer transition-colors"
+                    >
+                      <span>{isFullscreen ? 'Zamknij pełny ekran' : 'Pełny ekran'}</span>
+                      <Maximize2 className="w-3.5 h-3.5 text-zinc-400" />
+                    </button>
+                  </div>
+                </div>
+              )}
             </div>
           </div>
 
           {/* Viewport with Aspect Ratio constraint */}
-          <div className="flex-1 min-h-0 w-full flex items-center justify-center overflow-hidden bg-[#0a0a0c] relative select-none">
+          <div className="flex-1 min-h-0 w-full flex items-center justify-center overflow-hidden bg-[#09090b] relative select-none p-2">
+            <div
+              className={`relative h-full max-h-full max-w-full flex items-center justify-center overflow-hidden bg-black rounded-md border border-[#27272a]/70 shadow-2xl ${
+                aspectMode === '9:16'
+                  ? 'aspect-[9/16]'
+                  : aspectMode === '1:1'
+                  ? 'aspect-square'
+                  : aspectMode === '4:3'
+                  ? 'aspect-[4/3]'
+                  : 'aspect-video w-full'
+              }`}
+            >
               {/* Cinematic Ambient Blur Background for mixed horizontal/vertical clips */}
               {fitStyle === 'blur' && (activeMediaSourceUrl || activeClip?.thumbnailUrl) && (
                 <div className="absolute inset-0 w-full h-full overflow-hidden pointer-events-none select-none">
@@ -1303,15 +1480,15 @@ export function MontageView({
                 </div>
               )}
 
-              {/* Video Element with Real-Time GPU Color Grading & Beauty Filters */}
+              {/* Video Element with Real-Time GPU Color Grading & Per-Clip Transforms */}
               <video
                 ref={videoRef}
                 playsInline
-                style={{ filter: beautyFilterStyle }}
+                style={{ filter: combinedMediaFilter, transform: activeMediaTransform }}
                 className={`relative z-10 w-full h-full pointer-events-none transition-all duration-150 ${
                   activeClip?.type === 'video' ? 'block opacity-100' : 'hidden opacity-0'
                 } ${
-                  fitStyle === 'fill' ? 'object-cover' : 'object-contain'
+                  effectiveFitMode === 'fill' ? 'object-cover' : effectiveFitMode === 'original' ? 'object-none' : 'object-contain'
                 }`}
                 onLoadedMetadata={() => {
                   if (videoRef.current && activeTimelineItem) {
@@ -1330,17 +1507,25 @@ export function MontageView({
                 }}
               />
 
-              {/* Photo Element with Color Grading & Beauty Filters */}
+              {/* Photo Element with Color Grading & Per-Clip Transforms */}
               <img
                 src={activeMediaSourceUrl || activeClip?.thumbnailUrl || ''}
                 alt={activeClip?.name || 'Zdjęcie'}
-                style={{ filter: beautyFilterStyle }}
+                style={{ filter: combinedMediaFilter, transform: activeMediaTransform }}
                 className={`relative z-10 w-full h-full pointer-events-none transition-all duration-150 ${
                   activeClip?.type === 'image' ? 'block opacity-100' : 'hidden opacity-0'
                 } ${
-                  fitStyle === 'fill' ? 'object-cover' : 'object-contain'
+                  effectiveFitMode === 'fill' ? 'object-cover' : effectiveFitMode === 'original' ? 'object-none' : 'object-contain'
                 }`}
               />
+
+              {/* Empty Timeline Helper */}
+              {!activeClip && (
+                <div className="relative z-10 flex flex-col items-center justify-center text-center px-6 text-zinc-500 space-y-2">
+                  <Film className="w-8 h-8 text-zinc-600" />
+                  <p className="text-xs font-medium text-zinc-400">Dodaj klipy na oś czasu z panelu Media, aby rozpocząć montaż.</p>
+                </div>
+              )}
 
               {/* Cinematic Vignette Overlay Layer */}
               {beautyGrade.enabled && beautyGrade.vignette > 0 && (
@@ -1370,32 +1555,83 @@ export function MontageView({
                 aria-hidden="true"
               />
 
+              {/* Live Subtitles / TextLayers Overlay */}
+              {showSubtitlesPreview && activeTextLayers.length > 0 && (
+                <div className="absolute inset-0 z-30 pointer-events-none">
+                  {activeTextLayers.map((tl) => {
+                    const topPct = Math.max(8, Math.min(92, (tl.position?.y ?? 0.82) * 100));
+                    const leftPct = Math.max(10, Math.min(90, (tl.position?.x ?? 0.5) * 100));
+                    const isKaraoke = tl.style === 'karaoke_glow';
+                    return (
+                      <div
+                        key={tl.id}
+                        style={{
+                          top: `${topPct}%`,
+                          left: `${leftPct}%`,
+                          transform: 'translate(-50%, -50%)'
+                        }}
+                        className="absolute max-w-[88%] text-center px-3"
+                      >
+                        <span
+                          style={{
+                            color: tl.color || '#ffffff',
+                            backgroundColor: tl.backgroundColor || (isKaraoke ? 'rgba(9, 9, 11, 0.78)' : 'rgba(9, 9, 11, 0.65)'),
+                            fontSize: `${Math.max(13, Math.min(28, (tl.fontSize || 24) * 0.58))}px`,
+                            fontWeight: tl.fontWeight || 'bold',
+                            textShadow: tl.outlineColor ? `0 0 6px ${tl.outlineColor}, 0 2px 6px rgba(0,0,0,0.95)` : '0 2px 6px rgba(0,0,0,0.95)'
+                          }}
+                          className={`inline-block px-3 py-1 rounded-lg leading-snug tracking-wide ${
+                            isKaraoke ? 'border border-[#00e5cc]/50 shadow-[0_0_14px_rgba(0,229,204,0.25)]' : ''
+                          }`}
+                        >
+                          {tl.wordsTiming && tl.wordsTiming.length > 0
+                            ? tl.wordsTiming.map((wt, wi) => {
+                                const isSpoken = currentTime >= wt.start && currentTime <= wt.end + 0.15;
+                                return (
+                                  <span
+                                    key={wi}
+                                    className={isSpoken ? 'text-[#00e5cc] font-extrabold transition-colors' : 'transition-colors'}
+                                  >
+                                    {wt.word}{' '}
+                                  </span>
+                                );
+                              })
+                            : tl.text}
+                        </span>
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+
               {/* Dedication Overlay Preview */}
               {activeDedication && (
                 <div className="absolute inset-x-4 bottom-14 z-30 flex justify-center pointer-events-none animate-in fade-in duration-300">
-                  <div className="bg-black/85 backdrop-blur-xl border border-indigo-500/40 rounded-2xl px-6 py-4 max-w-xl text-center shadow-2xl space-y-1">
+                  <div className="bg-black/85 backdrop-blur-xl border border-[#00e5cc]/40 rounded-2xl px-6 py-4 max-w-xl text-center shadow-2xl space-y-1">
                     {activeDedication.title && (
-                      <span className="text-[10px] sm:text-xs font-mono font-bold tracking-widest text-indigo-300 uppercase block">
-                        ✦ {activeDedication.title} ✦
+                      <span className="text-[10px] sm:text-xs font-mono font-bold tracking-widest text-[#00e5cc] uppercase block">
+                        {activeDedication.title}
                       </span>
                     )}
                     <p className="text-white text-xs sm:text-sm font-sans italic tracking-wide leading-relaxed">
                       „{activeDedication.text}”
                     </p>
                     {activeDedication.author && (
-                      <div className="text-indigo-400 text-[10px] font-mono font-medium tracking-wider pt-0.5">
+                      <div className="text-[#00e5cc]/80 text-[10px] font-mono font-medium tracking-wider pt-0.5">
                         — {activeDedication.author} —
                       </div>
                     )}
                   </div>
                 </div>
               )}
+
+              {/* Intro / Scene Title Card Overlay */}
               {activeTitleCard && (
                 <div 
                   className="absolute inset-0 z-30 flex flex-col items-center justify-center p-8 transition-opacity duration-300 pointer-events-none"
                   style={{
                     background: activeTitleCard.backgroundColor === 'gradient'
-                      ? 'linear-gradient(135deg, #111827 0%, #030712 100%)'
+                      ? 'linear-gradient(135deg, #18181b 0%, #09090b 100%)'
                       : activeTitleCard.backgroundColor || 'rgba(0, 0, 0, 0.85)'
                   }}
                 >
@@ -1403,56 +1639,79 @@ export function MontageView({
                     {activeTitleCard.text}
                   </h3>
                   {activeTitleCard.subtitle && (
-                    <p className="text-xs sm:text-sm font-sans tracking-wide text-indigo-300 text-center">
+                    <p className="text-xs sm:text-sm font-sans tracking-wide text-[#00e5cc] text-center">
                       {activeTitleCard.subtitle}
                     </p>
                   )}
                 </div>
               )}
 
-              {/* Active Clip & Proxy Mode Status Badge */}
-              {activeClip && (
-                <div className="absolute top-3 left-3 z-20 flex items-center gap-2 flex-wrap">
-                  <div className="bg-black/80 backdrop-blur-md px-3 py-1.5 rounded-lg border border-white/10 text-xs font-mono text-white flex items-center gap-2 shadow-lg">
-                    <span className="w-2 h-2 rounded-full bg-indigo-400" />
-                    <span className="font-semibold truncate max-w-[130px] sm:max-w-[200px]">{activeClip.name}</span>
-                  </div>
-
-                  {/* Real Proxy Active / Full Quality Pill */}
-                  <div className={`px-2.5 py-1 rounded-lg backdrop-blur-md border text-[10px] font-mono font-bold flex items-center gap-1.5 shadow-lg ${
-                    isPlayingProxy 
-                      ? 'bg-cyan-950/90 border-cyan-500/50 text-cyan-300' 
-                      : 'bg-emerald-950/90 border-emerald-500/50 text-emerald-300'
-                  }`}>
-                    {isPlayingProxy ? (
-                      <>
-                        <Zap className="w-3 h-3 text-cyan-400 animate-pulse" />
-                        <span>PROXY 720p (PŁYNNE)</span>
-                      </>
-                    ) : (
-                      <>
-                        <Film className="w-3 h-3 text-emerald-400" />
-                        <span>ORYGINAŁ FULL QUALITY</span>
-                      </>
-                    )}
-                  </div>
+              {/* Outro Card Overlay */}
+              {activeOutroCard && (
+                <div
+                  className="absolute inset-0 z-30 flex flex-col items-center justify-center p-8 transition-opacity duration-300 pointer-events-none"
+                  style={{
+                    background: activeOutroCard.backgroundColor === 'gradient'
+                      ? 'linear-gradient(135deg, #18181b 0%, #09090b 100%)'
+                      : activeOutroCard.backgroundColor || 'rgba(9, 9, 11, 0.9)'
+                  }}
+                >
+                  <h3 className="text-xl sm:text-3xl font-extrabold text-white tracking-widest uppercase text-center mb-2 font-sans">
+                    {activeOutroCard.text}
+                  </h3>
+                  {activeOutroCard.subtitle && (
+                    <p className="text-xs sm:text-sm font-sans tracking-wide text-[#00e5cc] text-center">
+                      {activeOutroCard.subtitle}
+                    </p>
+                  )}
                 </div>
               )}
+            </div>
 
-              {/* Hardware Performance & Frame Overlay */}
+            {/* Active Clip & Proxy Mode Status Badge */}
+            {showHudOverlay && activeClip && (
+              <div className="absolute top-3 left-3 z-20 flex items-center gap-2 flex-wrap">
+                <div className="bg-black/80 backdrop-blur-md px-3 py-1 rounded-lg border border-white/10 text-xs font-mono text-white flex items-center gap-2 shadow-lg">
+                  <span className="w-2 h-2 rounded-full bg-[#00e5cc]" />
+                  <span className="font-semibold truncate max-w-[130px] sm:max-w-[200px]">{activeClip.name}</span>
+                </div>
+
+                <div className={`px-2.5 py-1 rounded-lg backdrop-blur-md border text-[10px] font-mono font-bold flex items-center gap-1.5 shadow-lg ${
+                  isPlayingProxy 
+                    ? 'bg-[#00e5cc]/15 border-[#00e5cc]/50 text-[#00e5cc]' 
+                    : 'bg-[#18181b]/90 border-[#27272a] text-zinc-300'
+                }`}>
+                  {isPlayingProxy ? (
+                    <>
+                      <Zap className="w-3 h-3 text-[#00e5cc]" />
+                      <span>PROXY 720p</span>
+                    </>
+                  ) : (
+                    <>
+                      <Film className="w-3 h-3 text-emerald-400" />
+                      <span>ORYGINAŁ</span>
+                    </>
+                  )}
+                </div>
+              </div>
+            )}
+
+            {/* Hardware Performance & Frame Overlay */}
+            {showHudOverlay && (
               <div className="absolute top-3 right-3 z-20 flex items-center gap-2">
-                <div className="bg-black/80 backdrop-blur-md px-2.5 py-1 rounded-lg border border-white/10 text-[10px] font-mono text-zinc-300 hidden sm:flex items-center gap-2 shadow-lg">
+                <div className="bg-black/80 backdrop-blur-md px-2.5 py-1 rounded-lg border border-white/10 text-[10px] font-mono tabular-nums text-zinc-300 hidden sm:flex items-center gap-2 shadow-lg">
                   <span className={systemMetrics.currentFps >= 50 ? 'text-emerald-400 font-bold' : 'text-amber-400 font-bold'}>
                     {systemMetrics.currentFps} FPS
                   </span>
                   <span>•</span>
                   <span>OBCIĄŻENIE: {systemMetrics.memoryPressureScore}%</span>
                 </div>
-                <div className="bg-black/80 backdrop-blur-md px-2.5 py-1 rounded-lg border border-white/10 text-[11px] font-mono text-indigo-300 shadow-lg">
+                <div className="bg-black/80 backdrop-blur-md px-2.5 py-1 rounded-lg border border-white/10 text-[11px] font-mono tabular-nums text-[#00e5cc] shadow-lg">
                   KLATKA #{currentFrameIndex} • {formatTimePrecise(currentTime)}
                 </div>
               </div>
-            </div>
+            )}
+          </div>
 
             {/* Transport Control Bar (CapCut Desktop PC/Mac Pro Style) */}
             <div className="w-full bg-[#18181b] border-t border-[#27272a] px-3 py-2 flex flex-wrap items-center justify-between gap-2 shrink-0 select-none">
@@ -1521,7 +1780,7 @@ export function MontageView({
               </div>
 
               {/* Timecode Display */}
-              <div className="font-mono text-xs text-zinc-200 flex items-center gap-1.5 bg-[#141416] px-3 py-1 rounded-md border border-[#27272a] shrink-0">
+              <div className="font-mono text-xs tabular-nums text-zinc-200 flex items-center gap-1.5 bg-[#141417] px-3 py-1 rounded-md border border-[#27272a] shrink-0">
                 <Clock className="w-3.5 h-3.5 text-[#00e5cc]" />
                 <span className="text-[#00e5cc] font-bold">{formatTimePrecise(currentTime)}</span>
                 <span className="text-zinc-600">/</span>
@@ -1532,27 +1791,29 @@ export function MontageView({
               <div className="flex items-center gap-1.5 flex-wrap">
                 {/* Proxy Preview Toggle Button */}
                 <button
+                  type="button"
                   onClick={() => {
                     const next = !useProxyPreview;
                     setUseProxyPreview(next);
-                    toast.showInfo(next ? '⚡ Włączono tryb podglądu PROXY (płynny montaż).' : 'Włączono tryb podglądu PEŁNEJ JAKOŚCI (oryginał).');
+                    toast.showInfo(next ? 'Włączono tryb podglądu PROXY (płynny montaż).' : 'Włączono tryb podglądu PEŁNEJ JAKOŚCI (oryginał).');
                   }}
-                  className={`px-2.5 py-1 rounded-md border text-xs font-mono font-bold flex items-center gap-1.5 cursor-pointer transition ${
+                  className={`px-2.5 py-1 rounded-md border text-xs font-mono font-bold flex items-center gap-1.5 cursor-pointer transition whitespace-nowrap ${
                     useProxyPreview
-                      ? 'bg-cyan-950/80 border-[#00e5cc]/60 text-[#00e5cc] shadow-[0_0_8px_rgba(0,229,204,0.2)]'
-                      : 'bg-[#141416] border-[#27272a] text-zinc-400 hover:text-white'
+                      ? 'bg-[#00e5cc]/15 border-[#00e5cc]/60 text-[#00e5cc] shadow-[0_0_8px_rgba(0,229,204,0.2)]'
+                      : 'bg-[#141417] border-[#27272a] text-zinc-400 hover:text-white'
                   }`}
                   title={useProxyPreview ? 'Podgląd Proxy aktywny (płynny montaż 720p). Kliknij, aby przełączyć na pełną jakość oryginału.' : 'Podgląd w pełnej jakości. Kliknij, aby przełączyć na lekkie Proxy.'}
                 >
-                  <Zap className={`w-3.5 h-3.5 ${useProxyPreview ? 'text-[#00e5cc] animate-pulse' : 'text-zinc-500'}`} />
+                  <Zap className={`w-3.5 h-3.5 ${useProxyPreview ? 'text-[#00e5cc]' : 'text-zinc-500'}`} />
                   <span>PROXY: {useProxyPreview ? 'WŁ' : 'WYŁ'}</span>
                 </button>
 
                 {/* Aspect Switcher */}
-                <div className="flex items-center gap-0.5 bg-[#141416] p-0.5 rounded-md border border-[#27272a] text-xs font-mono">
+                <div className="flex items-center gap-0.5 bg-[#141417] p-0.5 rounded-md border border-[#27272a] text-xs font-mono tabular-nums">
                   {(['16:9', '9:16', '1:1'] as const).map(mode => (
                     <button
                       key={mode}
+                      type="button"
                       onClick={() => setAspectMode(mode)}
                       className={`px-2 py-0.5 rounded transition-colors cursor-pointer text-xs ${
                         aspectMode === mode ? 'bg-[#27272a] text-[#00e5cc] font-bold shadow' : 'text-zinc-400 hover:text-white'
@@ -1565,25 +1826,27 @@ export function MontageView({
 
                 {/* Studio Efektów Piękna & Color Studio Button */}
                 <button
+                  type="button"
                   onClick={() => setIsBeautyStudioOpen(!isBeautyStudioOpen)}
-                  className={`px-2.5 py-1 rounded-md border text-xs font-mono font-bold flex items-center gap-1.5 cursor-pointer transition ${
+                  className={`px-2.5 py-1 rounded-md border text-xs font-mono font-bold flex items-center gap-1.5 cursor-pointer transition whitespace-nowrap ${
                     beautyGrade.enabled
-                      ? 'bg-amber-500/20 border-amber-400/60 text-amber-300'
-                      : 'bg-[#141416] border-[#27272a] text-zinc-400 hover:text-white'
+                      ? 'bg-[#00e5cc]/15 border-[#00e5cc]/60 text-[#00e5cc]'
+                      : 'bg-[#141417] border-[#27272a] text-zinc-400 hover:text-white'
                   }`}
                   title="Otwórz Studio Kolorów, Wygładzania Cery i Kinowych LUTów"
                 >
-                  <Sparkles className={`w-3.5 h-3.5 ${beautyGrade.enabled ? 'text-amber-400 animate-pulse' : 'text-zinc-400'}`} />
+                  <Sparkles className={`w-3.5 h-3.5 ${beautyGrade.enabled ? 'text-[#00e5cc]' : 'text-zinc-400'}`} />
                   <span>KOLOR: {beautyGrade.enabled ? 'WŁ' : 'WYŁ'}</span>
                 </button>
 
                 {/* Framing Fit Mode */}
                 <button
+                  type="button"
                   onClick={() => {
                     const next = fitStyle === 'fit' ? 'blur' : (fitStyle === 'blur' ? 'fill' : 'fit');
                     setFitStyle(next);
                   }}
-                  className="px-2.5 py-1 bg-[#141416] border border-[#27272a] rounded-md text-xs font-mono text-zinc-300 flex items-center gap-1.5 hover:border-zinc-500 cursor-pointer"
+                  className="px-2.5 py-1 bg-[#141417] border border-[#27272a] rounded-md text-xs font-mono text-zinc-300 flex items-center gap-1.5 hover:border-zinc-500 cursor-pointer whitespace-nowrap"
                   title="Przełącz styl kadrowania: Dopasuj, Kinowe Rozmycie tła lub Wypełnij"
                 >
                   <Eye className="w-3.5 h-3.5 text-[#00e5cc]" />
@@ -1593,8 +1856,9 @@ export function MontageView({
                 </button>
 
                 {/* Volume & Mute with Real-Time VU Meter */}
-                <div className="flex items-center gap-1.5 bg-[#141416] px-2.5 py-1 rounded-md border border-[#27272a]">
+                <div className="flex items-center gap-1.5 bg-[#141417] px-2.5 py-1 rounded-md border border-[#27272a]">
                   <button
+                    type="button"
                     onClick={() => setIsMuted(!isMuted)}
                     className="text-zinc-400 hover:text-white cursor-pointer"
                     title={isMuted ? 'Wyłącz wyciszenie' : 'Wycisz dźwięk'}
@@ -1618,8 +1882,9 @@ export function MontageView({
 
                 {/* Fullscreen Button */}
                 <button
+                  type="button"
                   onClick={toggleFullscreen}
-                  className="p-1.5 rounded-md bg-[#141416] hover:bg-[#27272a] text-zinc-400 hover:text-white border border-[#27272a] transition-colors cursor-pointer"
+                  className="p-1.5 rounded-md bg-[#141417] hover:bg-[#27272a] text-zinc-400 hover:text-white border border-[#27272a] transition-colors cursor-pointer"
                   title="Pełny ekran"
                 >
                   {isFullscreen ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
@@ -1629,30 +1894,42 @@ export function MontageView({
           </div>
 
           {/* Quadrant 3: Right Inspector / Details Panel */}
-          <div className="w-full md:w-[310px] lg:w-[350px] xl:w-[370px] shrink-0 h-64 md:h-full overflow-hidden">
+          <div className="w-full md:w-[320px] lg:w-[360px] xl:w-[380px] shrink-0 h-64 md:h-full overflow-hidden">
             <CapCutInspectorPanel
               selectedItem={selectedItem || null}
               selectedClip={selectedClip || null}
               project={project}
+              fps={targetFps}
+              canMovePrev={Boolean(selectedItem && sortedItems.findIndex(i => i.id === selectedItem.id) > 0)}
+              canMoveNext={Boolean(selectedItem && sortedItems.findIndex(i => i.id === selectedItem.id) < sortedItems.length - 1)}
               onUpdateTimelineItem={onUpdateTimelineItem}
               onDeleteTimelineItem={onDeleteTimelineItem}
+              onMoveOrder={handleMoveOrder}
+              onSplitClip={onSplitTimelineItem ? handleSplitAtPlayhead : undefined}
+              onDuplicateClip={onUpdateTimelineItems ? handleDuplicateSelectedClip : undefined}
+              onSeekToClipStart={selectedItem ? () => handleSeek(selectedItem.timelineStart) : undefined}
+              onTrimChange={handleTrimChange}
+              onStepTrim={handleStepTrim}
+              onPhotoDurationChange={handlePhotoDurationChange}
+              onApplyDurationToAllImages={handleApplyDurationToAllImages}
+              onOpenBeautyStudio={() => setIsBeautyStudioOpen(true)}
             />
           </div>
         </div>
 
             {/* Studio Kolorów i Efektów Piękna (Interactive Beauty & Color Grading Drawer) */}
             {isBeautyStudioOpen && (
-              <div className="w-full bg-[#0d111a] border-t border-amber-500/30 p-4 sm:p-5 text-xs animate-fadeIn space-y-4 shadow-2xl">
+              <div className="w-full bg-[#18181b] border border-[#00e5cc]/35 rounded-xl p-4 sm:p-5 text-xs animate-fadeIn space-y-4 shadow-2xl shrink-0 max-h-80 overflow-y-auto custom-scrollbar">
                 {/* Drawer Header */}
-                <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-white/[0.08]">
+                <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[#27272a]">
                   <div className="flex items-center gap-2.5">
-                    <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-amber-500/20 via-pink-500/20 to-indigo-500/30 border border-amber-400/40 flex items-center justify-center">
-                      <Sparkles className="w-4 h-4 text-amber-300 animate-pulse" />
+                    <div className="w-8 h-8 rounded-xl bg-[#00e5cc]/15 border border-[#00e5cc]/40 flex items-center justify-center">
+                      <Sparkles className="w-4 h-4 text-[#00e5cc]" />
                     </div>
                     <div>
                       <h4 className="text-white font-bold text-sm tracking-tight flex items-center gap-2">
                         Studio Kolorów & Efektów Piękna
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-mono bg-amber-500/20 text-amber-300 border border-amber-500/30">
+                        <span className="px-2 py-0.5 rounded-md text-[10px] font-mono bg-[#00e5cc]/15 text-[#00e5cc] border border-[#00e5cc]/30">
                           GPU 4K Real-Time
                         </span>
                       </h4>
@@ -1663,48 +1940,49 @@ export function MontageView({
                   </div>
 
                   <div className="flex items-center gap-2 flex-wrap">
-                    {/* Enable/Disable Toggle */}
                     <button
+                      type="button"
                       onClick={() => {
                         const next = !beautyGrade.enabled;
                         setBeautyGrade(prev => ({ ...prev, enabled: next }));
-                        toast.showInfo(next ? '✨ Włączono efekty kolorystyczne i piękna.' : 'Wyłączono efekty (oryginał).');
+                        toast.showInfo(next ? 'Włączono efekty kolorystyczne i piękna.' : 'Wyłączono efekty (oryginał).');
                       }}
-                      className={`px-3 py-1.5 rounded-xl font-mono font-bold text-xs cursor-pointer transition flex items-center gap-1.5 border ${
+                      className={`px-3 py-1.5 rounded-lg font-mono font-bold text-xs cursor-pointer transition flex items-center gap-1.5 border ${
                         beautyGrade.enabled
-                          ? 'bg-amber-500/20 border-amber-400/60 text-amber-200'
-                          : 'bg-zinc-900 border-zinc-800 text-zinc-400 hover:text-white'
+                          ? 'bg-[#00e5cc]/15 border-[#00e5cc]/50 text-[#00e5cc]'
+                          : 'bg-[#141417] border-[#27272a] text-zinc-400 hover:text-white'
                       }`}
                     >
                       <Sparkles className="w-3.5 h-3.5" />
                       <span>{beautyGrade.enabled ? 'EFEKTY: WŁ' : 'EFEKTY: WYŁ'}</span>
                     </button>
 
-                    {/* 1-Click Auto Beauty Polish */}
                     <button
+                      type="button"
                       onClick={() => handleApplyBeautyPreset('beauty_glow')}
-                      className="px-3 py-1.5 rounded-xl font-mono font-bold text-xs bg-gradient-to-r from-amber-500 to-pink-500 hover:from-amber-400 hover:to-pink-400 text-black shadow-lg shadow-amber-500/20 cursor-pointer transition flex items-center gap-1.5"
+                      className="px-3 py-1.5 rounded-lg font-mono font-bold text-xs bg-[#00e5cc] hover:bg-[#14f3db] text-[#09090b] cursor-pointer transition flex items-center gap-1.5"
                       title="Automatycznie ustaw idealny balans wygładzenia, blasku i ciepła cery"
                     >
                       <Wand2 className="w-3.5 h-3.5" />
-                      <span>⚡ Auto Piękno</span>
+                      <span>Auto Piękno</span>
                     </button>
 
-                    {/* Reset Button */}
                     <button
+                      type="button"
                       onClick={() => handleApplyBeautyPreset('none')}
-                      className="px-2.5 py-1.5 rounded-xl font-mono text-xs bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-400 hover:text-white cursor-pointer transition"
+                      className="px-2.5 py-1.5 rounded-lg font-mono text-xs bg-[#141417] hover:bg-[#222226] border border-[#27272a] text-zinc-400 hover:text-white cursor-pointer transition"
                       title="Zresetuj wszystkie suwaki i wyłącz filtry"
                     >
                       Reset
                     </button>
 
-                    {/* Close Drawer */}
                     <button
+                      type="button"
                       onClick={() => setIsBeautyStudioOpen(false)}
-                      className="p-1.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-400 hover:text-white cursor-pointer transition"
+                      className="p-1.5 rounded-lg bg-[#141417] hover:bg-[#222226] border border-[#27272a] text-zinc-400 hover:text-white cursor-pointer transition"
+                      title="Zamknij panel kolorów"
                     >
-                      ✕
+                      <X className="w-3.5 h-3.5" />
                     </button>
                   </div>
                 </div>
@@ -1721,14 +1999,19 @@ export function MontageView({
                       return (
                         <button
                           key={key}
+                          type="button"
                           onClick={() => handleApplyBeautyPreset(key)}
                           className={`p-2.5 rounded-xl border flex flex-col items-center text-center gap-1.5 transition-all cursor-pointer ${
                             isSelected
-                              ? 'bg-gradient-to-b from-amber-500/25 to-indigo-500/20 border-amber-400 text-white shadow-lg shadow-amber-950/50 scale-[1.02]'
-                              : 'bg-zinc-900/80 hover:bg-zinc-850 border-white/[0.06] hover:border-white/20 text-zinc-300'
+                              ? 'bg-[#00e5cc]/15 border-[#00e5cc] text-white shadow-[0_0_12px_rgba(0,229,204,0.2)]'
+                              : 'bg-[#141417] hover:bg-[#222226] border-[#27272a] text-zinc-300'
                           }`}
                         >
-                          <span className="text-lg">{p.icon}</span>
+                          {key === 'none' ? (
+                            <Ban className="w-4 h-4 text-zinc-400 my-0.5" />
+                          ) : (
+                            <Palette className={`w-4 h-4 my-0.5 ${isSelected ? 'text-[#00e5cc]' : 'text-zinc-400'}`} />
+                          )}
                           <span className="font-bold text-[11px] leading-tight truncate w-full">{p.name}</span>
                           <span className="text-[9px] text-zinc-400 line-clamp-2 leading-tight">{p.desc}</span>
                         </button>
@@ -1738,155 +2021,62 @@ export function MontageView({
                 </div>
 
                 {/* Sliders Control Panel */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 pt-2 border-t border-white/[0.06]">
-                  {/* Skin Glow / Blask & Wygładzenie */}
-                  <div className="bg-zinc-900/60 p-3 rounded-xl border border-white/[0.06] space-y-1.5">
-                    <div className="flex justify-between text-zinc-300 font-mono text-[11px]">
-                      <span className="flex items-center gap-1.5">
-                        <Sparkles className="w-3.5 h-3.5 text-amber-400" />
-                        Blask & Wygładzenie Cery
-                      </span>
-                      <span className="font-bold text-amber-400">{beautyGrade.skinGlow}%</span>
-                    </div>
-                    <input
-                      type="range"
-                      min={0}
-                      max={100}
-                      value={beautyGrade.skinGlow}
-                      onChange={(e) => setBeautyGrade(prev => ({ ...prev, enabled: true, skinGlow: parseInt(e.target.value, 10) }))}
-                      className="w-full accent-amber-400 cursor-pointer"
-                    />
-                  </div>
-
-                  {/* Brightness / Jasność */}
-                  <div className="bg-zinc-900/60 p-3 rounded-xl border border-white/[0.06] space-y-1.5">
-                    <div className="flex justify-between text-zinc-300 font-mono text-[11px]">
-                      <span className="flex items-center gap-1.5">
-                        <Sun className="w-3.5 h-3.5 text-yellow-400" />
-                        Ekspozycja / Jasność
-                      </span>
-                      <span className="font-bold text-yellow-400">{beautyGrade.brightness}%</span>
-                    </div>
-                    <input
-                      type="range"
-                      min={80}
-                      max={140}
-                      value={beautyGrade.brightness}
-                      onChange={(e) => setBeautyGrade(prev => ({ ...prev, enabled: true, brightness: parseInt(e.target.value, 10) }))}
-                      className="w-full accent-yellow-400 cursor-pointer"
-                    />
-                  </div>
-
-                  {/* Contrast / Kontrast */}
-                  <div className="bg-zinc-900/60 p-3 rounded-xl border border-white/[0.06] space-y-1.5">
-                    <div className="flex justify-between text-zinc-300 font-mono text-[11px]">
-                      <span className="flex items-center gap-1.5">
-                        <Contrast className="w-3.5 h-3.5 text-indigo-400" />
-                        Kontrast Kinowy
-                      </span>
-                      <span className="font-bold text-indigo-400">{beautyGrade.contrast}%</span>
-                    </div>
-                    <input
-                      type="range"
-                      min={80}
-                      max={150}
-                      value={beautyGrade.contrast}
-                      onChange={(e) => setBeautyGrade(prev => ({ ...prev, enabled: true, contrast: parseInt(e.target.value, 10) }))}
-                      className="w-full accent-indigo-400 cursor-pointer"
-                    />
-                  </div>
-
-                  {/* Saturation / Nasycenie */}
-                  <div className="bg-zinc-900/60 p-3 rounded-xl border border-white/[0.06] space-y-1.5">
-                    <div className="flex justify-between text-zinc-300 font-mono text-[11px]">
-                      <span className="flex items-center gap-1.5">
-                        <Palette className="w-3.5 h-3.5 text-pink-400" />
-                        Nasycenie Barw
-                      </span>
-                      <span className="font-bold text-pink-400">{beautyGrade.saturation}%</span>
-                    </div>
-                    <input
-                      type="range"
-                      min={0}
-                      max={200}
-                      value={beautyGrade.saturation}
-                      onChange={(e) => setBeautyGrade(prev => ({ ...prev, enabled: true, saturation: parseInt(e.target.value, 10) }))}
-                      className="w-full accent-pink-400 cursor-pointer"
-                    />
-                  </div>
-
-                  {/* Warmth / Temperatura Barw */}
-                  <div className="bg-zinc-900/60 p-3 rounded-xl border border-white/[0.06] space-y-1.5">
-                    <div className="flex justify-between text-zinc-300 font-mono text-[11px]">
-                      <span className="flex items-center gap-1.5">
-                        <Flame className="w-3.5 h-3.5 text-orange-400" />
-                        Temperatura Barwowa
-                      </span>
-                      <span className="font-bold text-orange-400">{beautyGrade.warmth > 0 ? `+${beautyGrade.warmth}` : beautyGrade.warmth}</span>
-                    </div>
-                    <input
-                      type="range"
-                      min={-50}
-                      max={50}
-                      value={beautyGrade.warmth}
-                      onChange={(e) => setBeautyGrade(prev => ({ ...prev, enabled: true, warmth: parseInt(e.target.value, 10) }))}
-                      className="w-full accent-orange-400 cursor-pointer"
-                    />
-                  </div>
-
-                  {/* Vignette / Winieta */}
-                  <div className="bg-zinc-900/60 p-3 rounded-xl border border-white/[0.06] space-y-1.5">
-                    <div className="flex justify-between text-zinc-300 font-mono text-[11px]">
-                      <span className="flex items-center gap-1.5">
-                        <Eye className="w-3.5 h-3.5 text-cyan-400" />
-                        Winieta Kinowa
-                      </span>
-                      <span className="font-bold text-cyan-400">{beautyGrade.vignette}%</span>
-                    </div>
-                    <input
-                      type="range"
-                      min={0}
-                      max={100}
-                      value={beautyGrade.vignette}
-                      onChange={(e) => setBeautyGrade(prev => ({ ...prev, enabled: true, vignette: parseInt(e.target.value, 10) }))}
-                      className="w-full accent-cyan-400 cursor-pointer"
-                    />
-                  </div>
-
-                  {/* Sharpness / Ostrość */}
-                  <div className="bg-zinc-900/60 p-3 rounded-xl border border-white/[0.06] space-y-1.5">
-                    <div className="flex justify-between text-zinc-300 font-mono text-[11px]">
-                      <span className="flex items-center gap-1.5">
-                        <SlidersHorizontal className="w-3.5 h-3.5 text-emerald-400" />
-                        Ostrość Krawędzi
-                      </span>
-                      <span className="font-bold text-emerald-400">{beautyGrade.sharpness}%</span>
-                    </div>
-                    <input
-                      type="range"
-                      min={0}
-                      max={100}
-                      value={beautyGrade.sharpness}
-                      onChange={(e) => setBeautyGrade(prev => ({ ...prev, enabled: true, sharpness: parseInt(e.target.value, 10) }))}
-                      className="w-full accent-emerald-400 cursor-pointer"
-                    />
-                  </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-2 border-t border-[#27272a]">
+                  {[
+                    { key: 'skinGlow', label: 'Blask & Wygładzenie Cery', min: 0, max: 100, suffix: '%', icon: Sparkles },
+                    { key: 'brightness', label: 'Ekspozycja / Jasność', min: 80, max: 140, suffix: '%', icon: Sun },
+                    { key: 'contrast', label: 'Kontrast Kinowy', min: 80, max: 150, suffix: '%', icon: Contrast },
+                    { key: 'saturation', label: 'Nasycenie Barw', min: 0, max: 200, suffix: '%', icon: Palette },
+                    { key: 'warmth', label: 'Temperatura Barwowa', min: -50, max: 50, suffix: '', icon: Flame },
+                    { key: 'vignette', label: 'Winieta Kinowa', min: 0, max: 100, suffix: '%', icon: Eye },
+                    { key: 'sharpness', label: 'Ostrość Krawędzi', min: 0, max: 100, suffix: '%', icon: SlidersHorizontal }
+                  ].map((slider) => {
+                    const Icon = slider.icon;
+                    const val = beautyGrade[slider.key as keyof BeautyGradeSettings] as number;
+                    return (
+                      <div key={slider.key} className="bg-[#141417] p-3 rounded-xl border border-[#27272a] space-y-1.5">
+                        <div className="flex justify-between text-zinc-300 font-mono text-[11px]">
+                          <span className="flex items-center gap-1.5">
+                            <Icon className="w-3.5 h-3.5 text-[#00e5cc]" />
+                            {slider.label}
+                          </span>
+                          <span className="font-bold text-[#00e5cc] tabular-nums">
+                            {slider.key === 'warmth' && val > 0 ? `+${val}` : `${val}${slider.suffix}`}
+                          </span>
+                        </div>
+                        <input
+                          type="range"
+                          min={slider.min}
+                          max={slider.max}
+                          value={val}
+                          onChange={(e) =>
+                            setBeautyGrade((prev) => ({
+                              ...prev,
+                              enabled: true,
+                              [slider.key]: parseInt(e.target.value, 10)
+                            }))
+                          }
+                          className="w-full accent-[#00e5cc] cursor-pointer"
+                        />
+                      </div>
+                    );
+                  })}
                 </div>
               </div>
             )}
 
             {/* Timeline 2.0 Sequence Section */}
-          <div className="bg-zinc-900/80 border border-zinc-800 rounded-2xl p-4 sm:p-5 shadow-xl space-y-3">
-            <div className="flex flex-wrap items-center justify-between gap-3 text-xs font-mono text-zinc-400">
-              <div className="flex items-center gap-2.5 flex-wrap">
-                <span className="uppercase flex items-center gap-2 text-white font-semibold">
-                  <Layers className="w-4 h-4 text-indigo-400" />
-                  Oś Czasu 2.0 • Kolejność Ujęć ({sortedItems.length})
+          <div className="bg-[#18181b] border border-[#27272a] rounded-xl p-3 sm:p-4 shadow-xl space-y-2.5 shrink-0">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-zinc-400">
+              <div className="flex items-center gap-2 flex-wrap">
+                <span className="uppercase flex items-center gap-1.5 text-white font-semibold tabular-nums">
+                  <Layers className="w-4 h-4 text-[#00e5cc]" />
+                  Oś Czasu ({sortedItems.length})
                 </span>
 
                 {/* Multi-Sequence Switcher Bar */}
-                <div className="flex items-center gap-1.5 bg-zinc-950 border border-zinc-800 rounded-xl px-2.5 py-1 text-xs font-mono">
-                  <Film className="w-3.5 h-3.5 text-indigo-400" />
+                <div className="flex items-center gap-1.5 bg-[#121214] border border-[#27272a] rounded-lg px-2.5 py-1 text-xs font-mono">
+                  <Film className="w-3.5 h-3.5 text-[#00e5cc]" />
                   <span className="text-zinc-500">Sekwencja:</span>
                   <select
                     value={project.activeSequenceId || (project.sequences && project.sequences[0]?.id) || 'default'}
@@ -1896,27 +2086,26 @@ export function MontageView({
                     {(project.sequences && project.sequences.length > 0 ? project.sequences : [
                       { id: 'default', name: 'Master 16:9', aspectRatio: '16:9' }
                     ]).map(seq => (
-                      <option key={seq.id} value={seq.id} className="bg-zinc-900 text-white">
+                      <option key={seq.id} value={seq.id} className="bg-[#18181b] text-white">
                         {seq.name} [{seq.aspectRatio}]
                       </option>
                     ))}
                   </select>
                 </div>
 
-                {/* New Sequence Button */}
+                {/* New Sequence Button (Opens In-App Modal) */}
                 {onCreateSequence && (
                   <button
+                    type="button"
                     onClick={() => {
-                      const name = prompt('Podaj nazwę nowej sekwencji (np. TikTok / Reel 9:16, Trailer, Wersja skrócona):', `Sekwencja #${(project.sequences?.length || 1) + 1}`);
-                      if (name && name.trim()) {
-                        onCreateSequence(name.trim(), '16:9');
-                        toast.showSuccess(`Utworzono sekwencję "${name.trim()}".`);
-                      }
+                      setNewSeqName(`Sekwencja #${(project.sequences?.length || 1) + 1}`);
+                      setNewSeqAspect(aspectMode === '9:16' || aspectMode === '1:1' ? aspectMode : '16:9');
+                      setIsNewSeqModalOpen(true);
                     }}
-                    className="flex items-center gap-1 px-2.5 py-1 bg-zinc-950 hover:bg-zinc-800 border border-zinc-800 text-zinc-300 hover:text-white rounded-xl text-xs font-mono cursor-pointer transition"
+                    className="flex items-center gap-1 px-2.5 py-1 bg-[#121214] hover:bg-[#222226] border border-[#27272a] text-zinc-300 hover:text-white rounded-lg text-xs font-mono cursor-pointer transition whitespace-nowrap"
                     title="Utwórz nową, czystą sekwencję montażową w bieżącym projekcie"
                   >
-                    <Plus className="w-3 h-3" />
+                    <Plus className="w-3 h-3 text-[#00e5cc]" />
                     <span>Nowa</span>
                   </button>
                 )}
@@ -1924,11 +2113,12 @@ export function MontageView({
                 {/* Duplicate Sequence Button */}
                 {onDuplicateSequence && project.activeSequenceId && (
                   <button
+                    type="button"
                     onClick={() => {
                       onDuplicateSequence(project.activeSequenceId!);
                       toast.showSuccess('Zduplikowano aktywną sekwencję montażową.');
                     }}
-                    className="flex items-center gap-1 px-2.5 py-1 bg-zinc-950 hover:bg-zinc-800 border border-zinc-800 text-zinc-300 hover:text-white rounded-xl text-xs font-mono cursor-pointer transition"
+                    className="flex items-center gap-1 px-2.5 py-1 bg-[#121214] hover:bg-[#222226] border border-[#27272a] text-zinc-300 hover:text-white rounded-lg text-xs font-mono cursor-pointer transition whitespace-nowrap"
                     title="Utwórz kopię roboczą aktywnej sekwencji"
                   >
                     <Copy className="w-3 h-3" />
@@ -1939,6 +2129,7 @@ export function MontageView({
                 {/* Smart Reflow 9:16 Button */}
                 {onDuplicateSequence && (
                   <button
+                    type="button"
                     onClick={() => {
                       const currentSeq = (project.sequences || []).find(s => s.id === project.activeSequenceId) || {
                         id: 'default',
@@ -1960,24 +2151,25 @@ export function MontageView({
                         onDuplicateSequence(currentSeq.id, reflowed.name, '9:16');
                       }
                       setAspectMode('9:16');
-                      toast.showSuccess('⚡ Smart Reflow 9:16: Wygenerowano pionową sekwencję Reels/Shorts z automatycznym centrowaniem kadrów!');
+                      toast.showSuccess('Smart Reflow 9:16: Wygenerowano pionową sekwencję Reels/Shorts!');
                     }}
-                    className="flex items-center gap-1 px-2.5 py-1 bg-indigo-950/60 hover:bg-indigo-900 border border-indigo-500/40 text-indigo-300 hover:text-white rounded-xl text-xs font-mono font-bold cursor-pointer transition"
-                    title="Smart Reflow: automatycznie konwertuje całą sekwencję do pionowego formatu 9:16 dla TikTok / Reels bez niszczenia oryginału"
+                    className="flex items-center gap-1 px-2.5 py-1 bg-[#00e5cc]/10 hover:bg-[#00e5cc]/20 border border-[#00e5cc]/40 text-[#00e5cc] rounded-lg text-xs font-mono font-bold cursor-pointer transition whitespace-nowrap"
+                    title="Smart Reflow: automatycznie konwertuje całą sekwencję do pionowego formatu 9:16 dla TikTok / Reels"
                   >
-                    <Smartphone className="w-3 h-3 text-indigo-400" />
+                    <Smartphone className="w-3 h-3" />
                     <span>Smart Reflow 9:16</span>
                   </button>
                 )}
 
                 {/* Batch Proxy Generate for Timeline Button */}
                 <button
+                  type="button"
                   onClick={handleBatchGenerateTimelineProxies}
                   disabled={isGeneratingAllProxies}
-                  className="flex items-center gap-1 px-2.5 py-1 bg-cyan-950/60 hover:bg-cyan-900 border border-cyan-500/40 text-cyan-300 hover:text-white rounded-xl text-xs font-mono font-bold cursor-pointer transition disabled:opacity-50"
+                  className="flex items-center gap-1 px-2.5 py-1 bg-[#121214] hover:bg-[#222226] border border-[#27272a] hover:border-[#00e5cc]/40 text-zinc-300 hover:text-[#00e5cc] rounded-lg text-xs font-mono font-bold cursor-pointer transition disabled:opacity-50 whitespace-nowrap"
                   title="Wygeneruj pliki robocze Proxy 720p dla wszystkich filmów na osi czasu"
                 >
-                  <Zap className="w-3 h-3 text-cyan-400" />
+                  <Zap className="w-3 h-3 text-[#00e5cc]" />
                   <span>{isGeneratingAllProxies ? 'Generowanie...' : 'Proxy dla Osi'}</span>
                 </button>
 
@@ -1993,21 +2185,23 @@ export function MontageView({
                 {/* Add MP3 Music Button */}
                 {onAddAudioTrack && (
                   <button
+                    type="button"
                     onClick={() => fileAudioInputRef.current?.click()}
-                    className="flex items-center gap-1.5 px-3 py-1.5 bg-zinc-950 hover:bg-zinc-800 border border-zinc-800 hover:border-emerald-500/50 text-zinc-200 rounded-xl transition-all cursor-pointer font-sans text-xs font-semibold shadow-sm"
+                    className="flex items-center gap-1.5 px-2.5 py-1 bg-[#121214] hover:bg-[#222226] border border-[#27272a] hover:border-emerald-500/50 text-zinc-200 rounded-lg transition-all cursor-pointer font-sans text-xs font-semibold whitespace-nowrap"
                     title="Wgraj własny plik dźwiękowy MP3, WAV lub M4A jako podkład muzyczny"
                   >
                     <Music className="w-3.5 h-3.5 text-emerald-400" />
-                    <span>+ Wgraj MP3 / Muzykę</span>
+                    <span>+ Wgraj MP3</span>
                   </button>
                 )}
 
                 {/* Record Voice Button */}
                 {onOpenVoiceRecorder && (
                   <button
+                    type="button"
                     onClick={onOpenVoiceRecorder}
-                    className="flex items-center gap-1.5 px-3 py-1.5 bg-zinc-950 hover:bg-zinc-800 border border-zinc-800 hover:border-amber-500/50 text-zinc-200 rounded-xl transition-all cursor-pointer font-sans text-xs font-semibold shadow-sm"
-                    title="Nagraj własny głos lub przysięgę z mikrofonu"
+                    className="flex items-center gap-1.5 px-2.5 py-1 bg-[#121214] hover:bg-[#222226] border border-[#27272a] hover:border-amber-500/50 text-zinc-200 rounded-lg transition-all cursor-pointer font-sans text-xs font-semibold whitespace-nowrap"
+                    title="Nagraj własny głos lub lektora z mikrofonu"
                   >
                     <Mic className="w-3.5 h-3.5 text-amber-400" />
                     <span>+ Nagraj Głos</span>
@@ -2017,36 +2211,39 @@ export function MontageView({
                 {/* Beat-Sync Button */}
                 {onOpenBeatSync && (
                   <button
+                    type="button"
                     onClick={onOpenBeatSync}
-                    className="flex items-center gap-1.5 px-3 py-1.5 bg-indigo-950/60 hover:bg-indigo-900/70 border border-indigo-500/40 hover:border-indigo-400 text-indigo-200 rounded-xl transition-all cursor-pointer font-sans text-xs font-bold shadow-sm"
-                    title="Wykryj tempo BPM i automatycznie dopasuj cięcia do uderzeń muzyki (Beat-Sync)"
+                    className="flex items-center gap-1.5 px-2.5 py-1 bg-[#00e5cc]/10 hover:bg-[#00e5cc]/20 border border-[#00e5cc]/40 text-[#00e5cc] rounded-lg transition-all cursor-pointer font-sans text-xs font-bold whitespace-nowrap"
+                    title="Wykryj tempo BPM i automatycznie dopasuj cięcia do uderzeń muzyki"
                   >
-                    <Activity className="w-3.5 h-3.5 text-indigo-400 animate-pulse" />
-                    <span>Beat-Sync (Rytm Muzyki)</span>
+                    <Activity className="w-3.5 h-3.5" />
+                    <span>Beat-Sync</span>
                   </button>
                 )}
 
                 {/* Auto-Captions & Subtitles Button */}
                 {onOpenAutoCaptions && (
                   <button
+                    type="button"
                     onClick={onOpenAutoCaptions}
-                    className="flex items-center gap-1.5 px-3 py-1.5 bg-purple-950/60 hover:bg-purple-900/70 border border-purple-500/40 hover:border-purple-400 text-purple-200 hover:text-white rounded-xl transition-all cursor-pointer font-sans text-xs font-bold shadow-sm"
-                    title="Automatyczna transkrypcja mowy, dynamiczne napisy oraz edytor SRT"
+                    className="flex items-center gap-1.5 px-2.5 py-1 bg-[#00e5cc]/10 hover:bg-[#00e5cc]/20 border border-[#00e5cc]/40 text-[#00e5cc] rounded-lg transition-all cursor-pointer font-sans text-xs font-bold whitespace-nowrap"
+                    title="Automatyczna transkrypcja mowy, napisy z audio filmu oraz edytor SRT"
                   >
-                    <Type className="w-3.5 h-3.5 text-purple-400" />
+                    <Type className="w-3.5 h-3.5" />
                     <span>Napisy & Auto-Captions</span>
                   </button>
                 )}
 
                 {/* Bulk Photo Duration Quick Setter */}
-                <div className="flex items-center gap-1 bg-zinc-950 px-2 py-1 rounded-xl border border-zinc-800 text-[11px]">
-                  <Clock className="w-3 h-3 text-indigo-400" />
+                <div className="flex items-center gap-1 bg-[#121214] px-2 py-1 rounded-lg border border-[#27272a] text-[11px]">
+                  <Clock className="w-3 h-3 text-[#00e5cc]" />
                   <span className="text-zinc-500">Zdjęcia:</span>
                   {[2, 3, 5, 8].map(sec => (
                     <button
                       key={sec}
+                      type="button"
                       onClick={() => handleApplyDurationToAllImages(sec)}
-                      className="px-1.5 py-0.5 rounded hover:bg-indigo-600 hover:text-white text-zinc-300 font-mono cursor-pointer transition"
+                      className="px-1.5 py-0.5 rounded hover:bg-[#00e5cc] hover:text-[#09090b] text-zinc-300 font-mono tabular-nums cursor-pointer transition"
                       title={`Ustaw czas ${sec}s dla wszystkich zdjęć w filmie`}
                     >
                       {sec}s
@@ -2056,16 +2253,18 @@ export function MontageView({
               </div>
 
               {/* Timeline Zoom Controls */}
-              <div className="flex items-center gap-1.5 bg-zinc-950 p-1 rounded-xl border border-zinc-800">
+              <div className="flex items-center gap-1.5 bg-[#121214] p-1 rounded-lg border border-[#27272a]">
                 <button
+                  type="button"
                   onClick={() => setTimelineZoom(prev => Math.max(50, prev - 25))}
                   className="p-1 hover:text-white rounded cursor-pointer"
                   title="Pomniejsz oś czasu"
                 >
                   <ZoomOut className="w-3.5 h-3.5" />
                 </button>
-                <span className="px-1.5 text-[11px] font-bold text-white">{timelineZoom}%</span>
+                <span className="px-1.5 text-[11px] font-bold text-white tabular-nums">{timelineZoom}%</span>
                 <button
+                  type="button"
                   onClick={() => setTimelineZoom(prev => Math.min(300, prev + 25))}
                   className="p-1 hover:text-white rounded cursor-pointer"
                   title="Powiększ oś czasu"
@@ -2073,8 +2272,9 @@ export function MontageView({
                   <ZoomIn className="w-3.5 h-3.5" />
                 </button>
                 <button
+                  type="button"
                   onClick={() => setTimelineZoom(100)}
-                  className="px-1.5 py-0.5 text-[10px] text-indigo-400 hover:underline cursor-pointer"
+                  className="px-1.5 py-0.5 text-[10px] text-[#00e5cc] hover:underline cursor-pointer"
                 >
                   Reset
                 </button>
@@ -2082,72 +2282,51 @@ export function MontageView({
             </div>
 
             {/* CapCut Desktop Pro Secondary Quick Action Toolbar */}
-            <div className="flex items-center justify-between gap-2 px-3 py-1.5 bg-zinc-950/90 border border-zinc-800/80 rounded-xl text-xs font-mono text-zinc-300">
+            <div className="flex items-center justify-between gap-2 px-3 py-1.5 bg-[#141417] border border-[#27272a] rounded-lg text-xs font-mono text-zinc-300">
               <div className="flex items-center gap-1 sm:gap-2 flex-wrap">
-                {/* Razor / Split Tool */}
                 <button
+                  type="button"
                   onClick={handleSplitAtPlayhead}
-                  className="flex items-center gap-1.5 px-2.5 py-1 bg-zinc-900 hover:bg-indigo-600 hover:text-white border border-zinc-800 hover:border-indigo-500 rounded-lg text-xs font-medium cursor-pointer transition shadow-sm"
-                  title="Rozetnij ujęcie w pozycji suwaka czasu (Skrót: B lub Ctrl+B)"
+                  className="flex items-center gap-1.5 px-2.5 py-1 bg-[#18181b] hover:bg-[#00e5cc] hover:text-[#09090b] border border-[#27272a] hover:border-[#00e5cc] rounded-md text-xs font-medium cursor-pointer transition whitespace-nowrap"
+                  title="Rozetnij ujęcie w pozycji suwaka czasu (Skrót: B lub S)"
                 >
-                  <Scissors className="w-3.5 h-3.5 text-indigo-400" />
+                  <Scissors className="w-3.5 h-3.5" />
                   <span className="font-semibold">Rozetnij</span>
-                  <span className="text-[10px] text-zinc-500 font-mono hidden sm:inline">[B]</span>
+                  <span className="text-[10px] opacity-70 font-mono hidden sm:inline">[B]</span>
                 </button>
 
-                {/* Delete Selected Item */}
                 <button
+                  type="button"
                   onClick={() => {
                     if (!selectedItem) {
                       toast.showWarning('Zaznacz ujęcie, które chcesz usunąć z osi.');
                       return;
                     }
                     onDeleteTimelineItem(selectedItem.id);
-                    toast.showInfo('🗑️ Usunięto zaznaczone ujęcie z osi.');
+                    toast.showInfo('Usunięto zaznaczone ujęcie z osi.');
                   }}
                   disabled={!selectedItem}
-                  className="flex items-center gap-1.5 px-2.5 py-1 bg-zinc-900 hover:bg-rose-600 hover:text-white border border-zinc-800 hover:border-rose-500 rounded-lg text-xs font-medium cursor-pointer transition shadow-sm disabled:opacity-40 disabled:pointer-events-none"
-                  title="Usuń zaznaczone ujęcie z osi czasu (Skrót: Delete / Backspace)"
+                  className="flex items-center gap-1.5 px-2.5 py-1 bg-[#18181b] hover:bg-rose-600 hover:text-white border border-[#27272a] hover:border-rose-500 rounded-md text-xs font-medium cursor-pointer transition disabled:opacity-40 disabled:pointer-events-none whitespace-nowrap"
+                  title="Usuń zaznaczone ujęcie z osi czasu (Skrót: Delete)"
                 >
                   <Trash2 className="w-3.5 h-3.5 text-rose-400" />
                   <span className="font-semibold">Usuń</span>
                   <span className="text-[10px] text-zinc-500 font-mono hidden sm:inline">[Del]</span>
                 </button>
 
-                {/* Duplicate Selected Item */}
                 <button
-                  onClick={() => {
-                    if (!selectedItem || !onUpdateTimelineItems) {
-                      toast.showWarning('Zaznacz ujęcie do sklonowania.');
-                      return;
-                    }
-                    const currentIndex = sortedItems.findIndex(i => i.id === selectedItem.id);
-                    const cloned: TimelineItem = {
-                      ...selectedItem,
-                      id: `t_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`
-                    };
-                    const updated = [...sortedItems];
-                    updated.splice(currentIndex + 1, 0, cloned);
-                    // Recalculate timelineStart
-                    let runningTime = 0;
-                    const normalized = updated.map(item => {
-                      const recalculated = { ...item, timelineStart: runningTime };
-                      runningTime += item.duration;
-                      return recalculated;
-                    });
-                    onUpdateTimelineItems(normalized);
-                    toast.showSuccess('📑 Zduplikowano ujęcie na osi czasu.');
-                  }}
+                  type="button"
+                  onClick={handleDuplicateSelectedClip}
                   disabled={!selectedItem || !onUpdateTimelineItems}
-                  className="flex items-center gap-1.5 px-2.5 py-1 bg-zinc-900 hover:bg-zinc-800 text-zinc-300 hover:text-white border border-zinc-800 rounded-lg text-xs font-medium cursor-pointer transition shadow-sm disabled:opacity-40 disabled:pointer-events-none"
+                  className="flex items-center gap-1.5 px-2.5 py-1 bg-[#18181b] hover:bg-[#222226] text-zinc-300 hover:text-white border border-[#27272a] rounded-md text-xs font-medium cursor-pointer transition disabled:opacity-40 disabled:pointer-events-none whitespace-nowrap"
                   title="Zduplikuj wybrane ujęcie i wstaw na osi czasu"
                 >
-                  <Copy className="w-3.5 h-3.5 text-cyan-400" />
+                  <Copy className="w-3.5 h-3.5 text-[#00e5cc]" />
                   <span className="font-semibold hidden sm:inline">Klonuj</span>
                 </button>
 
-                {/* Quick Rotate 90° */}
                 <button
+                  type="button"
                   onClick={() => {
                     if (!selectedItem) {
                       toast.showWarning('Zaznacz ujęcie, aby obrócić kadr.');
@@ -2155,33 +2334,33 @@ export function MontageView({
                     }
                     const nextRot = (((selectedItem.rotation || 0) + 90) % 360) as 0 | 90 | 180 | 270;
                     onUpdateTimelineItem(selectedItem.id, { rotation: nextRot });
-                    toast.showSuccess(`↻ Obrócono kadr do ${nextRot}°.`);
+                    toast.showSuccess(`Obrócono kadr do ${nextRot}°.`);
                   }}
                   disabled={!selectedItem}
-                  className="flex items-center gap-1.5 px-2.5 py-1 bg-zinc-900 hover:bg-zinc-800 text-zinc-300 hover:text-white border border-zinc-800 rounded-lg text-xs font-medium cursor-pointer transition shadow-sm disabled:opacity-40 disabled:pointer-events-none"
-                  title="Obróć zaznaczone ujęcie o 90 stopni zgodnie z ruchem wskazówek zegara"
+                  className="flex items-center gap-1.5 px-2.5 py-1 bg-[#18181b] hover:bg-[#222226] text-zinc-300 hover:text-white border border-[#27272a] rounded-md text-xs font-medium cursor-pointer transition disabled:opacity-40 disabled:pointer-events-none whitespace-nowrap"
+                  title="Obróć zaznaczone ujęcie o 90 stopni"
                 >
-                  <RotateCw className="w-3.5 h-3.5 text-amber-400" />
+                  <RotateCw className="w-3.5 h-3.5 text-[#00e5cc]" />
                   <span className="font-semibold hidden sm:inline">Obróć 90°</span>
                 </button>
 
-                {/* Jump to Selected Clip Start */}
                 {selectedItem && (
                   <button
+                    type="button"
                     onClick={() => handleSeek(selectedItem.timelineStart)}
-                    className="flex items-center gap-1 px-2 py-1 bg-zinc-900 hover:bg-zinc-800 text-zinc-400 hover:text-white border border-zinc-800 rounded-lg text-xs cursor-pointer transition"
+                    className="flex items-center gap-1 px-2 py-1 bg-[#18181b] hover:bg-[#222226] text-zinc-400 hover:text-white border border-[#27272a] rounded-md text-xs cursor-pointer transition whitespace-nowrap"
                     title="Przejdź suwakiem czasu do początku zaznaczonego ujęcia"
                   >
-                    <ChevronLeft className="w-3.5 h-3.5 text-indigo-400" />
+                    <ChevronLeft className="w-3.5 h-3.5 text-[#00e5cc]" />
                     <span className="text-[11px] hidden md:inline">Do początku ujęcia</span>
                   </button>
                 )}
               </div>
 
               {/* Timecode & Frame Display */}
-              <div className="flex items-center gap-2 font-mono text-[11px] bg-zinc-900/80 px-2.5 py-1 rounded-lg border border-zinc-800/60">
+              <div className="flex items-center gap-2 font-mono tabular-nums text-[11px] bg-[#18181b] px-2.5 py-1 rounded-md border border-[#27272a]">
                 <span className="text-zinc-500">KADR:</span>
-                <span className="text-indigo-300 font-bold">#{currentFrameIndex}</span>
+                <span className="text-[#00e5cc] font-bold">#{currentFrameIndex}</span>
                 <span className="text-zinc-700">|</span>
                 <span className="text-emerald-400 font-bold">{formatTimePrecise(currentTime)}</span>
                 <span className="text-zinc-600">/</span>
@@ -2215,9 +2394,8 @@ export function MontageView({
                 onTouchMove={handleTrackTouchMove}
                 onMouseMove={handleTrackMouseMove}
                 onMouseLeave={handleTrackMouseLeave}
-                className="relative h-20 bg-zinc-950 rounded-xl border border-zinc-800 overflow-hidden flex cursor-pointer transition-[width] duration-150 shadow-inner"
+                className="relative h-20 bg-[#121214] rounded-xl border border-[#27272a] overflow-hidden flex cursor-pointer transition-[width] duration-150 shadow-inner"
               >
-                {/* Render Memoized Timeline Item Blocks */}
                 {sortedItems.map((item, idx) => {
                   const clip = clipMap.get(item.clipId);
                   const widthPct = Math.max(3, (item.duration / Math.max(0.1, totalDuration)) * 100);
@@ -2252,7 +2430,7 @@ export function MontageView({
                     className="absolute top-0 bottom-0 w-px bg-white/50 pointer-events-none z-15 flex flex-col items-center"
                     style={{ left: `${hoverPosition.xPct}%` }}
                   >
-                    <div className="absolute -top-1 bg-black/90 text-white font-mono text-[9px] px-1.5 py-0.5 rounded border border-white/20 whitespace-nowrap shadow-md">
+                    <div className="absolute -top-1 bg-black/90 text-white font-mono tabular-nums text-[9px] px-1.5 py-0.5 rounded border border-white/20 whitespace-nowrap shadow-md">
                       {formatTimeSimple(hoverPosition.timeSec)}
                     </div>
                   </div>
@@ -2261,10 +2439,10 @@ export function MontageView({
                 {/* Smooth Real-Time Playhead Marker */}
                 {totalDuration > 0 && (
                   <div 
-                    className="absolute top-0 bottom-0 w-0.5 bg-indigo-400 pointer-events-none z-20 shadow-[0_0_10px_rgba(99,102,241,0.9)] transition-[left] duration-75"
+                    className="absolute top-0 bottom-0 w-0.5 bg-[#00e5cc] pointer-events-none z-20 shadow-[0_0_10px_rgba(0,229,204,0.85)] transition-[left] duration-75"
                     style={{ left: `${(currentTime / totalDuration) * 100}%` }}
                   >
-                    <div className="w-3 h-3 -ml-1.5 -top-1.5 bg-indigo-400 rotate-45 rounded-sm shadow-md" />
+                    <div className="w-3 h-3 -ml-1.5 -top-1.5 bg-[#00e5cc] rotate-45 rounded-sm shadow-md" />
                   </div>
                 )}
               </div>
@@ -2272,26 +2450,28 @@ export function MontageView({
               {/* TRACK 2: CONTINUOUS AUDIO & MUSIC TRACKS */}
               <div 
                 style={{ width: `${timelineZoom}%`, minWidth: '100%' }}
-                className="relative min-h-[50px] bg-zinc-950 rounded-xl border border-emerald-950/60 p-2 flex flex-col gap-1.5 overflow-hidden"
+                className="relative min-h-[50px] bg-[#121214] rounded-xl border border-emerald-900/50 p-2 flex flex-col gap-1.5 overflow-hidden"
               >
                 <div className="flex items-center justify-between px-1 text-[10px] font-mono text-emerald-400">
                   <span className="flex items-center gap-1.5 font-bold text-emerald-300">
                     <Music className="w-3.5 h-3.5 text-emerald-400" />
-                    PODKŁAD DŹWIĘKOWY I KOMENTARZ GŁOSOWY (ŚCIEŻKA AUDIO)
+                    PODKŁAD DŹWIĘKOWY I LEKTOR (AUDIO)
                   </span>
                   <div className="flex items-center gap-2">
                     {onOpenBeatSync && (
                       <button
+                        type="button"
                         onClick={onOpenBeatSync}
-                        className="px-2 py-0.5 bg-indigo-950/80 hover:bg-indigo-900 border border-indigo-500/60 text-indigo-200 rounded text-[10px] font-bold flex items-center gap-1 transition cursor-pointer"
+                        className="px-2 py-0.5 bg-[#00e5cc]/15 hover:bg-[#00e5cc]/25 border border-[#00e5cc]/40 text-[#00e5cc] rounded text-[10px] font-bold flex items-center gap-1 transition cursor-pointer"
                         title="Dopasuj cięcia ujęć wideo do rytmu i uderzeń muzyki (Beat-Sync)"
                       >
-                        <Activity className="w-3 h-3 text-indigo-400 animate-pulse" />
-                        <span>Beat-Sync (Rytm Muzyki)</span>
+                        <Activity className="w-3 h-3" />
+                        <span>Beat-Sync</span>
                       </button>
                     )}
                     {onAddAudioTrack && (
                       <button
+                        type="button"
                         onClick={() => fileAudioInputRef.current?.click()}
                         className="px-2 py-0.5 bg-emerald-950/80 hover:bg-emerald-900 border border-emerald-600/50 text-emerald-200 rounded text-[10px] font-bold flex items-center gap-1 transition cursor-pointer"
                         title="Wgraj własny plik dźwiękowy MP3, WAV lub M4A jako podkład muzyczny"
@@ -2302,9 +2482,10 @@ export function MontageView({
                     )}
                     {onOpenVoiceRecorder && (
                       <button
+                        type="button"
                         onClick={onOpenVoiceRecorder}
                         className="px-2 py-0.5 bg-amber-950/80 hover:bg-amber-900 border border-amber-500/50 text-amber-200 rounded text-[10px] font-bold flex items-center gap-1 transition cursor-pointer"
-                        title="Nagraj własny komentarz głosowy, przysięgę lub dedykację z mikrofonu"
+                        title="Nagraj własny komentarz głosowy lub lektora z mikrofonu"
                       >
                         <Mic className="w-3 h-3 text-amber-400" />
                         <span>+ Nagraj Głos</span>
@@ -2403,28 +2584,29 @@ export function MontageView({
               {/* TRACK 3: SUBTITLES & DYNAMIC TEXT LAYERS TRACK */}
               <div 
                 style={{ width: `${timelineZoom}%`, minWidth: '100%' }}
-                className="relative min-h-[44px] bg-zinc-950 rounded-xl border border-purple-900/40 p-2 flex flex-col gap-1 overflow-hidden"
+                className="relative min-h-[44px] bg-[#121214] rounded-xl border border-[#27272a] p-2 flex flex-col gap-1 overflow-hidden"
               >
-                <div className="flex items-center justify-between px-1 text-[10px] font-mono text-purple-300">
-                  <span className="flex items-center gap-1.5 font-bold">
-                    <Type className="w-3.5 h-3.5 text-purple-400" />
+                <div className="flex items-center justify-between px-1 text-[10px] font-mono text-[#00e5cc]">
+                  <span className="flex items-center gap-1.5 font-bold tabular-nums">
+                    <Type className="w-3.5 h-3.5 text-[#00e5cc]" />
                     ŚCIEŻKA NAPISÓW & DYNAMICZNYCH TEKSTÓW ({((project.textLayers || []).filter(t => t.type === 'caption' || t.type === 'subtitle')).length})
                   </span>
                   {onOpenAutoCaptions && (
                     <button
+                      type="button"
                       onClick={onOpenAutoCaptions}
-                      className="px-2 py-0.5 bg-purple-950/80 hover:bg-purple-900 border border-purple-500/50 text-purple-200 rounded text-[10px] font-bold flex items-center gap-1 transition cursor-pointer"
+                      className="px-2 py-0.5 bg-[#00e5cc]/15 hover:bg-[#00e5cc]/25 border border-[#00e5cc]/40 text-[#00e5cc] rounded text-[10px] font-bold flex items-center gap-1 transition cursor-pointer"
                     >
-                      <Sparkles className="w-3 h-3 text-purple-300" />
-                      <span>+ Konfiguruj Automatyczne Napisy</span>
+                      <Sparkles className="w-3 h-3" />
+                      <span>+ Automatyczne Napisy</span>
                     </button>
                   )}
                 </div>
 
-                <div className="relative h-7 w-full bg-black/60 rounded-lg border border-purple-950/80 overflow-hidden flex items-center px-1">
+                <div className="relative h-7 w-full bg-black/60 rounded-lg border border-[#27272a] overflow-hidden flex items-center px-1">
                   {((project.textLayers || []).filter(t => t.type === 'caption' || t.type === 'subtitle')).length === 0 ? (
-                    <div className="w-full text-center text-[9px] font-mono text-purple-400/60 py-0.5 italic">
-                      Brak napisów. Kliknij "+ Konfiguruj Automatyczne Napisy" aby wygenerować transkrypcję mowy lub dodać napisy viral karaoke.
+                    <div className="w-full text-center text-[9px] font-mono text-zinc-500 py-0.5 italic">
+                      Brak napisów. Kliknij "+ Automatyczne Napisy", aby wygenerować napisy z dźwięku filmu lub edytować napisy SRT.
                     </div>
                   ) : (
                     ((project.textLayers || []).filter(t => t.type === 'caption' || t.type === 'subtitle')).map(tl => {
@@ -2433,7 +2615,7 @@ export function MontageView({
                       return (
                         <div
                           key={tl.id}
-                          className="absolute top-0.5 bottom-0.5 rounded px-2 flex items-center border border-purple-500/60 bg-purple-950/80 text-purple-100 text-[9px] font-mono truncate shadow-sm cursor-pointer hover:bg-purple-900"
+                          className="absolute top-0.5 bottom-0.5 rounded px-2 flex items-center border border-[#00e5cc]/50 bg-[#00e5cc]/15 text-[#00e5cc] text-[9px] font-mono truncate shadow-sm cursor-pointer hover:bg-[#00e5cc]/25"
                           style={{
                             left: `${tlLeftPct}%`,
                             width: `${Math.max(3, tlWidthPct)}%`,
@@ -2452,581 +2634,81 @@ export function MontageView({
             </div>
           </div>
 
-          {/* Selected Clip Inspector & Precision Trim */}
-          {selectedItem && selectedClip && (
-            <div className="bg-zinc-900/90 border border-zinc-800 rounded-2xl p-5 sm:p-6 shadow-xl space-y-6">
-              {/* Top Row: Clip Meta & Actions */}
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-zinc-800 pb-4">
-                <div className="flex items-center gap-3">
-                  <div className="w-16 h-12 rounded-xl bg-black overflow-hidden border border-zinc-800 shrink-0 relative flex items-center justify-center">
-                    {inspectorThumbnail ? (
-                      <img src={inspectorThumbnail} alt={selectedClip.name} className="w-full h-full object-cover" />
-                    ) : (
-                      <Film className="w-5 h-5 text-zinc-600" />
-                    )}
-                    <span className="absolute bottom-1 right-1 bg-black/80 text-[9px] font-mono text-zinc-300 px-1 rounded">
-                      {selectedClip.type === 'image' ? 'IMG' : 'VID'}
-                    </span>
-                  </div>
+          {/* New Sequence In-App Modal */}
+          {isNewSeqModalOpen && onCreateSequence && (
+            <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+              <div className="w-full max-w-md bg-[#18181b] border border-[#27272a] rounded-2xl p-5 shadow-2xl space-y-4">
+                <div className="flex items-center justify-between border-b border-[#27272a] pb-3">
+                  <h3 className="text-sm font-bold text-white flex items-center gap-2">
+                    <Film className="w-4 h-4 text-[#00e5cc]" />
+                    Nowa Sekwencja Montażowa
+                  </h3>
+                  <button
+                    type="button"
+                    onClick={() => setIsNewSeqModalOpen(false)}
+                    className="p-1 text-zinc-400 hover:text-white cursor-pointer"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                </div>
+
+                <div className="space-y-3 text-xs">
                   <div>
-                    <h3 className="text-sm sm:text-base font-bold text-white truncate max-w-sm sm:max-w-md">
-                      {selectedClip.name}
-                    </h3>
-                    <p className="text-xs text-zinc-400 font-mono mt-0.5">
-                      Oryginalna długość: {selectedClip.duration.toFixed(2)}s • Rozdzielczość: {selectedClip.width}×{selectedClip.height}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-2">
-                  <button
-                    onClick={() => handleMoveOrder('prev')}
-                    className="p-2.5 bg-zinc-950 hover:bg-zinc-800 text-white rounded-xl border border-zinc-800 transition-colors cursor-pointer min-h-[44px] min-w-[44px] flex items-center justify-center"
-                    title="Przesuń ujęcie wcześniej w filmie"
-                  >
-                    <ChevronLeft className="w-4 h-4" />
-                  </button>
-                  <button
-                    onClick={() => handleMoveOrder('next')}
-                    className="p-2.5 bg-zinc-950 hover:bg-zinc-800 text-white rounded-xl border border-zinc-800 transition-colors cursor-pointer min-h-[44px] min-w-[44px] flex items-center justify-center"
-                    title="Przesuń ujęcie później w filmie"
-                  >
-                    <ChevronRight className="w-4 h-4" />
-                  </button>
-                  <button
-                    onClick={() => {
-                      onDeleteTimelineItem(selectedItem.id);
-                      toast.showInfo('Ujęcie usunięte z osi czasu.');
-                    }}
-                    className="p-2.5 bg-rose-950/40 hover:bg-rose-900/60 text-rose-300 rounded-xl border border-rose-800/40 transition-colors cursor-pointer min-h-[44px] min-w-[44px] flex items-center justify-center"
-                    title="Usuń ujęcie z filmu"
-                  >
-                    <Trash2 className="w-4 h-4" />
-                  </button>
-                </div>
-              </div>
-
-              {/* CapCut Pro Segmented Inspector Navigation Tabs */}
-              <div className="flex items-center gap-1.5 p-1 bg-zinc-950/80 rounded-xl border border-zinc-800/80 overflow-x-auto custom-scrollbar">
-                {[
-                  { id: 'trim', label: 'Przycinanie', icon: Scissors },
-                  { id: 'transform', label: 'Kadr & Obrót', icon: Scaling },
-                  { id: 'speed', label: 'Prędkość & Ramping', icon: Gauge },
-                  { id: 'color', label: 'Kolor & Piękno', icon: Palette },
-                  { id: 'audio', label: 'Dźwięk & Audio', icon: Volume2 },
-                  { id: 'title', label: 'Plansza & Tytuł', icon: Type }
-                ].map(tab => {
-                  const Icon = tab.icon;
-                  const isActive = inspectorTab === tab.id;
-                  return (
-                    <button
-                      key={tab.id}
-                      type="button"
-                      onClick={() => setInspectorTab(tab.id as any)}
-                      className={`flex-1 min-w-[100px] sm:min-w-0 py-2 px-3 rounded-lg text-xs font-semibold flex items-center justify-center gap-2 transition-all cursor-pointer whitespace-nowrap ${
-                        isActive
-                          ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/30'
-                          : 'text-zinc-400 hover:text-zinc-200 hover:bg-zinc-900'
-                      }`}
-                    >
-                      <Icon className={`w-3.5 h-3.5 shrink-0 ${isActive ? 'text-white' : 'text-zinc-400'}`} />
-                      <span>{tab.label}</span>
-                    </button>
-                  );
-                })}
-              </div>
-
-              {/* TAB 1: PRZYCINANIE (TRIM & DURATION) */}
-              {inspectorTab === 'trim' && (
-                selectedClip.type === 'image' ? (
-                  <div className="p-4 rounded-xl bg-zinc-950 border border-zinc-800 space-y-3 animate-fadeIn">
-                    <div className="flex items-center justify-between">
-                      <h4 className="text-xs font-bold text-indigo-300 uppercase font-mono flex items-center gap-2">
-                        <Clock className="w-3.5 h-3.5 text-indigo-400" />
-                        Czas Wyświetlania Zdjęcia w Filmie
-                      </h4>
-                      <span className="text-xs font-mono font-bold text-white bg-zinc-900 px-3 py-1 rounded-lg border border-indigo-500/30">
-                        {selectedItem.duration.toFixed(1)}s
-                      </span>
-                    </div>
-
-                    {/* Stepper buttons & Input */}
-                    <div className="flex items-center gap-2">
-                      <button
-                        onClick={() => handlePhotoDurationChange(selectedItem.duration - 1)}
-                        className="px-3 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white font-mono text-xs cursor-pointer border border-zinc-700/60"
-                        title="-1 sekunda"
-                      >
-                        -1s
-                      </button>
-                      <button
-                        onClick={() => handlePhotoDurationChange(selectedItem.duration - 0.5)}
-                        className="px-3 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white font-mono text-xs cursor-pointer border border-zinc-700/60"
-                        title="-0.5 sekundy"
-                      >
-                        -0.5s
-                      </button>
-
-                      <div className="flex-1 text-center font-mono relative">
-                        <input
-                          type="number"
-                          min="0.5"
-                          max="60"
-                          step="0.5"
-                          value={selectedItem.duration.toFixed(1)}
-                          onChange={(e) => handlePhotoDurationChange(parseFloat(e.target.value) || 3)}
-                          className="w-full text-center bg-zinc-900 border border-zinc-700 focus:border-indigo-500 rounded-xl py-2 text-base font-bold text-indigo-300 focus:outline-none"
-                        />
-                      </div>
-
-                      <button
-                        onClick={() => handlePhotoDurationChange(selectedItem.duration + 0.5)}
-                        className="px-3 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white font-mono text-xs cursor-pointer border border-zinc-700/60"
-                        title="+0.5 sekundy"
-                      >
-                        +0.5s
-                      </button>
-                      <button
-                        onClick={() => handlePhotoDurationChange(selectedItem.duration + 1)}
-                        className="px-3 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white font-mono text-xs cursor-pointer border border-zinc-700/60"
-                        title="+1 sekunda"
-                      >
-                        +1s
-                      </button>
-                    </div>
-
-                    {/* Range Slider */}
+                    <label className="text-[11px] font-mono text-zinc-400 block mb-1">Nazwa sekwencji</label>
                     <input
-                      type="range"
-                      min="1"
-                      max="30"
-                      step="0.5"
-                      value={selectedItem.duration}
-                      onChange={(e) => handlePhotoDurationChange(parseFloat(e.target.value))}
-                      className="w-full h-2 bg-zinc-800 rounded-lg appearance-none cursor-pointer accent-indigo-500"
+                      type="text"
+                      value={newSeqName}
+                      onChange={(e) => setNewSeqName(e.target.value)}
+                      placeholder="np. TikTok / Reel 9:16, Trailer"
+                      autoFocus
+                      className="w-full bg-[#121214] border border-[#27272a] focus:border-[#00e5cc] focus:outline-none rounded-lg px-3 py-2 text-white"
                     />
-
-                    {/* Quick Preset Chips */}
-                    <div className="flex items-center gap-1.5 flex-wrap pt-1">
-                      <span className="text-[11px] text-zinc-400 font-mono mr-1">Szybki wybór:</span>
-                      {[2, 3, 4, 5, 7, 10, 15, 20].map(sec => (
-                        <button
-                          key={sec}
-                          onClick={() => handlePhotoDurationChange(sec)}
-                          className={`px-2.5 py-1 rounded-lg text-xs font-mono cursor-pointer transition ${
-                            Math.abs(selectedItem.duration - sec) < 0.2
-                              ? 'bg-indigo-600 text-white font-bold shadow'
-                              : 'bg-zinc-900 text-zinc-400 hover:text-white hover:bg-zinc-800'
-                          }`}
-                        >
-                          {sec}s
-                        </button>
-                      ))}
-                    </div>
-
-                    {/* Apply to All Photos Button */}
-                    <button
-                      onClick={() => handleApplyDurationToAllImages(selectedItem.duration)}
-                      className="w-full mt-2 py-2 px-3 rounded-xl bg-indigo-950/40 hover:bg-indigo-900/60 border border-indigo-500/30 text-indigo-300 hover:text-white text-xs font-mono font-bold flex items-center justify-center gap-2 transition cursor-pointer"
-                    >
-                      <Sparkles className="w-4 h-4 text-indigo-400" />
-                      <span>✦ Zastosuj {selectedItem.duration.toFixed(1)}s do WSZYSTKICH zdjęć w filmie</span>
-                    </button>
-                  </div>
-                ) : (
-                  <div className="space-y-4 animate-fadeIn">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <h4 className="text-xs font-bold text-indigo-300 uppercase font-mono flex items-center gap-2">
-                        <Scissors className="w-3.5 h-3.5 text-indigo-400" />
-                        Precyzyjne Przycinanie Ujęcia (Trim 2.0)
-                      </h4>
-                      <div className="flex items-center gap-3 text-xs font-mono font-bold">
-                        <span className="text-white bg-zinc-950 px-3 py-1 rounded-lg border border-zinc-800">
-                          START {formatTimePrecise(selectedItem.sourceStart)}
-                        </span>
-                        <span className="text-white bg-zinc-950 px-3 py-1 rounded-lg border border-zinc-800">
-                          END {formatTimePrecise(selectedItem.sourceEnd)}
-                        </span>
-                        <span className="text-indigo-300 bg-indigo-950/50 px-3 py-1 rounded-lg border border-indigo-500/40">
-                          DURATION {formatTimePrecise(selectedItem.duration)}
-                        </span>
-                      </div>
-                    </div>
-
-                    {/* Range Sliders for Start & End */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      <div className="bg-zinc-950 p-4 rounded-xl border border-zinc-800 space-y-2">
-                        <div className="flex justify-between items-center text-xs font-mono">
-                          <span className="text-zinc-400">Początek (Start):</span>
-                          <div className="flex items-center gap-1.5">
-                            <button
-                              onClick={() => handleStepTrim('start', -1)}
-                              className="px-2 py-0.5 rounded bg-zinc-900 text-white hover:bg-zinc-800 cursor-pointer border border-zinc-800"
-                            >
-                              -1 kl.
-                            </button>
-                            <span className="text-white font-bold">{selectedItem.sourceStart.toFixed(2)}s</span>
-                            <button
-                              onClick={() => handleStepTrim('start', 1)}
-                              className="px-2 py-0.5 rounded bg-zinc-900 text-white hover:bg-zinc-800 cursor-pointer border border-zinc-800"
-                            >
-                              +1 kl.
-                            </button>
-                          </div>
-                        </div>
-                        <input
-                          type="range"
-                          min={0}
-                          max={selectedItem.sourceEnd - 0.2}
-                          step={0.033}
-                          value={selectedItem.sourceStart}
-                          onChange={(e) => handleTrimChange('start', parseFloat(e.target.value))}
-                          className="w-full accent-indigo-500 cursor-pointer"
-                        />
-                      </div>
-
-                      <div className="bg-zinc-950 p-4 rounded-xl border border-zinc-800 space-y-2">
-                        <div className="flex justify-between items-center text-xs font-mono">
-                          <span className="text-zinc-400">Koniec (End):</span>
-                          <div className="flex items-center gap-1.5">
-                            <button
-                              onClick={() => handleStepTrim('end', -1)}
-                              className="px-2 py-0.5 rounded bg-zinc-900 text-white hover:bg-zinc-800 cursor-pointer border border-zinc-800"
-                            >
-                              -1 kl.
-                            </button>
-                            <span className="text-white font-bold">{selectedItem.sourceEnd.toFixed(2)}s</span>
-                            <button
-                              onClick={() => handleStepTrim('end', 1)}
-                              className="px-2 py-0.5 rounded bg-zinc-900 text-white hover:bg-zinc-800 cursor-pointer border border-zinc-800"
-                            >
-                              +1 kl.
-                            </button>
-                          </div>
-                        </div>
-                        <input
-                          type="range"
-                          min={selectedItem.sourceStart + 0.2}
-                          max={selectedClip.duration}
-                          step={0.033}
-                          value={selectedItem.sourceEnd}
-                          onChange={(e) => handleTrimChange('end', parseFloat(e.target.value))}
-                          className="w-full accent-indigo-500 cursor-pointer"
-                        />
-                      </div>
-                    </div>
-                  </div>
-                )
-              )}
-
-              {/* TAB 2: KADROWANIE & OBRÓT (TRANSFORM) */}
-              {inspectorTab === 'transform' && (
-                <div className="p-4 rounded-xl bg-zinc-950 border border-zinc-800 space-y-4 animate-fadeIn">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    {/* Fit Mode */}
-                    <div className="space-y-2">
-                      <label className="text-[11px] font-mono text-zinc-400 uppercase block font-semibold">Kadrowanie & Dopasowanie</label>
-                      <div className="grid grid-cols-3 gap-1.5 bg-zinc-900 p-1.5 rounded-xl border border-zinc-800">
-                        {(['fit', 'fill', 'original'] as const).map(mode => (
-                          <button
-                            key={mode}
-                            onClick={() => onUpdateTimelineItem(selectedItem.id, { fitMode: mode })}
-                            className={`py-2 text-xs font-bold rounded-lg uppercase cursor-pointer transition-all ${
-                              (selectedItem.fitMode || 'fit') === mode
-                                ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/30'
-                                : 'text-zinc-400 hover:text-white hover:bg-zinc-800'
-                            }`}
-                          >
-                            {mode === 'fit' ? 'FIT (Dopasuj)' : (mode === 'fill' ? 'FILL (Wypełnij)' : 'ORIG (Oryginał)')}
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-
-                    {/* Rotation */}
-                    <div className="space-y-2">
-                      <label className="text-[11px] font-mono text-zinc-400 uppercase block font-semibold">Obrót Ujęcia</label>
-                      <div className="grid grid-cols-4 gap-1.5 bg-zinc-900 p-1.5 rounded-xl border border-zinc-800">
-                        {[0, 90, 180, 270].map(deg => (
-                          <button
-                            key={deg}
-                            onClick={() => onUpdateTimelineItem(selectedItem.id, { rotation: deg })}
-                            className={`py-2 text-xs font-mono font-bold rounded-lg cursor-pointer transition-all ${
-                              (selectedItem.rotation || 0) === deg
-                                ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/30'
-                                : 'text-zinc-400 hover:text-white hover:bg-zinc-800'
-                            }`}
-                          >
-                            {deg}°
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              )}
-
-              {/* TAB 3: PRĘDKOŚĆ & RAMPING (SPEED) */}
-              {inspectorTab === 'speed' && (
-                <div className="p-4 rounded-xl bg-zinc-950 border border-zinc-800 space-y-4 animate-fadeIn">
-                  <div className="flex justify-between items-center">
-                    <label className="text-xs font-mono text-zinc-300 uppercase font-semibold flex items-center gap-1.5">
-                      <Gauge className="w-4 h-4 text-indigo-400" />
-                      Prędkość Ujęcia (Speed Ramping)
-                    </label>
-                    <span className="text-xs font-mono font-bold text-indigo-300 bg-zinc-900 px-2.5 py-1 rounded-lg border border-indigo-500/30">
-                      {selectedItem.speed || 1.0}x
-                    </span>
                   </div>
 
-                  <div className="grid grid-cols-6 gap-1.5 bg-zinc-900 p-1.5 rounded-xl border border-zinc-800">
-                    {[
-                      { val: 0.25, label: '0.25x' },
-                      { val: 0.5, label: '0.5x' },
-                      { val: 1.0, label: '1.0x' },
-                      { val: 1.5, label: '1.5x' },
-                      { val: 2.0, label: '2.0x' },
-                      { val: 4.0, label: '4.0x' }
-                    ].map(spd => (
-                      <button
-                        key={spd.val}
-                        onClick={() => {
-                          const newSpeed = spd.val;
-                          const newDuration = (selectedItem.sourceEnd - selectedItem.sourceStart) / newSpeed;
-                          onUpdateTimelineItem(selectedItem.id, { speed: newSpeed, duration: newDuration });
-                        }}
-                        className={`py-2 text-xs font-mono font-bold rounded-lg cursor-pointer transition-all ${
-                          (selectedItem.speed || 1.0) === spd.val
-                            ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/30'
-                            : 'text-zinc-400 hover:text-white hover:bg-zinc-800'
-                        }`}
-                      >
-                        {spd.label}
-                      </button>
-                    ))}
-                  </div>
-
-                  {/* Speed Curve Presets Bar */}
                   <div>
-                    <label className="text-[10.5px] font-mono text-zinc-400 uppercase block mb-1.5">Kinowe Krzywe Prędkości</label>
-                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                      {[
-                        { id: 'hero_curve', name: 'Hero Ramp (0.5x)', speed: 0.5, desc: 'Dramatyczne zwolnienie' },
-                        { id: 'flash_drop', name: 'Flash Drop (2.0x)', speed: 2.0, desc: 'Dynamiczne przyspieszenie' },
-                        { id: 'bullet_time', name: 'Bullet Time (0.25x)', speed: 0.25, desc: 'Ultra slow-motion' },
-                        { id: 'hyperlapse', name: 'Hyperlapse (4.0x)', speed: 4.0, desc: 'Płynny przeskok czasu' }
-                      ].map(ramp => (
+                    <label className="text-[11px] font-mono text-zinc-400 block mb-1">Proporcje obrazu</label>
+                    <div className="grid grid-cols-3 gap-2">
+                      {(['16:9', '9:16', '1:1'] as const).map((ar) => (
                         <button
-                          key={ramp.id}
-                          onClick={() => {
-                            const newSpeed = ramp.speed;
-                            const newDuration = (selectedItem.sourceEnd - selectedItem.sourceStart) / newSpeed;
-                            onUpdateTimelineItem(selectedItem.id, { 
-                              speed: newSpeed, 
-                              duration: newDuration,
-                              speedRampPreset: ramp.id as any 
-                            });
-                          }}
-                          className="p-2.5 bg-zinc-900 hover:bg-indigo-950/60 border border-zinc-800 hover:border-indigo-500/40 rounded-xl transition text-left cursor-pointer"
+                          key={ar}
+                          type="button"
+                          onClick={() => setNewSeqAspect(ar)}
+                          className={`py-2 rounded-lg font-mono font-bold cursor-pointer border transition-colors ${
+                            newSeqAspect === ar
+                              ? 'bg-[#00e5cc] text-[#09090b] border-[#00e5cc]'
+                              : 'bg-[#121214] text-zinc-300 border-[#27272a] hover:text-white'
+                          }`}
                         >
-                          <div className="text-xs font-semibold text-zinc-200">{ramp.name}</div>
-                          <div className="text-[10px] text-zinc-500 mt-0.5">{ramp.desc}</div>
+                          {ar}
                         </button>
                       ))}
                     </div>
                   </div>
                 </div>
-              )}
 
-              {/* TAB 4: KOLOR & PIĘKNO PRO (COLOR & BEAUTY) */}
-              {inspectorTab === 'color' && (
-                <div className="p-4 rounded-xl bg-zinc-950 border border-zinc-800 space-y-4 animate-fadeIn">
-                  <div className="flex items-center justify-between">
-                    <h4 className="text-xs font-bold text-amber-300 uppercase font-mono flex items-center gap-2">
-                      <Sparkles className="w-3.5 h-3.5 text-amber-400" />
-                      Studio Efektów Piękna & Korekcja Barwna
-                    </h4>
-                    <button
-                      onClick={() => setIsBeautyStudioOpen(!isBeautyStudioOpen)}
-                      className="px-3 py-1 rounded-lg text-xs font-mono font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30 hover:bg-amber-500/30 transition cursor-pointer"
-                    >
-                      {isBeautyStudioOpen ? 'Zwiń Panel Pełny' : 'Otwórz Studio Pełne 4K'}
-                    </button>
-                  </div>
-
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                    {(Object.keys(BEAUTY_PRESETS) as BeautyPreset[]).slice(0, 8).map(key => {
-                      const p = BEAUTY_PRESETS[key];
-                      const isSelected = beautyGrade.enabled && beautyGrade.preset === key;
-                      return (
-                        <button
-                          key={key}
-                          onClick={() => handleApplyBeautyPreset(key)}
-                          className={`p-2.5 rounded-xl border flex flex-col items-center text-center gap-1 transition-all cursor-pointer ${
-                            isSelected
-                              ? 'bg-gradient-to-b from-amber-500/25 to-indigo-500/20 border-amber-400 text-white shadow-lg'
-                              : 'bg-zinc-900 hover:bg-zinc-850 border-zinc-800 text-zinc-300'
-                          }`}
-                        >
-                          <span className="text-base">{p.icon}</span>
-                          <span className="font-bold text-[11px] truncate w-full">{p.name}</span>
-                        </button>
-                      );
-                    })}
-                  </div>
+                <div className="flex items-center justify-end gap-2 pt-2 border-t border-[#27272a]">
+                  <button
+                    type="button"
+                    onClick={() => setIsNewSeqModalOpen(false)}
+                    className="px-3.5 py-2 rounded-lg bg-[#222226] hover:bg-[#2e2e33] text-zinc-300 text-xs font-medium cursor-pointer"
+                  >
+                    Anuluj
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const trimmed = newSeqName.trim() || `Sekwencja #${(project.sequences?.length || 1) + 1}`;
+                      onCreateSequence(trimmed, newSeqAspect);
+                      setAspectMode(newSeqAspect);
+                      setIsNewSeqModalOpen(false);
+                      toast.showSuccess(`Utworzono sekwencję "${trimmed}" (${newSeqAspect}).`);
+                    }}
+                    className="px-4 py-2 rounded-lg bg-[#00e5cc] hover:bg-[#14f3db] text-[#09090b] text-xs font-bold cursor-pointer"
+                  >
+                    Utwórz Sekwencję
+                  </button>
                 </div>
-              )}
-
-              {/* TAB 5: AUDIO & DŹWIĘK */}
-              {inspectorTab === 'audio' && (
-                <div className="p-4 rounded-xl bg-zinc-950 border border-zinc-800 space-y-4 animate-fadeIn">
-                  <div className="flex justify-between items-center">
-                    <label className="text-xs font-mono text-zinc-300 uppercase font-semibold flex items-center gap-1.5">
-                      <Volume2 className="w-4 h-4 text-emerald-400" />
-                      Głośność Ścieżki Ujęcia
-                    </label>
-                    <button
-                      onClick={() => onUpdateTimelineItem(selectedItem.id, { muted: !selectedItem.muted })}
-                      className={`text-xs px-2.5 py-1 rounded-lg font-mono font-bold flex items-center gap-1.5 cursor-pointer border ${
-                        selectedItem.muted 
-                          ? 'bg-rose-950/60 text-rose-300 border-rose-800/60' 
-                          : 'bg-emerald-950/60 text-emerald-300 border-emerald-800/60'
-                      }`}
-                    >
-                      {selectedItem.muted ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5" />}
-                      <span>{selectedItem.muted ? 'Wyciszone' : `${Math.round(selectedItem.volume * 100)}%`}</span>
-                    </button>
-                  </div>
-
-                  <input
-                    type="range"
-                    min={0}
-                    max={1.5}
-                    step={0.05}
-                    disabled={selectedItem.muted}
-                    value={selectedItem.volume}
-                    onChange={(e) => onUpdateTimelineItem(selectedItem.id, { volume: parseFloat(e.target.value) })}
-                    className="w-full accent-emerald-500 disabled:opacity-30 cursor-pointer h-2 bg-zinc-800 rounded-lg"
-                  />
-                </div>
-              )}
-
-              {/* TAB 6: PLANSZE TYTUŁOWE & PRZEJŚCIA (TITLES & TRANSITIONS) */}
-              {inspectorTab === 'title' && (
-                <div className="p-4 rounded-xl bg-zinc-950 border border-zinc-800 space-y-4 animate-fadeIn">
-                  {/* Transition In */}
-                  <div>
-                    <label className="text-[11px] font-mono text-zinc-400 uppercase block mb-1.5 font-semibold flex items-center gap-1.5">
-                      <Wand2 className="w-3.5 h-3.5 text-indigo-400" />
-                      Przejście Wejściowe (Transition)
-                    </label>
-                    <div className="grid grid-cols-5 gap-1.5 bg-zinc-900 p-1.5 rounded-xl border border-zinc-800">
-                      {[
-                        { id: 'cut', label: 'Cięcie' },
-                        { id: 'dissolve', label: 'Przenikanie' },
-                        { id: 'dip_black', label: 'Czerń' },
-                        { id: 'dip_white', label: 'Biel' },
-                        { id: 'light_leak', label: 'Błysk' }
-                      ].map(tr => (
-                        <button
-                          key={tr.id}
-                          onClick={() => onUpdateTimelineItem(selectedItem.id, { transitionIn: tr.id as TransitionType })}
-                          className={`py-2 text-xs font-bold rounded-lg uppercase cursor-pointer transition-all ${
-                            (selectedItem.transitionIn || 'cut') === tr.id
-                              ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/30'
-                              : 'text-zinc-400 hover:text-white hover:bg-zinc-800'
-                          }`}
-                        >
-                          {tr.label}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* Title Card Section */}
-                  <div className="pt-3 border-t border-zinc-800">
-                    <div className="flex items-center justify-between mb-3">
-                      <div className="flex items-center gap-2">
-                        <Type className="w-4 h-4 text-indigo-400" />
-                        <span className="text-xs font-bold text-white uppercase font-mono">
-                          Plansza Tytułowa / Podpis Sceny przed Klipem
-                        </span>
-                      </div>
-                      <button
-                        onClick={() => {
-                          const enabled = !selectedItem.titleCard?.enabled;
-                          onUpdateTimelineItem(selectedItem.id, {
-                            titleCard: {
-                              enabled,
-                              text: selectedItem.titleCard?.text || selectedClip.name.replace(/\.[^/.]+$/, ""),
-                              subtitle: selectedItem.titleCard?.subtitle || 'Master Cut',
-                              duration: selectedItem.titleCard?.duration || 3.0,
-                              style: selectedItem.titleCard?.style || 'modern_bold',
-                              backgroundColor: selectedItem.titleCard?.backgroundColor || '#09090B'
-                            }
-                          });
-                        }}
-                        className={`px-3 py-1 text-xs rounded-lg font-mono font-bold transition-all cursor-pointer ${
-                          selectedItem.titleCard?.enabled
-                            ? 'bg-indigo-600 text-white shadow-md'
-                            : 'bg-zinc-900 text-zinc-400 hover:text-white'
-                        }`}
-                      >
-                        {selectedItem.titleCard?.enabled ? 'WŁĄCZONA' : 'WYŁĄCZONA'}
-                      </button>
-                    </div>
-
-                    {selectedItem.titleCard?.enabled && (
-                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
-                        <div>
-                          <label className="text-[10px] font-mono text-zinc-400 uppercase block mb-1 font-semibold">Tytuł Główny</label>
-                          <input
-                            type="text"
-                            value={selectedItem.titleCard.text}
-                            onChange={(e) => onUpdateTimelineItem(selectedItem.id, {
-                              titleCard: { ...selectedItem.titleCard!, text: e.target.value }
-                            })}
-                            placeholder="np. Tytuł Sceny / Master Cut"
-                            className="w-full bg-zinc-900 border border-zinc-700/80 rounded-lg px-2.5 py-2 text-xs text-white focus:outline-none focus:border-indigo-500"
-                          />
-                        </div>
-
-                        <div>
-                          <label className="text-[10px] font-mono text-zinc-400 uppercase block mb-1 font-semibold">Podtytuł / Opis</label>
-                          <input
-                            type="text"
-                            value={selectedItem.titleCard.subtitle || ''}
-                            onChange={(e) => onUpdateTimelineItem(selectedItem.id, {
-                              titleCard: { ...selectedItem.titleCard!, subtitle: e.target.value }
-                            })}
-                            placeholder="np. 2026 • Reżyseria i Montaż"
-                            className="w-full bg-zinc-900 border border-zinc-700/80 rounded-lg px-2.5 py-2 text-xs text-white focus:outline-none focus:border-indigo-500"
-                          />
-                        </div>
-
-                        <div>
-                          <label className="text-[10px] font-mono text-zinc-400 uppercase block mb-1 font-semibold">Styl Planszy</label>
-                          <select
-                            value={selectedItem.titleCard.style}
-                            onChange={(e) => onUpdateTimelineItem(selectedItem.id, {
-                              titleCard: { ...selectedItem.titleCard!, style: e.target.value as any }
-                            })}
-                            className="w-full bg-zinc-900 border border-zinc-700/80 rounded-lg px-2.5 py-2 text-xs text-white focus:outline-none focus:border-indigo-500"
-                          >
-                            <option value="modern_bold">⚡ Nowoczesny Bold</option>
-                            <option value="cinematic">✦ Kinowy Noir</option>
-                            <option value="studio_slate">🎬 Studio Slate (Klaps)</option>
-                            <option value="minimalist">◻ Minimalistyczny Clean</option>
-                            <option value="classic">◈ Klasyczny Szeryfowy</option>
-                            <option value="cyber_neon">❇ Cyber Neon</option>
-                            <option value="credits">🏁 Napisy Końcowe</option>
-                          </select>
-                        </div>
-                      </div>
-                    )}
-                  </div>
-                </div>
-              )}
+              </div>
             </div>
           )}
     </div>

@@ -47,7 +47,7 @@ export function ConfirmModal({
           <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 border ${
             isDanger 
               ? 'bg-rose-500/10 border-rose-500/30 text-rose-400' 
-              : 'bg-indigo-500/10 border-indigo-500/30 text-indigo-400'
+              : 'bg-[#00e5cc]/15 border-[#00e5cc]/30 text-[#00e5cc]'
           }`}>
             {isDanger ? <Trash2 className="w-5 h-5" /> : <AlertTriangle className="w-5 h-5" />}
           </div>
@@ -75,7 +75,7 @@ export function ConfirmModal({
             className={`px-4 py-2 text-xs font-semibold rounded-xl transition-all cursor-pointer ${
               isDanger
                 ? 'bg-rose-600 hover:bg-rose-500 text-white shadow-md shadow-rose-600/30'
-                : 'btn-primary text-white shadow-md shadow-indigo-600/30'
+                : 'btn-primary font-bold shadow-md shadow-[#00e5cc]/20'
             }`}
           >
             {confirmText}

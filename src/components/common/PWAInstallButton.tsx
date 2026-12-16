@@ -51,9 +51,7 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
     }
   };
 
-  const handleOpenDirect = () => {
-    window.open(window.location.href, '_blank', 'noopener,noreferrer');
-  };
+  const directUrl = typeof window !== 'undefined' ? window.location.href : '#';
 
   const handleMainAction = async () => {
     if (isInstallable) {
@@ -103,7 +101,7 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
             onClose={() => setShowGuideModal(false)}
             onCopyLink={handleCopyLink}
             copiedLink={copiedLink}
-            onOpenDirect={handleOpenDirect}
+            directUrl={directUrl}
             isInstallable={isInstallable}
             onInstall={install}
             isInIframe={isInIframe}
@@ -142,7 +140,7 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
           onClose={() => setShowGuideModal(false)}
           onCopyLink={handleCopyLink}
           copiedLink={copiedLink}
-          onOpenDirect={handleOpenDirect}
+          directUrl={directUrl}
           isInstallable={isInstallable}
           onInstall={install}
           isInIframe={isInIframe}
@@ -157,7 +155,7 @@ interface PWAInstallModalProps {
   onClose: () => void;
   onCopyLink: () => void;
   copiedLink: boolean;
-  onOpenDirect: () => void;
+  directUrl: string;
   isInstallable: boolean;
   onInstall: () => Promise<boolean>;
   isInIframe: boolean;
@@ -168,7 +166,7 @@ function PWAInstallModal({
   onClose,
   onCopyLink,
   copiedLink,
-  onOpenDirect,
+  directUrl,
   isInstallable,
   onInstall,
   isInIframe,
@@ -176,21 +174,21 @@ function PWAInstallModal({
 }: PWAInstallModalProps) {
   return (
     <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/85 backdrop-blur-xl p-4 animate-fadeIn select-none">
-      <div className="w-full max-w-xl rounded-2xl bg-[#121318] border border-[#27272a] p-6 sm:p-7 shadow-2xl space-y-6 relative overflow-hidden text-zinc-200">
+      <div className="w-full max-w-xl rounded-2xl bg-[#18181b] border border-[#27272a] p-6 sm:p-7 shadow-2xl space-y-6 relative overflow-hidden text-zinc-200">
         
         {/* Glow effect */}
-        <div className="absolute top-0 right-0 w-64 h-64 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute top-0 right-0 w-64 h-64 bg-[#00e5cc]/10 rounded-full blur-3xl pointer-events-none" />
 
         {/* Header */}
         <div className="flex justify-between items-start border-b border-[#27272a] pb-4">
           <div className="flex items-center gap-3.5">
-            <div className="w-12 h-12 rounded-xl bg-gradient-to-tr from-cyan-500/20 to-indigo-500/20 border border-cyan-500/40 flex items-center justify-center text-[#00e5cc] shadow-inner shrink-0">
+            <div className="w-12 h-12 rounded-xl bg-[#00e5cc]/10 border border-[#00e5cc]/30 flex items-center justify-center text-[#00e5cc] shadow-inner shrink-0">
               <HardDrive className="w-6 h-6 stroke-[2.2]" />
             </div>
             <div>
               <div className="flex items-center gap-2">
                 <h3 className="text-base font-bold text-white">Instalacja Kapi-Studio (PWA)</h3>
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#00e5cc]/10 text-[#00e5cc] border border-[#00e5cc]/30">
+                <span className="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-[#00e5cc]/10 text-[#00e5cc] border border-[#00e5cc]/30 tabular-nums">
                   Wersja 4K
                 </span>
               </div>
@@ -209,14 +207,14 @@ function PWAInstallModal({
 
         {/* Action button if installable */}
         {isInstallable && (
-          <div className="p-4 rounded-xl bg-gradient-to-r from-cyan-950/40 to-indigo-950/40 border border-cyan-500/40 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <div className="p-4 rounded-xl bg-[#00e5cc]/10 border border-[#00e5cc]/35 flex flex-col sm:flex-row items-center justify-between gap-3">
             <div>
               <p className="text-xs font-bold text-white">Automatyczna instalacja 1-kliknięciem</p>
               <p className="text-[11px] text-zinc-300">Twoja przeglądarka obsługuje natywny instalator aplikacji.</p>
             </div>
             <button
               onClick={onInstall}
-              className="w-full sm:w-auto px-4 py-2 bg-[#00e5cc] hover:bg-[#14f3db] text-black font-bold text-xs rounded-xl shadow-lg shadow-cyan-950/50 flex items-center justify-center gap-2 cursor-pointer transition-transform active:scale-95"
+              className="w-full sm:w-auto px-4 py-2 bg-[#00e5cc] hover:bg-[#14f3db] text-[#09090b] font-bold text-xs rounded-xl shadow-lg shadow-[#00e5cc]/20 flex items-center justify-center gap-2 cursor-pointer transition-all active:scale-95 whitespace-nowrap"
             >
               <Download className="w-4 h-4 stroke-[2.5]" />
               <span>Zainstaluj teraz</span>
@@ -228,13 +226,13 @@ function PWAInstallModal({
         <div className="space-y-3 text-xs">
           
           {/* Xiaomi Poco F6 / Android */}
-          <div className="p-3.5 rounded-xl bg-[#18181b] border border-[#27272a] space-y-2">
+          <div className="p-3.5 rounded-xl bg-[#141417] border border-[#27272a] space-y-2">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2 font-semibold text-emerald-400">
                 <Smartphone className="w-4 h-4" />
                 <span>Xiaomi Poco F6 / Smartfony Android (Chrome / Brave)</span>
               </div>
-              <span className="text-[10px] font-mono text-zinc-500">120Hz / AMOLED Ready</span>
+              <span className="text-[10px] font-mono text-zinc-500 tabular-nums">120Hz / AMOLED Ready</span>
             </div>
             <p className="text-zinc-300 leading-relaxed text-[11.5px]">
               1. Otwórz link aplikacji w <strong className="text-white">Google Chrome</strong>.<br />
@@ -245,9 +243,9 @@ function PWAInstallModal({
           </div>
 
           {/* Desktop */}
-          <div className="p-3.5 rounded-xl bg-[#18181b] border border-[#27272a] space-y-2">
+          <div className="p-3.5 rounded-xl bg-[#141417] border border-[#27272a] space-y-2">
             <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2 font-semibold text-cyan-400">
+              <div className="flex items-center gap-2 font-semibold text-[#00e5cc]">
                 <Monitor className="w-4 h-4" />
                 <span>Komputer PC / Mac (Chrome, Edge, Brave, Opera)</span>
               </div>
@@ -259,9 +257,9 @@ function PWAInstallModal({
           </div>
 
           {/* iOS Safari */}
-          <div className="p-3.5 rounded-xl bg-[#18181b] border border-[#27272a] space-y-2">
+          <div className="p-3.5 rounded-xl bg-[#141417] border border-[#27272a] space-y-2">
             <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2 font-semibold text-purple-400">
+              <div className="flex items-center gap-2 font-semibold text-sky-400">
                 <Sparkles className="w-4 h-4" />
                 <span>iPhone / iPad (Apple Safari)</span>
               </div>
@@ -278,7 +276,7 @@ function PWAInstallModal({
           <div className="flex items-center gap-2 w-full sm:w-auto">
             <button
               onClick={onCopyLink}
-              className="flex-1 sm:flex-none px-3.5 py-2 rounded-xl bg-[#27272a] hover:bg-[#323238] border border-[#3f3f46]/60 text-zinc-200 text-xs font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer"
+              className="flex-1 sm:flex-none px-3.5 py-2 rounded-xl bg-[#141417] hover:bg-[#27272a] border border-[#27272a] text-zinc-200 text-xs font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer whitespace-nowrap"
             >
               {copiedLink ? (
                 <>
@@ -293,19 +291,21 @@ function PWAInstallModal({
               )}
             </button>
 
-            <button
-              onClick={onOpenDirect}
-              className="flex-1 sm:flex-none px-3.5 py-2 rounded-xl bg-[#00e5cc]/15 hover:bg-[#00e5cc]/25 border border-[#00e5cc]/40 text-[#00e5cc] text-xs font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer"
+            <a
+              href={directUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex-1 sm:flex-none px-3.5 py-2 rounded-xl bg-[#00e5cc]/15 hover:bg-[#00e5cc]/25 border border-[#00e5cc]/40 text-[#00e5cc] text-xs font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer whitespace-nowrap"
               title="Otwórz aplikację w pełnym oknie przeglądarki"
             >
               <ExternalLink className="w-4 h-4" />
               <span>Otwórz w nowym oknie</span>
-            </button>
+            </a>
           </div>
 
           <button
             onClick={onClose}
-            className="w-full sm:w-auto px-5 py-2 rounded-xl bg-[#27272a] hover:bg-[#323238] text-zinc-300 hover:text-white text-xs font-semibold transition-colors cursor-pointer"
+            className="w-full sm:w-auto px-5 py-2 rounded-xl bg-[#141417] hover:bg-[#27272a] border border-[#27272a] text-zinc-300 hover:text-white text-xs font-semibold transition-colors cursor-pointer"
           >
             Zamknij
           </button>
